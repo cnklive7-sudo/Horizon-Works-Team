@@ -60,7 +60,7 @@
 </head>
 <body class="text-zinc-900 dark:text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-red-500/30 transition-colors duration-200">
 
-    
+  
     <div id="ayubowan-splash" class="fixed inset-0 z-50 bg-zinc-950 flex items-center justify-center transition-opacity duration-700">
         <div class="text-center px-6">
             <h1 class="font-ayubowan text-5xl sm:text-7xl md:text-8xl font-bold text-white tracking-wide">
@@ -69,10 +69,10 @@
         </div>
     </div>
 
-   
+    
     <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-   
+    
     <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/90 dark:bg-zinc-950/85 border-b border-zinc-200 dark:border-zinc-800/80 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             
@@ -110,12 +110,12 @@
                     </select>
                 </div>
 
-               
+                
                 <button id="theme-toggle-btn" type="button" title="Toggle Theme" class="flex items-center justify-center w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 transition-all cursor-pointer">
                     <i id="theme-toggle-icon" class="fa-solid fa-moon text-red-600 text-xs"></i>
                 </button>
 
-                
+              
                 <div id="nav-profile-box" class="hidden items-center gap-2 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 pl-2 pr-2.5 py-1 rounded-xl">
                     <div class="w-7 h-7 rounded-lg overflow-hidden bg-gradient-to-br from-red-600 to-zinc-800 flex items-center justify-center text-[11px] font-bold text-white shrink-0 border border-red-500/40">
                         <img id="nav-user-photo" src="" alt="Member" class="hidden w-full h-full object-cover">
@@ -141,7 +141,7 @@
 
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
-      
+        
         <div id="login-view" class="max-w-4xl mx-auto">
             <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12">
                
@@ -174,7 +174,7 @@
                     </div>
                 </div>
 
-               
+            
                 <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
                     <div class="flex items-center justify-between gap-2 mb-5">
                         <div>
@@ -194,7 +194,7 @@
 
                     <form id="login-form" class="space-y-4">
                         <div class="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-dashed border-red-400/70 dark:border-red-800/70">
-                            <label class="block text-xs font-extrabold text-zinc-800 dark:text-zinc-200 uppercase tracking-wider mb-2">
+                            <label class="block text-xs font-extrabold text-red-600 dark:text-red-400 uppercase tracking-wider mb-2">
                                 <i class="fa-solid fa-camera text-red-600 mr-1"></i> <span data-i18n="labelMemberPhoto">ඔබේ ඡායාරූපය (Member Photo) *</span>
                             </label>
                             <div class="flex items-center gap-3.5">
@@ -216,7 +216,7 @@
                         </div>
 
                         <div>
-                            <label for="login-name" data-i18n="labelName" class="block text-xs font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider mb-1.5">සම්පූර්ණ නම (Your Name) *</label>
+                            <label for="login-name" data-i18n="labelName" class="block text-xs font-extrabold text-orange-600 dark:text-orange-400 uppercase tracking-wider mb-1.5">සම්පූර්ණ නම (Your Name) *</label>
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-zinc-400"><i class="fa-solid fa-user text-xs"></i></span>
                                 <input type="text" id="login-name" maxlength="50" required data-i18n-placeholder="placeholderName" placeholder="උදා: Ifrath imtiaz" 
@@ -225,7 +225,7 @@
                         </div>
 
                         <div id="admin-code-group" class="hidden">
-                            <label for="login-admin-code" data-i18n="labelAdminCode" class="block text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-wider mb-1.5">Admin Code *</label>
+                            <label for="login-admin-code" data-i18n="labelAdminCode" class="block text-xs font-extrabold text-amber-500 dark:text-amber-400 uppercase tracking-wider mb-1.5">Admin Code *</label>
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-red-500"><i class="fa-solid fa-hashtag text-xs"></i></span>
                                 <select id="login-admin-code"
@@ -241,8 +241,25 @@
                             <p data-i18n="adminCodeHint" class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1">දැනටමත් භාවිතා කර ඇති (Taken) Admin Code නැවත තෝරාගත නොහැක.</p>
                         </div>
 
+                        <div id="member-admin-select-group">
+                            <label for="login-member-admin-code" data-i18n="labelYourAdmin" class="block text-xs font-extrabold text-amber-500 dark:text-amber-400 uppercase tracking-wider mb-1.5">Your Leader ID *</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-red-500"><i class="fa-solid fa-user-shield text-xs"></i></span>
+                                <select id="login-member-admin-code" required
+                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl pl-10 pr-4 py-3 text-sm font-mono font-bold text-zinc-900 dark:text-white focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all cursor-pointer">
+                                    <option value="">-- Your Leader ID තෝරන්න --</option>
+                                    <option value="917">917-Shayamali</option>
+                                    <option value="918">918-Ishi</option>
+                                    <option value="919">919-Ifrath</option>
+                                    <option value="920">920-Rishi</option>
+                                    <option value="921">921-Sathika</option>
+                                </select>
+                            </div>
+                            <p data-i18n="yourAdminHint" class="text-[10px] text-zinc-400 mt-1">ඔබ අයත් වන Leader ID අංකය තෝරන්න.</p>
+                        </div>
+
                         <div>
-                            <label for="login-member-id" id="login-id-label" data-i18n="labelMemberId" class="block text-xs font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider mb-1.5">Member ID *</label>
+                            <label for="login-member-id" id="login-id-label" data-i18n="labelMemberId" class="block text-xs font-extrabold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider mb-1.5">Member ID *</label>
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-zinc-400"><i class="fa-solid fa-id-badge text-xs"></i></span>
                                 <input type="text" id="login-member-id" maxlength="30" required placeholder="උදා: IHD-101" 
@@ -251,7 +268,7 @@
                         </div>
 
                         <div id="admin-pin-group" class="hidden">
-                            <label for="login-admin-pin" data-i18n="labelAdminPin" class="block text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-wider mb-1.5">Admin Security PIN *</label>
+                            <label for="login-admin-pin" data-i18n="labelAdminPin" class="block text-xs font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-1.5">Admin Security PIN *</label>
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-red-500"><i class="fa-solid fa-key text-xs"></i></span>
                                 <input type="password" id="login-admin-pin" maxlength="30" data-i18n-placeholder="placeholderAdminPin" placeholder="Admin PIN ඇතුළත් කරන්න" 
@@ -260,7 +277,7 @@
                         </div>
 
                         <div id="member-pin-group">
-                            <label for="login-member-pin" data-i18n="labelMemberPin" class="block text-xs font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider mb-1.5">
+                            <label for="login-member-pin" data-i18n="labelMemberPin" class="block text-xs font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-1.5">
                                 Member Personal PIN *
                             </label>
                             <div class="relative">
@@ -280,7 +297,7 @@
             </div>
         </div>
 
-        
+       
         <div id="workspace-view" class="hidden space-y-6">
 
           
@@ -345,6 +362,29 @@
                 </div>
             </div>
 
+    
+            <section id="admin-members-dashboard" class="hidden bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 sm:p-5 shadow-sm space-y-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-red-600/15 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-users-viewfinder"></i>
+                        </div>
+                        <div>
+                            <h3 id="admin-members-dash-title" class="text-sm font-extrabold text-zinc-900 dark:text-white">
+                                ඔබ යටතේ Log වී සිටින සාමාජිකයින් (Logged-in Members)
+                            </h3>
+                            <p id="admin-members-dash-sub" class="text-[11px] text-zinc-500 dark:text-zinc-400">
+                                Your Admin Code තෝරා දැනට පිවිස සිටින සාමාජිකයින්ගේ විස්තර
+                            </p>
+                        </div>
+                    </div>
+                    <span id="admin-members-count-badge" class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-xs font-extrabold">
+                        0 Active
+                    </span>
+                </div>
+                <div id="admin-members-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </section>
+
            
             <div id="feed-filter-bar" class="flex items-center gap-2 overflow-x-auto pb-1">
                 <button data-filter="all" data-i18n="filterAll" class="filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-600 text-white transition-all cursor-pointer whitespace-nowrap">All Work</button>
@@ -356,12 +396,12 @@
                 <button data-filter="Completed" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap"><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i><span data-i18n="filterDone">Completed</span></button>
             </div>
 
-          
+           
             <div id="work-container"></div>
         </div>
     </main>
 
-    
+   
     <div id="composer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-zinc-950/70 backdrop-blur-sm overflow-y-auto">
         <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl w-full max-w-xl p-6 sm:p-7 shadow-2xl my-auto relative">
             <div class="flex items-center justify-between pb-4 mb-4 border-b border-zinc-200 dark:border-zinc-800">
@@ -465,7 +505,7 @@
         (function() {
             'use strict';
 
-            
+          
             const TRANSLATIONS = {
                 si: {
                     brandSub: 'පෞද්ගලික සාමාජික වැඩ සහ පාලන ද්වාරය',
@@ -480,6 +520,8 @@
                     placeholderName: 'උදා: Ifrath imtiaz',
                     labelAdminCode: 'Admin Code *',
                     adminCodeHint: 'දැනටමත් භාවිතා කර ඇති (Taken) Admin Code නැවත තෝරාගත නොහැක.',
+                    labelYourAdmin: 'Your Leader ID *',
+                    yourAdminHint: 'ඔබ අයත් වන Leader ID අංකය තෝරන්න.',
                     labelMemberId: 'Member ID *',
                     labelAdminId: 'Admin ID *',
                     labelAdminPin: 'Admin Security PIN *',
@@ -538,6 +580,8 @@
                     placeholderName: 'e.g. Ifrath Imtiaz',
                     labelAdminCode: 'Admin Code *',
                     adminCodeHint: 'Already claimed Admin Codes are locked and cannot be selected again.',
+                    labelYourAdmin: 'Your Leader ID *',
+                    yourAdminHint: 'Select your assigned Leader ID.',
                     labelMemberId: 'Member ID *',
                     labelAdminId: 'Admin ID *',
                     labelAdminPin: 'Admin Security PIN *',
@@ -596,6 +640,8 @@
                     placeholderName: 'உதா: Ifrath Imtiaz',
                     labelAdminCode: 'Admin Code *',
                     adminCodeHint: 'ஏற்கனவே பயன்படுத்தப்பட்ட Admin Code-களை மீண்டும் தேர்ந்தெடுக்க முடியாது.',
+                    labelYourAdmin: 'Your Leader ID *',
+                    yourAdminHint: 'நீங்கள் சார்ந்திருக்கும் Leader ID எண்ணைத் தேர்ந்தெடுக்கவும்.',
                     labelMemberId: 'Member ID *',
                     labelAdminId: 'Admin ID *',
                     labelAdminPin: 'Admin Security PIN *',
@@ -650,6 +696,7 @@
                 return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.si[key] || key;
             }
 
+            
             const RTDB_CANDIDATES = [
                 'https://my-work-f9f45-default-rtdb.asia-southeast1.firebasedatabase.app',
                 'https://my-work-f9f45-default-rtdb.firebaseio.com',
@@ -660,6 +707,7 @@
             let RTDB_ITEM_BASE = `${RTDB_BASE}/horizon_works_team`;
             let MEMBER_PINS_BASE = `${RTDB_BASE}/horizon_member_pins`;
             let ADMIN_CODES_BASE = `${RTDB_BASE}/horizon_admin_codes`;
+            let ACTIVE_MEMBERS_BASE = `${RTDB_BASE}/horizon_active_members`;
             let BRAND_LOGO_URL = `${RTDB_BASE}/horizon_works_settings/brandLogo.json`;
 
             function setActiveRtdbBase(baseUrl) {
@@ -668,6 +716,7 @@
                 RTDB_ITEM_BASE = `${RTDB_BASE}/horizon_works_team`;
                 MEMBER_PINS_BASE = `${RTDB_BASE}/horizon_member_pins`;
                 ADMIN_CODES_BASE = `${RTDB_BASE}/horizon_admin_codes`;
+                ACTIVE_MEMBERS_BASE = `${RTDB_BASE}/horizon_active_members`;
                 BRAND_LOGO_URL = `${RTDB_BASE}/horizon_works_settings/brandLogo.json`;
                 try { localStorage.setItem('horizon_active_rtdb_base', baseUrl); } catch (e) {}
             }
@@ -696,6 +745,7 @@
             const ADMIN_PIN = 'UWE@2027';
             const AVAILABLE_ADMIN_CODES = ['917', '918', '919', '920', '921'];
             let claimedAdminCodes = {};
+            let activeMembersMap = {};
 
             let currentUser = null;
             let currentLoginRole = 'member';
@@ -710,7 +760,7 @@
             let builderChecklist = [];
             let pendingDeleteDocId = '';
 
-          
+           
             function applyLanguage(lang) {
                 if (!TRANSLATIONS[lang]) lang = 'si';
                 currentLang = lang;
@@ -805,7 +855,7 @@
                 } catch (e) {}
             }
 
-           
+       
             (function runSplash() {
                 const splash = document.getElementById('ayubowan-splash');
                 const typedEl = document.getElementById('ayubowan-typed-text');
@@ -844,7 +894,7 @@
                 }, 3200);
             }
 
-          
+            
             const themeToggleBtn = document.getElementById('theme-toggle-btn');
             const themeToggleIcon = document.getElementById('theme-toggle-icon');
             function applyTheme(theme) {
@@ -865,7 +915,7 @@
                 });
             }
 
-           
+            
             function compressImageFile(file, maxSize = 240) {
                 return new Promise((resolve, reject) => {
                     const reader = new FileReader();
@@ -896,7 +946,7 @@
                 });
             }
 
-          
+            
             const brandLogoTrigger = document.getElementById('brand-logo-trigger');
             const brandLogoCameraOverlay = document.getElementById('brand-logo-camera-overlay');
             const headerLogoBtn = document.getElementById('header-logo-btn');
@@ -958,10 +1008,13 @@
                 });
             }
 
+           
             const roleMemberBtn = document.getElementById('role-member-btn');
             const roleAdminBtn = document.getElementById('role-admin-btn');
             const adminCodeGroup = document.getElementById('admin-code-group');
             const loginAdminCodeSelect = document.getElementById('login-admin-code');
+            const memberAdminSelectGroup = document.getElementById('member-admin-select-group');
+            const loginMemberAdminCodeSelect = document.getElementById('login-member-admin-code');
             const adminPinGroup = document.getElementById('admin-pin-group');
             const memberPinGroup = document.getElementById('member-pin-group');
             const loginIdLabel = document.getElementById('login-id-label');
@@ -1039,7 +1092,7 @@
                     claimedAt: Date.now()
                 };
 
-               
+                
                 try {
                     const checkRes = await fetch(codeEndpoint, {
                         cache: 'no-store',
@@ -1101,6 +1154,8 @@
                     if (roleMemberBtn) roleMemberBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer';
                     if (adminCodeGroup) adminCodeGroup.classList.remove('hidden');
                     if (loginAdminCodeSelect) loginAdminCodeSelect.required = true;
+                    if (memberAdminSelectGroup) memberAdminSelectGroup.classList.add('hidden');
+                    if (loginMemberAdminCodeSelect) loginMemberAdminCodeSelect.required = false;
                     if (adminPinGroup) adminPinGroup.classList.remove('hidden');
                     if (memberPinGroup) memberPinGroup.classList.add('hidden');
                     if (loginMemberPinInput) loginMemberPinInput.required = false;
@@ -1113,6 +1168,8 @@
                     if (roleAdminBtn) roleAdminBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer';
                     if (adminCodeGroup) adminCodeGroup.classList.add('hidden');
                     if (loginAdminCodeSelect) loginAdminCodeSelect.required = false;
+                    if (memberAdminSelectGroup) memberAdminSelectGroup.classList.remove('hidden');
+                    if (loginMemberAdminCodeSelect) loginMemberAdminCodeSelect.required = true;
                     if (adminPinGroup) adminPinGroup.classList.add('hidden');
                     if (memberPinGroup) memberPinGroup.classList.remove('hidden');
                     if (loginMemberPinInput) loginMemberPinInput.required = true;
@@ -1123,6 +1180,190 @@
             }
             if (roleMemberBtn) roleMemberBtn.addEventListener('click', () => setLoginRole('member'));
             if (roleAdminBtn) roleAdminBtn.addEventListener('click', () => setLoginRole('admin'));
+
+            async function syncActiveMemberPresence(userObj, isOnline = true) {
+                if (!userObj || userObj.role !== 'member' || !userObj.id) return;
+                const endpoint = `${ACTIVE_MEMBERS_BASE}/${encodeURIComponent(userObj.id)}.json`;
+                const record = isOnline ? {
+                    memberId: userObj.id,
+                    name: userObj.name,
+                    photo: userObj.photo || '',
+                    assignedAdminCode: String(userObj.assignedAdminCode || '').trim(),
+                    online: true,
+                    lastActiveAt: Date.now()
+                } : null;
+
+                try {
+                    const localMap = JSON.parse(localStorage.getItem('horizon_active_members_cache') || '{}');
+                    if (isOnline) {
+                        localMap[userObj.id] = record;
+                    } else {
+                        delete localMap[userObj.id];
+                    }
+                    localStorage.setItem('horizon_active_members_cache', JSON.stringify(localMap));
+                } catch (e) {}
+
+                try {
+                    if (isOnline) {
+                        await fetch(endpoint, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(record)
+                        });
+                    } else {
+                        await fetch(endpoint, { method: 'DELETE' });
+                    }
+                } catch (e) {}
+            }
+
+            async function loadActiveMembersForAdmin() {
+                if (!currentUser || currentUser.role !== 'admin') return;
+                try {
+                    const cached = JSON.parse(localStorage.getItem('horizon_active_members_cache') || '{}');
+                    if (cached && typeof cached === 'object') activeMembersMap = cached;
+                } catch (e) {}
+
+                try {
+                    const [activeRes, pinsRes] = await Promise.all([
+                        fetch(`${ACTIVE_MEMBERS_BASE}.json`, { cache: 'no-store' }),
+                        fetch(`${MEMBER_PINS_BASE}.json`, { cache: 'no-store' })
+                    ]);
+
+                    const activeData = (activeRes.ok ? await activeRes.json() : null) || {};
+                    const pinsData = (pinsRes.ok ? await pinsRes.json() : null) || {};
+                    const combinedMap = {};
+
+                    
+                    if (pinsData && typeof pinsData === 'object') {
+                        Object.entries(pinsData).forEach(([id, p]) => {
+                            if (p && typeof p === 'object') {
+                                combinedMap[id] = {
+                                    memberId: p.memberId || id,
+                                    name: p.name || id,
+                                    photo: p.photo || '',
+                                    assignedAdminCode: String(p.assignedAdminCode || '').trim(),
+                                    online: false,
+                                    lastActiveAt: p.lastLoginAt || p.createdAt || 0
+                                };
+                            }
+                        });
+                    }
+
+                   
+                    if (activeData && typeof activeData === 'object') {
+                        Object.entries(activeData).forEach(([id, a]) => {
+                            if (a && typeof a === 'object') {
+                                combinedMap[id] = {
+                                    ...(combinedMap[id] || {}),
+                                    memberId: a.memberId || id,
+                                    name: a.name || (combinedMap[id] && combinedMap[id].name) || id,
+                                    photo: a.photo || (combinedMap[id] && combinedMap[id].photo) || '',
+                                    assignedAdminCode: String(a.assignedAdminCode || (combinedMap[id] && combinedMap[id].assignedAdminCode) || '').trim(),
+                                    online: Boolean(a.online),
+                                    lastActiveAt: a.lastActiveAt || 0
+                                };
+                            }
+                        });
+                    }
+
+                    activeMembersMap = combinedMap;
+                    try { localStorage.setItem('horizon_active_members_cache', JSON.stringify(activeMembersMap)); } catch (e) {}
+                } catch (e) {}
+                renderAdminMembersDashboard();
+            }
+
+            function renderAdminMembersDashboard() {
+                const section = document.getElementById('admin-members-dashboard');
+                const grid = document.getElementById('admin-members-grid');
+                const countBadge = document.getElementById('admin-members-count-badge');
+                const titleEl = document.getElementById('admin-members-dash-title');
+                const subEl = document.getElementById('admin-members-dash-sub');
+                if (!section || !grid) return;
+
+                if (!currentUser || currentUser.role !== 'admin') {
+                    section.classList.add('hidden');
+                    return;
+                }
+
+                section.classList.remove('hidden');
+                const myCode = String(currentUser.adminCode || '').trim();
+
+                if (!myCode) {
+                    if (titleEl) titleEl.textContent = 'Admin Code තෝරා නොමැත';
+                    if (subEl) subEl.textContent = 'ඔබ යටතේ සිටින සාමාජිකයින් බැලීමට Admin Code එකක් (917 - 921) සමඟ පිවිසෙන්න.';
+                    if (countBadge) countBadge.textContent = '0 Members';
+                    grid.innerHTML = `
+                        <div class="col-span-full rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-dashed border-zinc-200 dark:border-zinc-800 p-4 text-center text-xs text-zinc-500 dark:text-zinc-400">
+                            ඔබේ Admin Code එක තෝරා නොමැති නිසා සාමාජික ලැයිස්තුව පෙන්විය නොහැක.
+                        </div>
+                    `;
+                    return;
+                }
+
+                if (titleEl) {
+                    titleEl.textContent = `Admin #${myCode} යටතේ Registered / Log වූ සාමාජිකයින්`;
+                }
+                if (subEl) {
+                    subEl.textContent = `Admin #${myCode} තෝරා පිවිසි සාමාජිකයින් පමණක් මෙහි පෙන්වයි (වෙනත් Admin ලාගේ සාමාජිකයින් නොපෙන්වයි)`;
+                }
+
+                
+                const membersList = Object.values(activeMembersMap || {}).filter((m) => {
+                    if (!m) return false;
+                    return String(m.assignedAdminCode || '').trim() === myCode;
+                }).sort((a, b) => {
+                    if (Boolean(b.online) !== Boolean(a.online)) return b.online ? 1 : -1;
+                    return (b.lastActiveAt || 0) - (a.lastActiveAt || 0);
+                });
+
+                const onlineCount = membersList.filter((m) => m.online).length;
+                if (countBadge) {
+                    countBadge.textContent = `${membersList.length} Members (${onlineCount} Online)`;
+                }
+
+                if (membersList.length === 0) {
+                    grid.innerHTML = `
+                        <div class="col-span-full rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-dashed border-zinc-200 dark:border-zinc-800 p-4 text-center text-xs text-zinc-500 dark:text-zinc-400">
+                            Admin #${escapeHtml(myCode)} යටතේ තවමත් කිසිදු සාමාජිකයෙකු Register හෝ Log වී නොමැත.
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.innerHTML = membersList.map((m) => `
+                    <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="relative w-10 h-10 rounded-xl overflow-hidden bg-zinc-800 border border-red-500/40 shrink-0 flex items-center justify-center text-xs font-bold text-white">
+                                ${m.photo
+                                    ? `<img src="${escapeHtml(m.photo)}" alt="${escapeHtml(m.name)}" class="w-full h-full object-cover">`
+                                    : `<span>${escapeHtml((m.name || 'M')[0].toUpperCase())}</span>`}
+                                <span title="${m.online ? 'Online' : 'Offline'}" class="absolute bottom-0.5 right-0.5 w-2.5 h-2.5 rounded-full ${m.online ? 'bg-emerald-500' : 'bg-zinc-400'} ring-2 ring-white dark:ring-zinc-950"></span>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold text-zinc-900 dark:text-white truncate">${escapeHtml(m.name)}</div>
+                                <div class="flex items-center gap-1.5 mt-0.5">
+                                    <span class="text-[10px] font-mono font-bold text-red-600 dark:text-red-400">${escapeHtml(m.memberId)}</span>
+                                    <span class="px-1.5 py-0.2 rounded bg-zinc-200 dark:bg-zinc-800 text-[9px] font-mono font-bold text-zinc-700 dark:text-zinc-300">Admin #${escapeHtml(m.assignedAdminCode)}</span>
+                                    <span class="text-[9px] font-bold ${m.online ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-400'}">${m.online ? '• Online' : '• Offline'}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" data-quick-assign-member="${escapeHtml(m.memberId)}" title="Send Task to ${escapeHtml(m.memberId)}"
+                            class="px-2.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold shrink-0 cursor-pointer transition-colors">
+                            <i class="fa-solid fa-paper-plane mr-1"></i>Task
+                        </button>
+                    </div>
+                `).join('');
+
+                grid.querySelectorAll('[data-quick-assign-member]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const targetId = btn.getAttribute('data-quick-assign-member') || '';
+                        openComposerForCreate();
+                        const assigneeInput = document.getElementById('work-assignee');
+                        if (assigneeInput) assigneeInput.value = targetId;
+                    });
+                });
+            }
 
             
             const loginPhotoInput = document.getElementById('login-photo-input');
@@ -1167,8 +1408,9 @@
                 return (h >>> 0).toString(16).padStart(8, '0');
             }
 
-            async function verifyOrRegisterMemberPin(memberId, rawPin, memberName, photoUrl) {
+            async function verifyOrRegisterMemberPin(memberId, rawPin, memberName, photoUrl, assignedAdminCode) {
                 const cleanPin = String(rawPin || '').trim();
+                const cleanAdminCode = String(assignedAdminCode || '').trim();
                 if (cleanPin.length < 4) {
                     return { ok: false, message: 'PIN must be at least 4 characters.' };
                 }
@@ -1191,7 +1433,12 @@
                             fetch(pinEndpoint, {
                                 method: 'PATCH',
                                 headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({ name: memberName, photo: photoUrl, lastLoginAt: Date.now() })
+                                body: JSON.stringify({
+                                    name: memberName,
+                                    photo: photoUrl,
+                                    assignedAdminCode: cleanAdminCode,
+                                    lastLoginAt: Date.now()
+                                })
                             }).catch(() => {});
                             return { ok: true };
                         } else {
@@ -1202,6 +1449,7 @@
                                     memberId,
                                     name: memberName,
                                     photo: photoUrl,
+                                    assignedAdminCode: cleanAdminCode,
                                     pinHash,
                                     createdAt: Date.now(),
                                     lastLoginAt: Date.now()
@@ -1250,6 +1498,9 @@
                     if (userObj.role === 'admin' && userObj.adminCode) {
                         navCodePill.textContent = `CODE #${userObj.adminCode}`;
                         navCodePill.classList.remove('hidden');
+                    } else if (userObj.role === 'member' && userObj.assignedAdminCode) {
+                        navCodePill.textContent = `ADMIN #${userObj.assignedAdminCode}`;
+                        navCodePill.classList.remove('hidden');
                     } else {
                         navCodePill.classList.add('hidden');
                     }
@@ -1296,6 +1547,7 @@
                             ? `${t('privacyAdmin')} (Active Admin Code: ${userObj.adminCode})`
                             : t('privacyAdmin');
                     }
+                    loadActiveMembersForAdmin();
                 } else {
                     if (adminBadge) adminBadge.classList.add('hidden');
                     if (workspaceCodeBadge) workspaceCodeBadge.classList.add('hidden');
@@ -1303,9 +1555,13 @@
                         composerBtn.classList.add('hidden');
                         composerBtn.classList.remove('inline-flex');
                     }
+                    const adminDash = document.getElementById('admin-members-dashboard');
+                    if (adminDash) adminDash.classList.add('hidden');
                     if (privacyText) {
-                        privacyText.textContent = `${t('privacyMemberPrefix')} (${userObj.id}) ${t('privacyMemberSuffix')}`;
+                        const adminTag = userObj.assignedAdminCode ? ` • Your Leader ID: #${userObj.assignedAdminCode}` : '';
+                        privacyText.textContent = `${t('privacyMemberPrefix')} (${userObj.id}${adminTag}) ${t('privacyMemberSuffix')}`;
                     }
+                    syncActiveMemberPresence(userObj, true);
                 }
 
                 updateLogoEditPermissions();
@@ -1359,21 +1615,29 @@
                         enterWorkspace({ role: 'admin', name, id: memberId, adminCode: selectedAdminCode, photo: loginPhotoDataUrl });
                         showToast(`Signed in as Admin (Code: ${selectedAdminCode})!`, 'success');
                     } else {
+                        const selectedYourAdmin = (document.getElementById('login-member-admin-code').value || '').trim();
+                        if (!selectedYourAdmin || !AVAILABLE_ADMIN_CODES.includes(selectedYourAdmin)) {
+                            showToast('කරුණාකර ඔබට අදාළ Your Leader ID එක තෝරන්න!', 'error');
+                            return;
+                        }
                         const memberPin = (document.getElementById('login-member-pin').value || '').trim();
-                        const check = await verifyOrRegisterMemberPin(memberId, memberPin, name, loginPhotoDataUrl);
+                        const check = await verifyOrRegisterMemberPin(memberId, memberPin, name, loginPhotoDataUrl, selectedYourAdmin);
                         if (!check.ok) {
                             showToast(check.message, 'error');
                             return;
                         }
-                        enterWorkspace({ role: 'member', name, id: memberId, photo: loginPhotoDataUrl });
-                        showToast(`Welcome, ${name}!`, 'success');
+                        enterWorkspace({ role: 'member', name, id: memberId, assignedAdminCode: selectedYourAdmin, photo: loginPhotoDataUrl });
+                        showToast(`Welcome, ${name} (Leader ID #${selectedYourAdmin})!`, 'success');
                     }
                 });
             }
 
             const logoutBtn = document.getElementById('logout-btn');
             if (logoutBtn) {
-                logoutBtn.addEventListener('click', () => {
+                logoutBtn.addEventListener('click', async () => {
+                    if (currentUser && currentUser.role === 'member') {
+                        await syncActiveMemberPresence(currentUser, false);
+                    }
                     currentUser = null;
                     try { localStorage.removeItem('horizon_active_user'); } catch (e) {}
                     document.getElementById('workspace-view').classList.add('hidden');
@@ -1395,7 +1659,7 @@
                     .replace(/'/g, '&#39;');
             }
 
-           
+         
             function renderBuilderChecklist() {
                 const list = document.getElementById('checklist-builder-list');
                 const countEl = document.getElementById('checklist-builder-count');
@@ -1430,7 +1694,7 @@
                 });
             }
 
-            // Composer Modal Open/Close & Edit
+           
             const composerModal = document.getElementById('composer-modal');
             const openComposerBtn = document.getElementById('open-composer-btn');
             const closeComposerBtn = document.getElementById('close-composer-btn');
@@ -1532,6 +1796,7 @@
                 });
             }
 
+           
             const deleteModal = document.getElementById('delete-confirm-modal');
             const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
             const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
@@ -1858,7 +2123,7 @@
                 });
             }
 
-            // Filter, Search & View Mode Controls
+           
             document.querySelectorAll('.filter-btn').forEach((btn) => {
                 btn.addEventListener('click', () => {
                     currentFilter = btn.getAttribute('data-filter') || 'all';
@@ -1899,11 +2164,14 @@
             if (manualRefreshBtn) {
                 manualRefreshBtn.addEventListener('click', () => {
                     loadFromRealtimeDB(true);
+                    if (currentUser && currentUser.role === 'admin') {
+                        loadActiveMembersForAdmin();
+                    }
                     showToast('Workspace synced.', 'info');
                 });
             }
 
-            // Load from Firebase Realtime Database
+            
             async function loadFromRealtimeDB(forceRender = false) {
                 const controller = new AbortController();
                 const timeoutId = setTimeout(() => controller.abort(), 8000);
@@ -1976,7 +2244,7 @@
                 }
             }
 
-            // Boot Application
+            
             async function bootWorkspace() {
                 try {
                     applyLanguage(currentLang);
@@ -1994,6 +2262,11 @@
                 setInterval(() => {
                     if (currentUser) {
                         loadFromRealtimeDB(false);
+                        if (currentUser.role === 'admin') {
+                            loadActiveMembersForAdmin();
+                        } else if (currentUser.role === 'member') {
+                            syncActiveMemberPresence(currentUser, true);
+                        }
                     }
                 }, 15000);
             }
