@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Horizon Works Team | Workspace Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        };
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f4f5;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(220, 38, 38, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(24, 24, 27, 0.07) 0px, transparent 50%);
+            background-attachment: fixed;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        html.dark body {
+            background-color: #09090b;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(220, 38, 38, 0.16) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(239, 68, 68, 0.08) 0px, transparent 50%);
+        }
+        input, textarea, select {
+            -webkit-user-select: text;
+            user-select: text;
+        }
+        .font-ayubowan {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+        }
+        @keyframes blinkCaret {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .typing-caret {
+            display: inline-block;
+            width: 3px;
+            height: 1em;
+            background-color: #ef4444;
+            margin-left: 6px;
+            vertical-align: middle;
+            animation: blinkCaret 0.75s infinite;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #e4e4e7; }
+        html.dark ::-webkit-scrollbar-track { background: #18181b; }
+        ::-webkit-scrollbar-thumb { background: #a1a1aa; border-radius: 9999px; }
+        html.dark ::-webkit-scrollbar-thumb { background: #3f3f46; }
+    </style>
+</head>
+<body class="text-zinc-900 dark:text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-red-500/30 transition-colors duration-200">
+
+    <!-- Ayubowan Splash Screen -->
+    <div id="ayubowan-splash" class="fixed inset-0 z-50 bg-zinc-950 flex items-center justify-center transition-opacity duration-700">
+        <div class="text-center px-6">
+            <h1 class="font-ayubowan text-5xl sm:text-7xl md:text-8xl font-bold text-white tracking-wide">
+                <span id="ayubowan-typed-text"></span><span class="typing-caret"></span>
+            </h1>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/90 dark:bg-zinc-950/85 border-b border-zinc-200 dark:border-zinc-800/80 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            
+            <div class="flex items-center gap-3">
+                <button type="button" id="brand-logo-trigger" title="Change Team Logo" class="relative group w-10 h-10 rounded-xl overflow-hidden border-2 border-red-600/80 shadow-md shadow-red-600/20 bg-zinc-900 flex items-center justify-center shrink-0 cursor-pointer">
+                    <img id="header-brand-dp" src="18206.jpg" alt="Horizon Works Team" onerror="this.style.display='none'; document.getElementById('header-dp-fallback').classList.remove('hidden');" class="w-full h-full object-cover">
+                    <span id="header-dp-fallback" class="hidden font-black text-xs text-red-500 tracking-tighter">HWT</span>
+                    <span class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[10px]">
+                        <i class="fa-solid fa-camera"></i>
+                    </span>
+                </button>
+                <input type="file" id="brand-logo-input" accept="image/png,image/jpeg,image/webp" class="hidden">
+
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="text-base sm:text-lg font-black tracking-tight text-zinc-900 dark:text-white">
+                            Horizon Works <span class="text-red-600">Team</span>
+                        </h1>
+                        <button type="button" id="header-logo-btn" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-[10px] font-bold text-zinc-600 dark:text-zinc-300 cursor-pointer transition-colors">
+                            <i class="fa-solid fa-image text-red-500"></i> Logo
+                        </button>
+                    </div>
+                    <p data-i18n="brandSub" class="text-[11px] text-zinc-500 dark:text-zinc-400 hidden sm:block">Private Member Task & Command Portal</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- Language Selector -->
+                <div class="relative flex items-center bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl px-2.5 py-1.5">
+                    <i class="fa-solid fa-globe text-red-600 text-xs mr-1.5"></i>
+                    <select id="language-select" aria-label="Select Language" class="bg-transparent text-xs font-extrabold uppercase text-zinc-800 dark:text-zinc-100 focus:outline-none cursor-pointer pr-1">
+                        <option value="si" class="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">SINHALA</option>
+                        <option value="en" class="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">ENGLISH</option>
+                        <option value="ta" class="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">TAMIL</option>
+                    </select>
+                </div>
+
+                <!-- Theme Toggle -->
+                <button id="theme-toggle-btn" type="button" title="Toggle Theme" class="flex items-center justify-center w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 transition-all cursor-pointer">
+                    <i id="theme-toggle-icon" class="fa-solid fa-moon text-red-600 text-xs"></i>
+                </button>
+
+                <!-- Active Profile Box -->
+                <div id="nav-profile-box" class="hidden items-center gap-2 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 pl-2 pr-2.5 py-1 rounded-xl">
+                    <div class="w-7 h-7 rounded-lg overflow-hidden bg-gradient-to-br from-red-600 to-zinc-800 flex items-center justify-center text-[11px] font-bold text-white shrink-0 border border-red-500/40">
+                        <img id="nav-user-photo" src="" alt="Member" class="hidden w-full h-full object-cover">
+                        <span id="nav-avatar">M</span>
+                    </div>
+                    <div class="text-xs leading-tight hidden sm:block">
+                        <div class="flex items-center gap-1">
+                            <span class="font-bold text-zinc-900 dark:text-white truncate max-w-[95px]" id="nav-user-name">Member</span>
+                            <span id="nav-admin-badge" class="hidden px-1.5 py-0.2 rounded bg-red-600 text-white text-[9px] font-black uppercase">ADMIN</span>
+                        </div>
+                        <div class="text-[10px] text-red-600 dark:text-red-400 font-mono font-bold" id="nav-user-id">HWT-000</div>
+                    </div>
+                    <button id="logout-btn" title="Logout" class="ml-1 text-zinc-400 hover:text-red-600 transition-colors p-1 cursor-pointer">
+                        <i class="fa-solid fa-right-from-bracket text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- VIEW 1: SPLIT-SCREEN LOGIN PORTAL -->
+        <div id="login-view" class="max-w-4xl mx-auto">
+            <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12">
+                <!-- Left Visual Showcase -->
+                <div class="md:col-span-5 bg-zinc-950 relative p-7 flex flex-col justify-between text-white overflow-hidden">
+                    <div class="relative z-10">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/20 border border-red-500/40 text-red-400 text-[11px] font-bold uppercase tracking-wider">
+                            <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span> United As One
+                        </span>
+                        <h2 class="text-2xl font-black mt-4 tracking-tight leading-snug">
+                            Horizon Works <span class="text-red-500">Team</span>
+                        </h2>
+                        <p data-i18n="loginHeroDesc" class="text-xs text-zinc-400 mt-2 leading-relaxed">
+                            ඔබට අදාළ වැඩ පණිවිඩ (Private Tasks) පමණක් ආරක්ෂිතව ලබා ගැනීමට ඔබේ ඡායාරූපය, නම, ID සහ Personal PIN අංකය ඇතුළත් කර පිවිසෙන්න.
+                        </p>
+                    </div>
+
+                    <div class="relative z-10 my-6 flex justify-center">
+                        <div class="w-40 h-40 rounded-2xl overflow-hidden border-2 border-red-600/70 shadow-2xl shadow-red-600/30 bg-zinc-900 flex items-center justify-center">
+                            <img id="login-brand-dp" src="18206.jpg" alt="Horizon Works Team DP" onerror="this.style.display='none'; document.getElementById('login-dp-fallback').classList.remove('hidden');" class="w-full h-full object-cover">
+                            <div id="login-dp-fallback" class="hidden text-center p-3">
+                                <div class="text-2xl font-black text-red-500">HWT</div>
+                                <div class="text-[10px] text-zinc-400 uppercase tracking-widest mt-1">Horizon Works</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 text-[11px] text-zinc-400 border-t border-zinc-800 pt-3 flex items-center justify-between">
+                        <span>Driven By Purpose</span>
+                        <span class="text-red-400 font-semibold">Built For Success</span>
+                    </div>
+                </div>
+
+                <!-- Right Login Form -->
+                <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+                    <div class="flex items-center justify-between gap-2 mb-5">
+                        <div>
+                            <h3 data-i18n="loginHeading" class="text-xl font-extrabold text-zinc-900 dark:text-white">Workspace පිවිසුම</h3>
+                            <p data-i18n="loginSub" class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Member හෝ Admin ලෙස පිවිසෙන්න</p>
+                        </div>
+
+                        <div class="flex items-center bg-zinc-100 dark:bg-zinc-950 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                            <button type="button" id="role-member-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition-all cursor-pointer">
+                                Member
+                            </button>
+                            <button type="button" id="role-admin-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer">
+                                Admin
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="login-form" class="space-y-4">
+                        <div class="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-dashed border-red-400/70 dark:border-red-800/70">
+                            <label class="block text-xs font-extrabold text-zinc-800 dark:text-zinc-200 uppercase tracking-wider mb-2">
+                                <i class="fa-solid fa-camera text-red-600 mr-1"></i> <span data-i18n="labelMemberPhoto">ඔබේ ඡායාරූපය (Member Photo) *</span>
+                            </label>
+                            <div class="flex items-center gap-3.5">
+                                <div id="login-photo-preview-box" class="w-14 h-14 rounded-2xl bg-zinc-200 dark:bg-zinc-900 border-2 border-red-600/60 overflow-hidden flex items-center justify-center shrink-0">
+                                    <img id="login-photo-preview" src="" alt="Preview" class="hidden w-full h-full object-cover">
+                                    <i id="login-photo-placeholder" class="fa-solid fa-user-plus text-zinc-400 text-lg"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <label for="login-photo-input" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer transition-all shadow-sm">
+                                        <i class="fa-solid fa-upload"></i>
+                                        <span id="login-photo-btn-label" data-i18n="btnChoosePhoto">ඡායාරූපය තෝරන්න</span>
+                                    </label>
+                                    <input type="file" id="login-photo-input" accept="image/png,image/jpeg,image/webp" class="hidden">
+                                    <p id="login-photo-status" data-i18n="photoRequiredNote" class="text-[11px] text-rose-600 dark:text-rose-400 font-semibold mt-1">
+                                        * පිවිසීමට ඔබේ ඡායාරූපය අනිවාර්යයෙන් Upload කළ යුතුය.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="login-name" data-i18n="labelName" class="block text-xs font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider mb-1.5">සම්පූර්ණ නම (Your Name) *</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-zinc-400"><i class="fa-solid fa-user text-xs"></i></span>
+                                <input type="text" id="login-name" maxlength="50" required data-i18n-placeholder="placeholderName" placeholder="උදා: Ifrath imtiaz" 
+                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl pl-10 pr-4 py-3 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="login-member-id" id="login-id-label" data-i18n="labelMemberId" class="block text-xs font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider mb-1.5">Member ID *</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-zinc-400"><i class="fa-solid fa-id-badge text-xs"></i></span>
+                                <input type="text" id="login-member-id" maxlength="30" required placeholder="උදා: IHD-101" 
+                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl pl-10 pr-4 py-3 text-sm text-zinc-900 dark:text-white font-mono uppercase placeholder-zinc-400 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all">
+                            </div>
+                        </div>
+
+                        <div id="admin-pin-group" class="hidden">
+                            <label for="login-admin-pin" data-i18n="labelAdminPin" class="block text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-wider mb-1.5">Admin Security PIN *</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-red-500"><i class="fa-solid fa-key text-xs"></i></span>
+                                <input type="password" id="login-admin-pin" maxlength="30" data-i18n-placeholder="placeholderAdminPin" placeholder="Admin PIN ඇතුළත් කරන්න" 
+                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-red-300 dark:border-red-900/60 rounded-xl pl-10 pr-4 py-3 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all">
+                            </div>
+                        </div>
+
+                        <div id="member-pin-group">
+                            <label for="login-member-pin" data-i18n="labelMemberPin" class="block text-xs font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider mb-1.5">
+                                Member Personal PIN *
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-red-500"><i class="fa-solid fa-lock text-xs"></i></span>
+                                <input type="password" id="login-member-pin" minlength="4" maxlength="16" required data-i18n-placeholder="placeholderMemberPin" placeholder="ඔබේ රහස් PIN අංකය (අවම ඉලක්කම් 4)" 
+                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl pl-10 pr-4 py-3 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all">
+                            </div>
+                            <p data-i18n="memberPinHint" class="text-[10px] text-zinc-400 mt-1">පළමු වර පිවිසීමේදී ඔබ ලබා දෙන PIN අංකය ඔබේ Member ID එකට ආරක්ෂිතව සුරැකේ.</p>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-red-600 to-zinc-900 hover:from-red-500 hover:to-zinc-800 text-white font-bold text-sm shadow-lg shadow-red-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer mt-2">
+                            <span data-i18n="btnEnterWorkspace">Workspace වෙත පිවිසෙන්න</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: WORKSPACE DASHBOARD -->
+        <div id="workspace-view" class="hidden space-y-6">
+
+            <!-- Role Privacy Banner -->
+            <div id="privacy-banner" class="bg-zinc-900 text-white border border-red-600/40 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm">
+                <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-red-600/20 text-red-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </span>
+                    <span id="privacy-banner-text" class="font-medium text-zinc-200">
+                        ආරක්ෂිත පෞද්ගලික පණිවිඩ ක්‍රමය: ඔබට පෙනෙන්නේ Admin විසින් ඔබේ Member ID එකට පමණක් යොමු කළ වැඩ පණිවිඩ පමණි.
+                    </span>
+                </div>
+                <span class="text-[11px] font-mono text-red-400 font-bold">End-to-End Role Privacy</span>
+            </div>
+
+            <!-- Metrics & Action Toolbar -->
+            <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                
+                <div class="grid grid-cols-3 gap-3 sm:gap-5">
+                    <div class="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl px-3.5 py-2.5">
+                        <div data-i18n="metricTotal" class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">පණිවිඩ (Tasks)</div>
+                        <div id="metric-total" class="text-lg sm:text-xl font-black text-zinc-900 dark:text-white mt-0.5">0</div>
+                    </div>
+                    <div class="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl px-3.5 py-2.5">
+                        <div data-i18n="metricCompleted" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">අවසන් (Done)</div>
+                        <div id="metric-completed" class="text-lg sm:text-xl font-black text-emerald-600 dark:text-emerald-400 mt-0.5">0</div>
+                    </div>
+                    <div class="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl px-3.5 py-2.5">
+                        <div data-i18n="metricUrgent" class="text-[11px] font-semibold text-red-600 dark:text-red-400">හදිසි (Urgent)</div>
+                        <div id="metric-urgent" class="text-lg sm:text-xl font-black text-red-600 dark:text-red-400 mt-0.5">0</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="relative flex-1 sm:w-56">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-zinc-400"><i class="fa-solid fa-magnifying-glass text-xs"></i></span>
+                        <input type="text" id="search-work-input" data-i18n-placeholder="searchPlaceholder" placeholder="වැඩ සොයන්න..." 
+                            class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl pl-8 pr-3 py-2 text-xs text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 transition-all">
+                    </div>
+
+                    <div class="flex items-center bg-zinc-100 dark:bg-zinc-950 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                        <button type="button" id="view-stream-btn" title="Stream View" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition-all cursor-pointer">
+                            <i class="fa-solid fa-grip"></i>
+                        </button>
+                        <button type="button" id="view-board-btn" title="Kanban Board View" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer">
+                            <i class="fa-solid fa-table-columns"></i>
+                        </button>
+                    </div>
+
+                    <button type="button" id="manual-refresh-btn" title="Sync Workspace" class="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-950 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 flex items-center justify-center transition-all cursor-pointer">
+                        <i class="fa-solid fa-rotate-right text-xs"></i>
+                    </button>
+
+                    <button type="button" id="open-composer-btn" class="hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-zinc-900 hover:from-red-500 hover:to-zinc-800 text-white text-xs font-bold shadow-lg shadow-red-600/20 transition-all cursor-pointer">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span data-i18n="btnNewTask">කළ යුතු වැඩය යවන්න</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div id="feed-filter-bar" class="flex items-center gap-2 overflow-x-auto pb-1">
+                <button data-filter="all" data-i18n="filterAll" class="filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-600 text-white transition-all cursor-pointer whitespace-nowrap">All Work</button>
+                <button data-filter="my" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap"><i class="fa-solid fa-user-check text-red-500 mr-1"></i><span data-i18n="filterMy">My Tasks</span></button>
+                <button data-filter="Overdue" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap"><i class="fa-solid fa-clock text-red-600 mr-1"></i><span data-i18n="filterOverdue">Overdue</span></button>
+                <button data-filter="High" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap"><i class="fa-solid fa-fire text-rose-500 mr-1"></i><span data-i18n="filterUrgent">Urgent / High</span></button>
+                <button data-filter="In Progress" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap"><i class="fa-solid fa-spinner text-amber-500 mr-1"></i><span data-i18n="filterProgress">In Progress</span></button>
+                <button data-filter="Review Needed" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap"><i class="fa-solid fa-magnifying-glass text-sky-500 mr-1"></i><span data-i18n="filterReview">Review Needed</span></button>
+                <button data-filter="Completed" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap"><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i><span data-i18n="filterDone">Completed</span></button>
+            </div>
+
+            <!-- Tasks Grid / Kanban Container -->
+            <div id="work-container"></div>
+        </div>
+    </main>
+
+    <!-- COMPOSER MODAL (Priority, Status, Team Unit Box Removed) -->
+    <div id="composer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-zinc-950/70 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl w-full max-w-xl p-6 sm:p-7 shadow-2xl my-auto relative">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-zinc-200 dark:border-zinc-800">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-red-600/15 text-red-600 dark:text-red-400 flex items-center justify-center">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                    </div>
+                    <div>
+                        <h3 id="composer-modal-title" data-i18n="modalHeading" class="text-base font-extrabold text-zinc-900 dark:text-white">සාමාජිකයාට කළ යුතු වැඩය යවන්න</h3>
+                        <p data-i18n="modalSub" class="text-[11px] text-zinc-500 dark:text-zinc-400">අදාළ පුද්ගලයාට පමණක් පෙනෙන පෞද්ගලික පණිවිඩය</p>
+                    </div>
+                </div>
+                <button type="button" id="close-composer-btn" class="w-8 h-8 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-white flex items-center justify-center cursor-pointer transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="work-form" class="space-y-4">
+                <input type="hidden" id="edit-doc-id" value="">
+
+                <div>
+                    <label for="work-title" data-i18n="labelTaskTitle" class="block text-xs font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider mb-1">කළ යුතු වැඩෙහි මාතෘකාව (Task Title) *</label>
+                    <input type="text" id="work-title" maxlength="90" required data-i18n-placeholder="placeholderTaskTitle" placeholder="උදා: Client Proposal සකස් කිරීම" 
+                        class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 transition-all">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                    <div class="sm:col-span-7 p-3 rounded-2xl bg-red-600/5 border border-red-600/25">
+                        <label for="work-assignee" class="block text-[11px] font-extrabold text-red-600 dark:text-red-400 uppercase tracking-wider mb-1">
+                            <i class="fa-solid fa-lock mr-1"></i> <span data-i18n="labelRecipientId">Member ID (Recipient) *</span>
+                        </label>
+                        <input type="text" id="work-assignee" maxlength="30" required placeholder="උදා: IHD-101" 
+                            class="w-full bg-white dark:bg-zinc-950 border border-red-300 dark:border-red-900/60 rounded-xl px-3 py-2 text-xs font-mono uppercase text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600">
+                    </div>
+
+                    <div class="sm:col-span-5 p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+                        <label for="work-due-date" class="block text-[11px] font-extrabold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider mb-1">
+                            <i class="fa-solid fa-calendar-day text-red-500 mr-1"></i> <span data-i18n="labelDueDate">Deadline / Due Date</span>
+                        </label>
+                        <input type="datetime-local" id="work-due-date" 
+                            class="w-full bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-xl px-2.5 py-2 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-red-600">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <label for="work-message" data-i18n="labelTaskMessage" class="block text-xs font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider">කළ යුතු වැඩය පිළිබඳ පණිවිඩය (Task Message) *</label>
+                        <span id="char-count" class="text-[11px] text-zinc-400">0 / 500</span>
+                    </div>
+                    <textarea id="work-message" rows="3" maxlength="500" required data-i18n-placeholder="placeholderTaskMessage" placeholder="අදාළ සාමාජිකයා විසින් කළ යුතු වැඩය පැහැදිලිව මෙහි සඳහන් කරන්න..." 
+                        class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl px-4 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 resize-none"></textarea>
+                </div>
+
+                <div class="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="text-[11px] font-extrabold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider">
+                            <i class="fa-solid fa-list-check text-red-500 mr-1"></i> <span data-i18n="labelChecklist">Task Checklist / Sub-Steps (Optional)</span>
+                        </label>
+                        <span id="checklist-builder-count" class="text-[10px] font-bold text-zinc-400">0 Steps</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="checklist-step-input" maxlength="100" data-i18n-placeholder="placeholderChecklist" placeholder="පියවරක් (Step) ඇතුළත් කර + Add ඔබන්න..." 
+                            class="flex-1 bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-xl px-3 py-1.5 text-xs text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600">
+                        <button type="button" id="add-checklist-step-btn" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-white text-xs font-bold cursor-pointer shrink-0">
+                            + Add
+                        </button>
+                    </div>
+                    <div id="checklist-builder-list" class="space-y-1.5 max-h-28 overflow-y-auto"></div>
+                </div>
+
+                <button type="submit" id="submit-post-btn" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-red-600 to-zinc-900 hover:from-red-500 hover:to-zinc-800 text-white font-bold text-sm shadow-lg shadow-red-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span id="submit-btn-text" data-i18n="btnSendTask">පණිවිඩය යවන්න (Send Task)</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div id="delete-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-zinc-950/75 backdrop-blur-sm">
+        <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl w-full max-w-sm p-6 shadow-2xl text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-600 flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <div>
+                <h4 data-i18n="deleteTitle" class="text-base font-extrabold text-zinc-900 dark:text-white">මෙම Task එක මකා දමන්නද?</h4>
+                <p data-i18n="deleteSub" class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">මකා දැමූ පසු මෙම දත්ත නැවත ලබාගත නොහැක.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" id="cancel-delete-btn" data-i18n="btnCancel" class="py-2.5 px-4 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-xs font-bold text-zinc-700 dark:text-zinc-200 cursor-pointer">
+                    අවලංගු කරන්න
+                </button>
+                <button type="button" id="confirm-delete-btn" data-i18n="btnConfirmDelete" class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white cursor-pointer">
+                    ඔව්, මකන්න
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // Full Translations Dictionary (Sinhala, English, Tamil)
+            const TRANSLATIONS = {
+                si: {
+                    brandSub: 'පෞද්ගලික සාමාජික වැඩ සහ පාලන ද්වාරය',
+                    loginHeroDesc: 'ඔබට අදාළ වැඩ පණිවිඩ (Private Tasks) පමණක් ආරක්ෂිතව ලබා ගැනීමට ඔබේ ඡායාරූපය, නම, ID සහ Personal PIN අංකය ඇතුළත් කර පිවිසෙන්න.',
+                    loginHeading: 'Workspace පිවිසුම',
+                    loginSub: 'Member හෝ Admin ලෙස පිවිසෙන්න',
+                    labelMemberPhoto: 'ඔබේ ඡායාරූපය (Member Photo) *',
+                    btnChoosePhoto: 'ඡායාරූපය තෝරන්න',
+                    photoRequiredNote: '* පිවිසීමට ඔබේ ඡායාරූපය අනිවාර්යයෙන් Upload කළ යුතුය.',
+                    photoSelectedNote: '✓ ඡායාරූපය සාර්ථකව තෝරා ගන්නා ලදී.',
+                    labelName: 'සම්පූර්ණ නම (Your Name) *',
+                    placeholderName: 'උදා: Ifrath imtiaz',
+                    labelMemberId: 'Member ID *',
+                    labelAdminId: 'Admin ID *',
+                    labelAdminPin: 'Admin Security PIN *',
+                    placeholderAdminPin: 'Admin PIN ඇතුළත් කරන්න',
+                    labelMemberPin: 'Member Personal PIN *',
+                    placeholderMemberPin: 'ඔබේ රහස් PIN අංකය (අවම ඉලක්කම් 4)',
+                    memberPinHint: 'පළමු වර පිවිසීමේදී ඔබ ලබා දෙන PIN අංකය ඔබේ Member ID එකට ආරක්ෂිතව සුරැකේ.',
+                    btnEnterWorkspace: 'Workspace වෙත පිවිසෙන්න',
+                    metricTotal: 'පණිවිඩ (Tasks)',
+                    metricCompleted: 'අවසන් (Done)',
+                    metricUrgent: 'හදිසි (Urgent)',
+                    searchPlaceholder: 'වැඩ සොයන්න...',
+                    btnNewTask: 'කළ යුතු වැඩය යවන්න',
+                    filterAll: 'සියලුම වැඩ (All)',
+                    filterMy: 'මගේ වැඩ (My Tasks)',
+                    filterOverdue: 'කල් ඉකුත් වූ (Overdue)',
+                    filterUrgent: 'හදිසි (Urgent)',
+                    filterProgress: 'සිදුවෙමින් පවතී',
+                    filterReview: 'පරීක්ෂාවට (Review)',
+                    filterDone: 'අවසන් (Done)',
+                    modalHeading: 'සාමාජිකයාට කළ යුතු වැඩය යවන්න',
+                    modalEditHeading: 'වැඩ පණිවිඩය සංස්කරණය කරන්න (Edit Task)',
+                    modalSub: 'අදාළ පුද්ගලයාට පමණක් පෙනෙන පෞද්ගලික පණිවිඩය',
+                    labelTaskTitle: 'කළ යුතු වැඩෙහි මාතෘකාව (Task Title) *',
+                    placeholderTaskTitle: 'උදා: Client Proposal සකස් කිරීම',
+                    labelRecipientId: 'Member ID (Recipient) *',
+                    labelDueDate: 'Deadline / Due Date',
+                    labelTaskMessage: 'කළ යුතු වැඩය පිළිබඳ පණිවිඩය (Task Message) *',
+                    placeholderTaskMessage: 'අදාළ සාමාජිකයා විසින් කළ යුතු වැඩය පැහැදිලිව මෙහි සඳහන් කරන්න...',
+                    labelChecklist: 'Task Checklist / Sub-Steps (Optional)',
+                    placeholderChecklist: 'පියවරක් (Step) ඇතුළත් කර + Add ඔබන්න...',
+                    btnSendTask: 'පණිවිඩය යවන්න (Send Task)',
+                    btnSaveChanges: 'වෙනස්කම් සුරකින්න (Save Changes)',
+                    deleteTitle: 'මෙම Task එක මකා දමන්නද?',
+                    deleteSub: 'මකා දැමූ පසු මෙම දත්ත නැවත ලබාගත නොහැක.',
+                    btnCancel: 'අවලංගු කරන්න',
+                    btnConfirmDelete: 'ඔව්, මකන්න',
+                    privacyAdmin: 'Admin Command Mode: ඔබට සියලුම සාමාජිකයින්ට පෞද්ගලික වැඩ පණිවිඩ යැවීමට, Edit කිරීමට සහ Delete කිරීමට හැකිය.',
+                    privacyMemberPrefix: 'ආරක්ෂිත පෞද්ගලික පණිවිඩ ක්‍රමය: ඔබට',
+                    privacyMemberSuffix: 'පෙනෙන්නේ Admin විසින් ඔබට පමණක් යොමු කළ වැඩ පණිවිඩ පමණි.',
+                    emptyTitle: 'දැනට පෙන්වීමට වැඩ පණිවිඩ නොමැත.',
+                    emptySub: 'Admin විසින් ඔබේ ID වෙත වැඩක් යොමු කළ විගස මෙහි දිස්වනු ඇත.',
+                    loadingText: 'Workspace දත්ත පූරණය වෙමින් පවතී...',
+                    replyPlaceholder: 'ප්‍රතිචාරයක් (Reply) එක් කරන්න...'
+                },
+                en: {
+                    brandSub: 'Private Member Task & Command Portal',
+                    loginHeroDesc: 'Enter your photo, name, ID, and Personal PIN to securely access private tasks assigned exclusively to you.',
+                    loginHeading: 'Workspace Login',
+                    loginSub: 'Sign in as Member or Admin',
+                    labelMemberPhoto: 'Your Photo (Member Photo) *',
+                    btnChoosePhoto: 'Choose Photo',
+                    photoRequiredNote: '* You must upload your photo to sign in.',
+                    photoSelectedNote: '✓ Photo selected successfully.',
+                    labelName: 'Full Name (Your Name) *',
+                    placeholderName: 'e.g. Ifrath Imtiaz',
+                    labelMemberId: 'Member ID *',
+                    labelAdminId: 'Admin ID *',
+                    labelAdminPin: 'Admin Security PIN *',
+                    placeholderAdminPin: 'Enter Admin PIN',
+                    labelMemberPin: 'Member Personal PIN *',
+                    placeholderMemberPin: 'Your secret PIN (min 4 digits)',
+                    memberPinHint: 'On first login, your chosen PIN is securely bound to your Member ID.',
+                    btnEnterWorkspace: 'Enter Workspace',
+                    metricTotal: 'Total Tasks',
+                    metricCompleted: 'Completed',
+                    metricUrgent: 'Urgent / Overdue',
+                    searchPlaceholder: 'Search tasks...',
+                    btnNewTask: 'Assign New Task',
+                    filterAll: 'All Work',
+                    filterMy: 'My Tasks',
+                    filterOverdue: 'Overdue',
+                    filterUrgent: 'Urgent / High',
+                    filterProgress: 'In Progress',
+                    filterReview: 'Review Needed',
+                    filterDone: 'Completed',
+                    modalHeading: 'Send Task to Member',
+                    modalEditHeading: 'Edit Task Message',
+                    modalSub: 'Private message visible only to the assigned member',
+                    labelTaskTitle: 'Task Title *',
+                    placeholderTaskTitle: 'e.g. Prepare Client Proposal',
+                    labelRecipientId: 'Member ID (Recipient) *',
+                    labelDueDate: 'Deadline / Due Date',
+                    labelTaskMessage: 'Task Message *',
+                    placeholderTaskMessage: 'Clearly describe the task to be completed by the member...',
+                    labelChecklist: 'Task Checklist / Sub-Steps (Optional)',
+                    placeholderChecklist: 'Enter a step and click + Add...',
+                    btnSendTask: 'Send Task',
+                    btnSaveChanges: 'Save Changes',
+                    deleteTitle: 'Delete this Task?',
+                    deleteSub: 'This action cannot be undone once deleted.',
+                    btnCancel: 'Cancel',
+                    btnConfirmDelete: 'Yes, Delete',
+                    privacyAdmin: 'Admin Command Mode: You can assign, edit, and delete private work tasks for all members.',
+                    privacyMemberPrefix: 'End-to-End Role Privacy: You',
+                    privacyMemberSuffix: 'only see private work messages assigned directly to your Member ID.',
+                    emptyTitle: 'No work messages to display yet.',
+                    emptySub: 'Tasks assigned by the Admin to your ID will appear here immediately.',
+                    loadingText: 'Loading workspace data...',
+                    replyPlaceholder: 'Write a reply...'
+                },
+                ta: {
+                    brandSub: 'தனிப்பட்ட உறுப்பினர் பணி மற்றும் கட்டுப்பாட்டு தளம்',
+                    loginHeroDesc: 'உங்களுக்கு ஒதுக்கப்பட்ட தனிப்பட்ட பணிகளைப் பாதுகாப்பாகப் பெற உங்கள் புகைப்படம், பெயர், ID மற்றும் தனிப்பட்ட PIN எண்ணை உள்ளிடவும்.',
+                    loginHeading: 'Workspace உள்நுழைவு',
+                    loginSub: 'உறுப்பினர் அல்லது நிர்வாகியாக உள்நுழையவும்',
+                    labelMemberPhoto: 'உங்கள் புகைப்படம் (Member Photo) *',
+                    btnChoosePhoto: 'புகைப்படத்தைத் தேர்ந்தெடு',
+                    photoRequiredNote: '* உள்நுழைய உங்கள் புகைப்படத்தை பதிவேற்றுவது அவசியம்.',
+                    photoSelectedNote: '✓ புகைப்படம் வெற்றிகரமாக தேர்ந்தெடுக்கப்பட்டது.',
+                    labelName: 'முழுப் பெயர் (Your Name) *',
+                    placeholderName: 'உதா: Ifrath Imtiaz',
+                    labelMemberId: 'Member ID *',
+                    labelAdminId: 'Admin ID *',
+                    labelAdminPin: 'Admin Security PIN *',
+                    placeholderAdminPin: 'Admin PIN எண்ணை உள்ளிடவும்',
+                    labelMemberPin: 'Member Personal PIN *',
+                    placeholderMemberPin: 'உங்கள் இரகசிய PIN (குறைந்தது 4 இலக்கங்கள்)',
+                    memberPinHint: 'முதல் உள்நுழைவின் போது உங்கள் PIN எண் உங்கள் Member ID உடன் பாதுகாப்பாக சேமிக்கப்படும்.',
+                    btnEnterWorkspace: 'Workspace-க்குள் நுழையவும்',
+                    metricTotal: 'மொத்த பணிகள்',
+                    metricCompleted: 'முடிந்தவை',
+                    metricUrgent: 'அவசரமானவை',
+                    searchPlaceholder: 'பணிகளைத் தேடுங்கள்...',
+                    btnNewTask: 'புதிய பணியை அனுப்பு',
+                    filterAll: 'அனைத்தும் (All)',
+                    filterMy: 'எனது பணிகள்',
+                    filterOverdue: 'காலாவதியானவை',
+                    filterUrgent: 'அவசரம் (Urgent)',
+                    filterProgress: 'நடைபெறுகிறது',
+                    filterReview: 'மதிப்பாய்வு (Review)',
+                    filterDone: 'முடிந்தது (Done)',
+                    modalHeading: 'உறுப்பினருக்கு பணியை அனுப்பவும்',
+                    modalEditHeading: 'பணி செய்தியைத் திருத்தவும் (Edit Task)',
+                    modalSub: 'குறிப்பிட்ட நபருக்கு மட்டுமே தெரியும் தனிப்பட்ட செய்தி',
+                    labelTaskTitle: 'பணியின் தலைப்பு (Task Title) *',
+                    placeholderTaskTitle: 'உதா: Client Proposal தயாரித்தல்',
+                    labelRecipientId: 'Member ID (Recipient) *',
+                    labelDueDate: 'கடைசி தேதி (Deadline)',
+                    labelTaskMessage: 'பணி பற்றிய செய்தி (Task Message) *',
+                    placeholderTaskMessage: 'உறுப்பினர் செய்ய வேண்டிய பணியைத் தெளிவாகக் குறிப்பிடவும்...',
+                    labelChecklist: 'பணி சரிபார்ப்புப் பட்டியல் (Checklist - Optional)',
+                    placeholderChecklist: 'ஒரு படியை உள்ளிட்டு + Add அழுத்தவும்...',
+                    btnSendTask: 'பணியை அனுப்பு (Send Task)',
+                    btnSaveChanges: 'மாற்றங்களைச் சேமி (Save Changes)',
+                    deleteTitle: 'இந்த பணியை நீக்கவா?',
+                    deleteSub: 'நீக்கிய பிறகு இந்தத் தரவை மீட்டெடுக்க முடியாது.',
+                    btnCancel: 'ரத்து செய்',
+                    btnConfirmDelete: 'ஆம், நீக்கு',
+                    privacyAdmin: 'Admin Command Mode: அனைத்து உறுப்பினர்களுக்கும் தனிப்பட்ட பணிகளை அனுப்பவும், திருத்தவும், நீக்கவும் முடியும்.',
+                    privacyMemberPrefix: 'பாதுகாப்பான தனிப்பட்ட முறை: உங்களுக்கு',
+                    privacyMemberSuffix: 'நிர்வாகியால் நேரடியாக அனுப்பப்பட்ட பணிகள் மட்டுமே தெரியும்.',
+                    emptyTitle: 'காண்பிக்க பணி செய்திகள் எதுவும் இல்லை.',
+                    emptySub: 'நிர்வாகி உங்கள் ID-க்கு பணியை அனுப்பியவுடன் இங்கே தோன்றும்.',
+                    loadingText: 'தரவு ஏற்றப்படுகிறது...',
+                    replyPlaceholder: 'பதிலை எழுதவும்...'
+                }
+            };
+
+            let currentLang = localStorage.getItem('horizon_lang') || 'si';
+            if (!TRANSLATIONS[currentLang]) currentLang = 'si';
+
+            function t(key) {
+                return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.si[key] || key;
+            }
+
+            // Firebase Realtime Database configuration
+            const RTDB_CANDIDATES = [
+                'https://my-work-f9f45-default-rtdb.asia-southeast1.firebasedatabase.app',
+                'https://my-work-f9f45-default-rtdb.firebaseio.com',
+                'https://my-work-f9f45-default-rtdb.europe-west1.firebasedatabase.app'
+            ];
+            let RTDB_BASE = RTDB_CANDIDATES[0];
+            let RTDB_URL = `${RTDB_BASE}/horizon_works_team.json`;
+            let RTDB_ITEM_BASE = `${RTDB_BASE}/horizon_works_team`;
+            let MEMBER_PINS_BASE = `${RTDB_BASE}/horizon_member_pins`;
+            let BRAND_LOGO_URL = `${RTDB_BASE}/horizon_works_settings/brandLogo.json`;
+
+            function setActiveRtdbBase(baseUrl) {
+                RTDB_BASE = baseUrl;
+                RTDB_URL = `${RTDB_BASE}/horizon_works_team.json`;
+                RTDB_ITEM_BASE = `${RTDB_BASE}/horizon_works_team`;
+                MEMBER_PINS_BASE = `${RTDB_BASE}/horizon_member_pins`;
+                BRAND_LOGO_URL = `${RTDB_BASE}/horizon_works_settings/brandLogo.json`;
+                try { localStorage.setItem('horizon_active_rtdb_base', baseUrl); } catch (e) {}
+            }
+
+            async function resolveWorkingRtdbBase() {
+                try {
+                    const cached = localStorage.getItem('horizon_active_rtdb_base');
+                    if (cached && RTDB_CANDIDATES.includes(cached)) {
+                        setActiveRtdbBase(cached);
+                    }
+                } catch (e) {}
+
+                for (const candidate of RTDB_CANDIDATES) {
+                    try {
+                        const res = await fetch(`${candidate}/.json?shallow=true`, { cache: 'no-store' });
+                        if (res.ok) {
+                            setActiveRtdbBase(candidate);
+                            return true;
+                        }
+                    } catch (e) {}
+                }
+                return false;
+            }
+
+            const ADMIN_ID = 'ADMIN-UWE';
+            const ADMIN_PIN = 'UWE@2027';
+
+            let currentUser = null;
+            let currentLoginRole = 'member';
+            let loginPhotoDataUrl = '';
+            let allWorkItems = [];
+            let currentFilter = 'all';
+            let currentViewMode = 'stream';
+            let searchQuery = '';
+            let isInitialLoading = true;
+            let dbLoadError = '';
+            let lastRenderedSignature = '';
+            let builderChecklist = [];
+            let pendingDeleteDocId = '';
+
+            // Apply Language to entire UI
+            function applyLanguage(lang) {
+                if (!TRANSLATIONS[lang]) lang = 'si';
+                currentLang = lang;
+                document.documentElement.lang = lang;
+                try { localStorage.setItem('horizon_lang', lang); } catch (e) {}
+
+                const langSelect = document.getElementById('language-select');
+                if (langSelect && langSelect.value !== lang) {
+                    langSelect.value = lang;
+                }
+
+                document.querySelectorAll('[data-i18n]').forEach((el) => {
+                    const key = el.getAttribute('data-i18n');
+                    if (key && TRANSLATIONS[lang][key]) {
+                        el.textContent = TRANSLATIONS[lang][key];
+                    }
+                });
+
+                document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+                    const key = el.getAttribute('data-i18n-placeholder');
+                    if (key && TRANSLATIONS[lang][key]) {
+                        el.placeholder = TRANSLATIONS[lang][key];
+                    }
+                });
+
+                const loginIdLabel = document.getElementById('login-id-label');
+                if (loginIdLabel) {
+                    loginIdLabel.textContent = currentLoginRole === 'admin' ? t('labelAdminId') : t('labelMemberId');
+                }
+
+                const loginPhotoStatus = document.getElementById('login-photo-status');
+                if (loginPhotoStatus) {
+                    loginPhotoStatus.textContent = loginPhotoDataUrl ? t('photoSelectedNote') : t('photoRequiredNote');
+                }
+
+                if (currentUser) {
+                    const privacyText = document.getElementById('privacy-banner-text');
+                    if (privacyText) {
+                        if (currentUser.role === 'admin') {
+                            privacyText.textContent = t('privacyAdmin');
+                        } else {
+                            privacyText.textContent = `${t('privacyMemberPrefix')} (${currentUser.id}) ${t('privacyMemberSuffix')}`;
+                        }
+                    }
+                    renderWorkItems();
+                }
+            }
+
+            const languageSelectEl = document.getElementById('language-select');
+            if (languageSelectEl) {
+                languageSelectEl.addEventListener('change', (e) => {
+                    applyLanguage(e.target.value);
+                    const langNames = { si: 'සිංහල', en: 'English', ta: 'தமிழ்' };
+                    showToast(`Language: ${langNames[e.target.value] || e.target.value}`, 'info');
+                });
+            }
+
+            // Custom Brand Logo Loader
+            async function loadCustomBrandLogo() {
+                const applyLogoSrc = (src) => {
+                    if (!src) return;
+                    const headerImg = document.getElementById('header-brand-dp');
+                    const loginImg = document.getElementById('login-brand-dp');
+                    const headerFallback = document.getElementById('header-dp-fallback');
+                    const loginFallback = document.getElementById('login-dp-fallback');
+                    if (headerImg) {
+                        headerImg.src = src;
+                        headerImg.style.display = 'block';
+                    }
+                    if (loginImg) {
+                        loginImg.src = src;
+                        loginImg.style.display = 'block';
+                    }
+                    if (headerFallback) headerFallback.classList.add('hidden');
+                    if (loginFallback) loginFallback.classList.add('hidden');
+                };
+
+                try {
+                    const cachedLogo = localStorage.getItem('horizon_custom_brand_logo');
+                    if (cachedLogo) applyLogoSrc(cachedLogo);
+                } catch (e) {}
+
+                try {
+                    const res = await fetch(BRAND_LOGO_URL, { cache: 'no-store' });
+                    if (res.ok) {
+                        const remoteLogo = await res.json();
+                        if (typeof remoteLogo === 'string' && remoteLogo.startsWith('data:image/')) {
+                            applyLogoSrc(remoteLogo);
+                            try { localStorage.setItem('horizon_custom_brand_logo', remoteLogo); } catch (e) {}
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            // Splash Animation
+            (function runSplash() {
+                const splash = document.getElementById('ayubowan-splash');
+                const typedEl = document.getElementById('ayubowan-typed-text');
+                const word = 'Ayubowan...';
+                let idx = 0;
+                const timer = setInterval(() => {
+                    if (typedEl && idx < word.length) {
+                        typedEl.textContent += word[idx++];
+                    } else {
+                        clearInterval(timer);
+                        setTimeout(() => {
+                            if (splash) {
+                                splash.classList.add('opacity-0', 'pointer-events-none');
+                                setTimeout(() => splash.remove(), 700);
+                            }
+                        }, 450);
+                    }
+                }, 75);
+            })();
+
+            function showToast(message, type = 'info') {
+                const container = document.getElementById('toast-container');
+                if (!container) return;
+                const colors = {
+                    success: 'bg-emerald-600 text-white border-emerald-500',
+                    error: 'bg-rose-600 text-white border-rose-500',
+                    info: 'bg-zinc-900 text-white border-zinc-700'
+                };
+                const toast = document.createElement('div');
+                toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border text-xs font-bold shadow-xl transition-all duration-300 ${colors[type] || colors.info}`;
+                toast.textContent = message;
+                container.appendChild(toast);
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-x-4');
+                    setTimeout(() => toast.remove(), 300);
+                }, 3200);
+            }
+
+            // Theme Toggle
+            const themeToggleBtn = document.getElementById('theme-toggle-btn');
+            const themeToggleIcon = document.getElementById('theme-toggle-icon');
+            function applyTheme(theme) {
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    if (themeToggleIcon) themeToggleIcon.className = 'fa-solid fa-sun text-amber-400 text-xs';
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    if (themeToggleIcon) themeToggleIcon.className = 'fa-solid fa-moon text-red-600 text-xs';
+                }
+            }
+            applyTheme(localStorage.getItem('horizon_theme') || 'light');
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+                    localStorage.setItem('horizon_theme', next);
+                    applyTheme(next);
+                });
+            }
+
+            function compressImageFile(file, maxSize = 240) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        const img = new Image();
+                        img.onload = () => {
+                            const canvas = document.createElement('canvas');
+                            let w = img.width;
+                            let h = img.height;
+                            if (w > h && w > maxSize) {
+                                h = Math.round((h * maxSize) / w);
+                                w = maxSize;
+                            } else if (h >= w && h > maxSize) {
+                                w = Math.round((w * maxSize) / h);
+                                h = maxSize;
+                            }
+                            canvas.width = w;
+                            canvas.height = h;
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, w, h);
+                            resolve(canvas.toDataURL('image/jpeg', 0.8));
+                        };
+                        img.onerror = reject;
+                        img.src = ev.target.result;
+                    };
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            // Brand Logo Upload
+            const brandLogoTrigger = document.getElementById('brand-logo-trigger');
+            const headerLogoBtn = document.getElementById('header-logo-btn');
+            const brandLogoInput = document.getElementById('brand-logo-input');
+            [brandLogoTrigger, headerLogoBtn].forEach((btn) => {
+                if (btn && brandLogoInput) {
+                    btn.addEventListener('click', () => brandLogoInput.click());
+                }
+            });
+            if (brandLogoInput) {
+                brandLogoInput.addEventListener('change', async (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    try {
+                        const dataUrl = await compressImageFile(file, 260);
+                        localStorage.setItem('horizon_custom_brand_logo', dataUrl);
+                        await loadCustomBrandLogo();
+                        await fetch(BRAND_LOGO_URL, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(dataUrl)
+                        }).catch(() => {});
+                        showToast('Team Logo updated!', 'success');
+                    } catch (err) {
+                        showToast('Failed to upload logo.', 'error');
+                    }
+                });
+            }
+
+            // Role Switcher
+            const roleMemberBtn = document.getElementById('role-member-btn');
+            const roleAdminBtn = document.getElementById('role-admin-btn');
+            const adminPinGroup = document.getElementById('admin-pin-group');
+            const memberPinGroup = document.getElementById('member-pin-group');
+            const loginIdLabel = document.getElementById('login-id-label');
+            const loginMemberIdInput = document.getElementById('login-member-id');
+            const loginMemberPinInput = document.getElementById('login-member-pin');
+            const loginAdminPinInput = document.getElementById('login-admin-pin');
+
+            function setLoginRole(role) {
+                currentLoginRole = role;
+                if (role === 'admin') {
+                    if (roleAdminBtn) roleAdminBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white shadow-sm transition-all cursor-pointer';
+                    if (roleMemberBtn) roleMemberBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer';
+                    if (adminPinGroup) adminPinGroup.classList.remove('hidden');
+                    if (memberPinGroup) memberPinGroup.classList.add('hidden');
+                    if (loginMemberPinInput) loginMemberPinInput.required = false;
+                    if (loginAdminPinInput) loginAdminPinInput.required = true;
+                    if (loginIdLabel) loginIdLabel.textContent = t('labelAdminId');
+                    if (loginMemberIdInput) loginMemberIdInput.placeholder = '';
+                } else {
+                    if (roleMemberBtn) roleMemberBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition-all cursor-pointer';
+                    if (roleAdminBtn) roleAdminBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer';
+                    if (adminPinGroup) adminPinGroup.classList.add('hidden');
+                    if (memberPinGroup) memberPinGroup.classList.remove('hidden');
+                    if (loginMemberPinInput) loginMemberPinInput.required = true;
+                    if (loginAdminPinInput) loginAdminPinInput.required = false;
+                    if (loginIdLabel) loginIdLabel.textContent = t('labelMemberId');
+                    if (loginMemberIdInput) loginMemberIdInput.placeholder = 'IHD-101';
+                }
+            }
+            if (roleMemberBtn) roleMemberBtn.addEventListener('click', () => setLoginRole('member'));
+            if (roleAdminBtn) roleAdminBtn.addEventListener('click', () => setLoginRole('admin'));
+
+            // Login Photo Upload
+            const loginPhotoInput = document.getElementById('login-photo-input');
+            const loginPhotoPreview = document.getElementById('login-photo-preview');
+            const loginPhotoPlaceholder = document.getElementById('login-photo-placeholder');
+            const loginPhotoStatus = document.getElementById('login-photo-status');
+            if (loginPhotoInput) {
+                loginPhotoInput.addEventListener('change', async (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    try {
+                        loginPhotoDataUrl = await compressImageFile(file, 200);
+                        if (loginPhotoPreview) {
+                            loginPhotoPreview.src = loginPhotoDataUrl;
+                            loginPhotoPreview.classList.remove('hidden');
+                        }
+                        if (loginPhotoPlaceholder) loginPhotoPlaceholder.classList.add('hidden');
+                        if (loginPhotoStatus) {
+                            loginPhotoStatus.textContent = t('photoSelectedNote');
+                            loginPhotoStatus.className = 'text-[11px] text-emerald-600 dark:text-emerald-400 font-bold mt-1';
+                        }
+                    } catch (err) {
+                        showToast('Error processing photo.', 'error');
+                    }
+                });
+            }
+
+            async function hashMemberPin(pin) {
+                const raw = `HWT_PIN_SALT_2026:${String(pin).trim()}`;
+                try {
+                    if (window.crypto && window.crypto.subtle) {
+                        const encoded = new TextEncoder().encode(raw);
+                        const buf = await window.crypto.subtle.digest('SHA-256', encoded);
+                        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+                    }
+                } catch (e) {}
+                let h = 2166136261;
+                for (let i = 0; i < raw.length; i++) {
+                    h ^= raw.charCodeAt(i);
+                    h = Math.imul(h, 16777619);
+                }
+                return (h >>> 0).toString(16).padStart(8, '0');
+            }
+
+            async function verifyOrRegisterMemberPin(memberId, rawPin, memberName, photoUrl) {
+                const cleanPin = String(rawPin || '').trim();
+                if (cleanPin.length < 4) {
+                    return { ok: false, message: 'PIN must be at least 4 characters.' };
+                }
+                const pinHash = await hashMemberPin(cleanPin);
+                const localKey = `horizon_pin_${memberId}`;
+                const pinEndpoint = `${MEMBER_PINS_BASE}/${encodeURIComponent(memberId)}.json`;
+
+                try {
+                    const res = await fetch(pinEndpoint, { cache: 'no-store' });
+                    if (res.status === 401 || res.status === 403) {
+                        return { ok: false, message: 'Firebase Database Rules (.read / .write) permission denied.' };
+                    }
+                    if (res.ok) {
+                        const record = await res.json();
+                        if (record && record.pinHash) {
+                            if (record.pinHash !== pinHash) {
+                                return { ok: false, message: 'Incorrect Personal PIN!' };
+                            }
+                            try { localStorage.setItem(localKey, pinHash); } catch (e) {}
+                            fetch(pinEndpoint, {
+                                method: 'PATCH',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ name: memberName, photo: photoUrl, lastLoginAt: Date.now() })
+                            }).catch(() => {});
+                            return { ok: true };
+                        } else {
+                            const saveRes = await fetch(pinEndpoint, {
+                                method: 'PUT',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    memberId,
+                                    name: memberName,
+                                    photo: photoUrl,
+                                    pinHash,
+                                    createdAt: Date.now(),
+                                    lastLoginAt: Date.now()
+                                })
+                            });
+                            if (!saveRes.ok && (saveRes.status === 401 || saveRes.status === 403)) {
+                                return { ok: false, message: 'Database write permission denied.' };
+                            }
+                            try { localStorage.setItem(localKey, pinHash); } catch (e) {}
+                            return { ok: true };
+                        }
+                    }
+                } catch (e) {}
+
+                try {
+                    const savedLocal = localStorage.getItem(localKey);
+                    if (savedLocal && savedLocal !== pinHash) {
+                        return { ok: false, message: 'Incorrect Personal PIN!' };
+                    }
+                    localStorage.setItem(localKey, pinHash);
+                } catch (e) {}
+                return { ok: true };
+            }
+
+            function enterWorkspace(userObj) {
+                currentUser = userObj;
+                try { localStorage.setItem('horizon_active_user', JSON.stringify(userObj)); } catch (e) {}
+
+                document.getElementById('login-view').classList.add('hidden');
+                document.getElementById('workspace-view').classList.remove('hidden');
+
+                const navBox = document.getElementById('nav-profile-box');
+                navBox.classList.remove('hidden');
+                navBox.classList.add('flex');
+                document.getElementById('nav-user-name').textContent = userObj.name;
+                document.getElementById('nav-user-id').textContent = userObj.id;
+
+                const navPhoto = document.getElementById('nav-user-photo');
+                const navAvatar = document.getElementById('nav-avatar');
+                if (userObj.photo) {
+                    navPhoto.src = userObj.photo;
+                    navPhoto.classList.remove('hidden');
+                    navAvatar.classList.add('hidden');
+                } else {
+                    navAvatar.textContent = (userObj.name || 'M')[0].toUpperCase();
+                    navPhoto.classList.add('hidden');
+                    navAvatar.classList.remove('hidden');
+                }
+
+                const adminBadge = document.getElementById('nav-admin-badge');
+                const composerBtn = document.getElementById('open-composer-btn');
+                const privacyText = document.getElementById('privacy-banner-text');
+
+                if (userObj.role === 'admin') {
+                    adminBadge.classList.remove('hidden');
+                    composerBtn.classList.remove('hidden');
+                    composerBtn.classList.add('inline-flex');
+                    privacyText.textContent = t('privacyAdmin');
+                } else {
+                    adminBadge.classList.add('hidden');
+                    composerBtn.classList.add('hidden');
+                    composerBtn.classList.remove('inline-flex');
+                    privacyText.textContent = `${t('privacyMemberPrefix')} (${userObj.id}) ${t('privacyMemberSuffix')}`;
+                }
+
+                renderWorkItems();
+            }
+
+            function checkSavedProfile() {
+                try {
+                    const raw = localStorage.getItem('horizon_active_user');
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && parsed.id && parsed.name && parsed.photo) {
+                            enterWorkspace(parsed);
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            const loginForm = document.getElementById('login-form');
+            if (loginForm) {
+                loginForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const name = (document.getElementById('login-name').value || '').trim();
+                    const memberId = (document.getElementById('login-member-id').value || '').trim().toUpperCase();
+
+                    if (!loginPhotoDataUrl) {
+                        showToast(t('photoRequiredNote'), 'error');
+                        return;
+                    }
+                    if (!name || !memberId) {
+                        showToast('Please enter Name and ID.', 'error');
+                        return;
+                    }
+
+                    if (currentLoginRole === 'admin') {
+                        const adminPin = (document.getElementById('login-admin-pin').value || '').trim();
+                        if (memberId !== ADMIN_ID || adminPin !== ADMIN_PIN) {
+                            showToast('Invalid Admin ID or PIN!', 'error');
+                            return;
+                        }
+                        enterWorkspace({ role: 'admin', name, id: memberId, photo: loginPhotoDataUrl });
+                        showToast('Signed in as Admin!', 'success');
+                    } else {
+                        const memberPin = (document.getElementById('login-member-pin').value || '').trim();
+                        const check = await verifyOrRegisterMemberPin(memberId, memberPin, name, loginPhotoDataUrl);
+                        if (!check.ok) {
+                            showToast(check.message, 'error');
+                            return;
+                        }
+                        enterWorkspace({ role: 'member', name, id: memberId, photo: loginPhotoDataUrl });
+                        showToast(`Welcome, ${name}!`, 'success');
+                    }
+                });
+            }
+
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    currentUser = null;
+                    try { localStorage.removeItem('horizon_active_user'); } catch (e) {}
+                    document.getElementById('workspace-view').classList.add('hidden');
+                    document.getElementById('nav-profile-box').classList.add('hidden');
+                    document.getElementById('nav-profile-box').classList.remove('flex');
+                    document.getElementById('login-view').classList.remove('hidden');
+                    showToast('Signed out from Workspace.', 'info');
+                });
+            }
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            // Checklist Builder
+            function renderBuilderChecklist() {
+                const list = document.getElementById('checklist-builder-list');
+                const countEl = document.getElementById('checklist-builder-count');
+                if (countEl) countEl.textContent = `${builderChecklist.length} Steps`;
+                if (!list) return;
+                list.innerHTML = builderChecklist.map((step, idx) => `
+                    <div class="flex items-center justify-between gap-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs">
+                        <span class="truncate text-zinc-800 dark:text-zinc-200">${idx + 1}. ${escapeHtml(step.text)}</span>
+                        <button type="button" data-remove-step="${idx}" class="text-rose-500 hover:text-rose-600 font-bold px-1 cursor-pointer">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                `).join('');
+                list.querySelectorAll('[data-remove-step]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const i = Number(btn.getAttribute('data-remove-step'));
+                        builderChecklist.splice(i, 1);
+                        renderBuilderChecklist();
+                    });
+                });
+            }
+
+            const addChecklistStepBtn = document.getElementById('add-checklist-step-btn');
+            const checklistStepInput = document.getElementById('checklist-step-input');
+            if (addChecklistStepBtn && checklistStepInput) {
+                addChecklistStepBtn.addEventListener('click', () => {
+                    const text = checklistStepInput.value.trim();
+                    if (!text) return;
+                    builderChecklist.push({ text, done: false });
+                    checklistStepInput.value = '';
+                    renderBuilderChecklist();
+                });
+            }
+
+            // Composer Modal Open/Close & Edit
+            const composerModal = document.getElementById('composer-modal');
+            const openComposerBtn = document.getElementById('open-composer-btn');
+            const closeComposerBtn = document.getElementById('close-composer-btn');
+            const workForm = document.getElementById('work-form');
+            const workMessageInput = document.getElementById('work-message');
+            const charCountEl = document.getElementById('char-count');
+
+            if (workMessageInput && charCountEl) {
+                workMessageInput.addEventListener('input', () => {
+                    charCountEl.textContent = `${workMessageInput.value.length} / 500`;
+                });
+            }
+
+            function openComposerForCreate() {
+                document.getElementById('edit-doc-id').value = '';
+                document.getElementById('composer-modal-title').textContent = t('modalHeading');
+                document.getElementById('submit-btn-text').textContent = t('btnSendTask');
+                workForm.reset();
+                builderChecklist = [];
+                renderBuilderChecklist();
+                if (charCountEl) charCountEl.textContent = '0 / 500';
+                composerModal.classList.remove('hidden');
+                composerModal.classList.add('flex');
+            }
+
+            function openComposerForEdit(item) {
+                document.getElementById('edit-doc-id').value = item.docId || '';
+                document.getElementById('composer-modal-title').textContent = t('modalEditHeading');
+                document.getElementById('submit-btn-text').textContent = t('btnSaveChanges');
+                document.getElementById('work-title').value = item.title || '';
+                document.getElementById('work-assignee').value = item.targetMemberId || '';
+                document.getElementById('work-due-date').value = item.dueDate || '';
+                document.getElementById('work-message').value = item.message || '';
+                if (charCountEl) charCountEl.textContent = `${(item.message || '').length} / 500`;
+                builderChecklist = Array.isArray(item.checklist) ? item.checklist.map((s) => ({ ...s })) : [];
+                renderBuilderChecklist();
+                composerModal.classList.remove('hidden');
+                composerModal.classList.add('flex');
+            }
+
+            if (openComposerBtn) openComposerBtn.addEventListener('click', openComposerForCreate);
+            if (closeComposerBtn) {
+                closeComposerBtn.addEventListener('click', () => {
+                    composerModal.classList.add('hidden');
+                    composerModal.classList.remove('flex');
+                });
+            }
+
+            if (workForm) {
+                workForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    if (!currentUser || currentUser.role !== 'admin') return;
+
+                    const editDocId = document.getElementById('edit-doc-id').value.trim();
+                    const existingItem = editDocId ? allWorkItems.find((x) => x.docId === editDocId) : null;
+
+                    const payload = {
+                        title: document.getElementById('work-title').value.trim(),
+                        priority: (existingItem && existingItem.priority) || 'Normal',
+                        status: (existingItem && existingItem.status) || 'In Progress',
+                        department: (existingItem && existingItem.department) || 'General',
+                        targetMemberId: document.getElementById('work-assignee').value.trim().toUpperCase(),
+                        dueDate: document.getElementById('work-due-date').value || '',
+                        message: document.getElementById('work-message').value.trim(),
+                        checklist: builderChecklist,
+                        senderName: currentUser.name,
+                        senderId: currentUser.id
+                    };
+
+                    try {
+                        if (editDocId) {
+                            payload.updatedAt = Date.now();
+                            const res = await fetch(`${RTDB_ITEM_BASE}/${encodeURIComponent(editDocId)}.json`, {
+                                method: 'PATCH',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(payload)
+                            });
+                            if (!res.ok) throw new Error('Update failed');
+                            showToast('Task updated successfully!', 'success');
+                        } else {
+                            payload.createdAt = Date.now();
+                            payload.replies = [];
+                            const res = await fetch(RTDB_URL, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(payload)
+                            });
+                            if (!res.ok) throw new Error('Create failed');
+                            showToast(`Task sent to ${payload.targetMemberId}!`, 'success');
+                        }
+                        composerModal.classList.add('hidden');
+                        composerModal.classList.remove('flex');
+                        await loadFromRealtimeDB(true);
+                    } catch (err) {
+                        showToast('Error saving to Database. Check rules.', 'error');
+                    }
+                });
+            }
+
+            // Delete Modal
+            const deleteModal = document.getElementById('delete-confirm-modal');
+            const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
+            const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+
+            function askDeleteTask(docId) {
+                pendingDeleteDocId = docId;
+                deleteModal.classList.remove('hidden');
+                deleteModal.classList.add('flex');
+            }
+            if (cancelDeleteBtn) {
+                cancelDeleteBtn.addEventListener('click', () => {
+                    pendingDeleteDocId = '';
+                    deleteModal.classList.add('hidden');
+                    deleteModal.classList.remove('flex');
+                });
+            }
+            if (confirmDeleteBtn) {
+                confirmDeleteBtn.addEventListener('click', async () => {
+                    if (!pendingDeleteDocId) return;
+                    try {
+                        const res = await fetch(`${RTDB_ITEM_BASE}/${encodeURIComponent(pendingDeleteDocId)}.json`, { method: 'DELETE' });
+                        if (!res.ok) throw new Error('Delete failed');
+                        showToast('Task deleted.', 'success');
+                        await loadFromRealtimeDB(true);
+                    } catch (e) {
+                        showToast('Failed to delete task.', 'error');
+                    } finally {
+                        pendingDeleteDocId = '';
+                        deleteModal.classList.add('hidden');
+                        deleteModal.classList.remove('flex');
+                    }
+                });
+            }
+
+            function isTaskOverdue(item) {
+                if (!item || !item.dueDate || item.status === 'Completed') return false;
+                const due = new Date(item.dueDate).getTime();
+                return !Number.isNaN(due) && due < Date.now();
+            }
+
+            function buildTaskCardHtml(item) {
+                const overdue = isTaskOverdue(item);
+                const checklist = Array.isArray(item.checklist) ? item.checklist : [];
+                const doneSteps = checklist.filter((s) => s.done).length;
+                const replies = Array.isArray(item.replies) ? item.replies : [];
+                const isAdmin = currentUser && currentUser.role === 'admin';
+
+                const statusColors = {
+                    'In Progress': 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30',
+                    'Review Needed': 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30',
+                    'Completed': 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
+                };
+
+                return `
+                    <article class="bg-white dark:bg-zinc-900 border ${overdue ? 'border-rose-500 ring-1 ring-rose-500/30' : 'border-zinc-200 dark:border-zinc-800'} rounded-3xl p-5 shadow-sm flex flex-col justify-between gap-4">
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-zinc-900 dark:bg-zinc-800 text-white font-mono text-[11px] font-bold">
+                                        <i class="fa-solid fa-user-lock text-red-400 mr-1"></i>${escapeHtml(item.targetMemberId)}
+                                    </span>
+                                    <span class="px-2.5 py-0.5 rounded-lg border text-[11px] font-bold ${statusColors[item.status] || statusColors['In Progress']}">
+                                        ${escapeHtml(item.status || 'In Progress')}
+                                    </span>
+                                    ${item.priority === 'High' ? '<span class="px-2 py-0.5 rounded-lg bg-rose-600 text-white text-[10px] font-black uppercase">URGENT</span>' : ''}
+                                    ${overdue ? '<span class="px-2 py-0.5 rounded-lg bg-rose-600/15 text-rose-600 dark:text-rose-400 border border-rose-500/40 text-[10px] font-black uppercase">OVERDUE</span>' : ''}
+                                </div>
+                                ${isAdmin ? `
+                                    <div class="flex items-center gap-1.5">
+                                        <button type="button" data-edit-id="${escapeHtml(item.docId)}" title="Edit Task" class="w-7 h-7 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-300 flex items-center justify-center text-xs cursor-pointer">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+                                        <button type="button" data-delete-id="${escapeHtml(item.docId)}" title="Delete Task" class="w-7 h-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center text-xs cursor-pointer">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </div>
+                                ` : ''}
+                            </div>
+
+                            <div>
+                                <h3 class="text-base font-extrabold text-zinc-900 dark:text-white mt-0.5">${escapeHtml(item.title)}</h3>
+                                <p class="text-xs text-zinc-600 dark:text-zinc-300 mt-1.5 leading-relaxed whitespace-pre-line">${escapeHtml(item.message)}</p>
+                            </div>
+
+                            ${item.dueDate ? `
+                                <div class="text-[11px] font-semibold ${overdue ? 'text-rose-600 dark:text-rose-400' : 'text-zinc-500 dark:text-zinc-400'} flex items-center gap-1.5">
+                                    <i class="fa-regular fa-clock"></i>
+                                    <span>Deadline: ${escapeHtml(item.dueDate.replace('T', ' '))}</span>
+                                </div>
+                            ` : ''}
+
+                            ${checklist.length > 0 ? `
+                                <div class="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800 space-y-2">
+                                    <div class="flex items-center justify-between text-[11px] font-bold text-zinc-600 dark:text-zinc-400">
+                                        <span>Checklist Progress</span>
+                                        <span>${doneSteps}/${checklist.length} Done</span>
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        ${checklist.map((st, idx) => `
+                                            <label class="flex items-center gap-2 text-xs cursor-pointer select-none">
+                                                <input type="checkbox" data-toggle-step="${escapeHtml(item.docId)}:${idx}" ${st.done ? 'checked' : ''} class="rounded text-red-600 focus:ring-red-500 cursor-pointer">
+                                                <span class="${st.done ? 'line-through text-zinc-400' : 'text-zinc-800 dark:text-zinc-200'}">${escapeHtml(st.text)}</span>
+                                            </label>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <div class="pt-3 border-t border-zinc-200 dark:border-zinc-800 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+                                <span>
+                                    ${item.seenAt ? `<i class="fa-solid fa-check-double text-emerald-500 mr-1"></i>Seen: ${new Date(item.seenAt).toLocaleString()}` : '<i class="fa-regular fa-eye-slash mr-1"></i>Unseen'}
+                                </span>
+                                <div class="flex items-center gap-1.5">
+                                    ${!isAdmin && !item.seenAt ? `
+                                        <button type="button" data-mark-seen="${escapeHtml(item.docId)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">
+                                            Mark Seen
+                                        </button>
+                                    ` : ''}
+                                    <select data-status-select="${escapeHtml(item.docId)}" class="bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-2 py-1 text-[11px] font-bold text-zinc-800 dark:text-zinc-200 cursor-pointer">
+                                        <option value="In Progress" ${item.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                                        <option value="Review Needed" ${item.status === 'Review Needed' ? 'selected' : ''}>Review Needed</option>
+                                        <option value="Completed" ${item.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            ${replies.length > 0 ? `
+                                <div class="space-y-1.5 max-h-28 overflow-y-auto bg-zinc-50 dark:bg-zinc-950 rounded-xl p-2.5 border border-zinc-200/70 dark:border-zinc-800">
+                                    ${replies.map((r) => `
+                                        <div class="flex items-start gap-2 text-xs">
+                                            ${r.authorPhoto ? `<img src="${escapeHtml(r.authorPhoto)}" alt="" class="w-5 h-5 rounded-full object-cover shrink-0 mt-0.5">` : ''}
+                                            <div class="min-w-0">
+                                                <span class="font-bold text-zinc-900 dark:text-white">${escapeHtml(r.authorName)}:</span>
+                                                <span class="text-zinc-600 dark:text-zinc-300">${escapeHtml(r.text)}</span>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+
+                            <form data-reply-form="${escapeHtml(item.docId)}" class="flex items-center gap-2">
+                                <input type="text" placeholder="${escapeHtml(t('replyPlaceholder'))}" class="flex-1 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-3 py-1.5 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-red-600">
+                                <button type="submit" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-white text-xs font-bold cursor-pointer">
+                                    <i class="fa-solid fa-reply"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </article>
+                `;
+            }
+
+            function renderWorkItems() {
+                const container = document.getElementById('work-container');
+                if (!container || !currentUser) return;
+
+                const visibleItems = allWorkItems.filter((item) => {
+                    if (currentUser.role === 'admin') return true;
+                    return String(item.targetMemberId || '').toUpperCase() === String(currentUser.id || '').toUpperCase();
+                });
+
+                document.getElementById('metric-total').textContent = visibleItems.length;
+                document.getElementById('metric-completed').textContent = visibleItems.filter((i) => i.status === 'Completed').length;
+                document.getElementById('metric-urgent').textContent = visibleItems.filter((i) => i.priority === 'High' || isTaskOverdue(i)).length;
+
+                if (isInitialLoading) {
+                    container.innerHTML = `<div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-10 text-center text-xs font-bold text-zinc-500">${escapeHtml(t('loadingText'))}</div>`;
+                    return;
+                }
+
+                if (dbLoadError) {
+                    container.innerHTML = `
+                        <div class="bg-rose-500/10 border border-rose-500/30 rounded-3xl p-8 text-center space-y-3">
+                            <i class="fa-solid fa-triangle-exclamation text-2xl text-rose-600"></i>
+                            <p class="text-xs font-bold text-rose-600 dark:text-rose-400">${escapeHtml(dbLoadError)}</p>
+                            <button type="button" id="retry-db-btn" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold cursor-pointer">Retry</button>
+                        </div>
+                    `;
+                    const retryBtn = document.getElementById('retry-db-btn');
+                    if (retryBtn) retryBtn.addEventListener('click', () => loadFromRealtimeDB(true));
+                    return;
+                }
+
+                const filtered = visibleItems.filter((item) => {
+                    if (currentFilter === 'my' && String(item.targetMemberId || '').toUpperCase() !== currentUser.id) return false;
+                    if (currentFilter === 'Overdue' && !isTaskOverdue(item)) return false;
+                    if (currentFilter === 'High' && item.priority !== 'High') return false;
+                    if (['In Progress', 'Review Needed', 'Completed'].includes(currentFilter) && item.status !== currentFilter) return false;
+                    if (searchQuery) {
+                        const hay = `${item.title || ''} ${item.message || ''} ${item.targetMemberId || ''}`.toLowerCase();
+                        if (!hay.includes(searchQuery.toLowerCase())) return false;
+                    }
+                    return true;
+                });
+
+                if (filtered.length === 0) {
+                    container.innerHTML = `
+                        <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-12 text-center space-y-2">
+                            <i class="fa-solid fa-inbox text-2xl text-zinc-400"></i>
+                            <p class="text-sm font-bold text-zinc-700 dark:text-zinc-300">${escapeHtml(t('emptyTitle'))}</p>
+                            <p class="text-xs text-zinc-500">${escapeHtml(t('emptySub'))} (${escapeHtml(currentUser.id)})</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                if (currentViewMode === 'board') {
+                    const cols = ['In Progress', 'Review Needed', 'Completed'];
+                    container.innerHTML = `
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                            ${cols.map((col) => {
+                                const colItems = filtered.filter((i) => (i.status || 'In Progress') === col);
+                                return `
+                                    <div class="bg-zinc-100/80 dark:bg-zinc-950/70 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 space-y-3">
+                                        <div class="flex items-center justify-between px-1">
+                                            <span class="text-xs font-extrabold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">${col}</span>
+                                            <span class="px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-[11px] font-bold">${colItems.length}</span>
+                                        </div>
+                                        <div class="space-y-3">
+                                            ${colItems.map(buildTaskCardHtml).join('')}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            ${filtered.map(buildTaskCardHtml).join('')}
+                        </div>
+                    `;
+                }
+
+                container.querySelectorAll('[data-edit-id]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.getAttribute('data-edit-id');
+                        const target = allWorkItems.find((x) => x.docId === id);
+                        if (target) openComposerForEdit(target);
+                    });
+                });
+
+                container.querySelectorAll('[data-delete-id]').forEach((btn) => {
+                    btn.addEventListener('click', () => askDeleteTask(btn.getAttribute('data-delete-id')));
+                });
+
+                container.querySelectorAll('[data-mark-seen]').forEach((btn) => {
+                    btn.addEventListener('click', async () => {
+                        const id = btn.getAttribute('data-mark-seen');
+                        await fetch(`${RTDB_ITEM_BASE}/${encodeURIComponent(id)}.json`, {
+                            method: 'PATCH',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ seenAt: Date.now() })
+                        }).catch(() => {});
+                        loadFromRealtimeDB(true);
+                    });
+                });
+
+                container.querySelectorAll('[data-status-select]').forEach((sel) => {
+                    sel.addEventListener('change', async () => {
+                        const id = sel.getAttribute('data-status-select');
+                        await fetch(`${RTDB_ITEM_BASE}/${encodeURIComponent(id)}.json`, {
+                            method: 'PATCH',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ status: sel.value })
+                        }).catch(() => {});
+                        showToast('Status updated.', 'success');
+                        loadFromRealtimeDB(true);
+                    });
+                });
+
+                container.querySelectorAll('[data-toggle-step]').forEach((chk) => {
+                    chk.addEventListener('change', async () => {
+                        const [id, idxStr] = chk.getAttribute('data-toggle-step').split(':');
+                        const item = allWorkItems.find((x) => x.docId === id);
+                        if (!item || !Array.isArray(item.checklist)) return;
+                        const updated = item.checklist.map((s, i) => (i === Number(idxStr) ? { ...s, done: chk.checked } : s));
+                        await fetch(`${RTDB_ITEM_BASE}/${encodeURIComponent(id)}.json`, {
+                            method: 'PATCH',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ checklist: updated })
+                        }).catch(() => {});
+                        loadFromRealtimeDB(true);
+                    });
+                });
+
+                container.querySelectorAll('[data-reply-form]').forEach((form) => {
+                    form.addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        const id = form.getAttribute('data-reply-form');
+                        const input = form.querySelector('input');
+                        const text = (input && input.value || '').trim();
+                        if (!text || !currentUser) return;
+                        const item = allWorkItems.find((x) => x.docId === id);
+                        const replies = Array.isArray(item && item.replies) ? [...item.replies] : [];
+                        replies.push({
+                            authorName: currentUser.name,
+                            authorId: currentUser.id,
+                            authorPhoto: currentUser.photo || '',
+                            text,
+                            createdAt: Date.now()
+                        });
+                        await fetch(`${RTDB_ITEM_BASE}/${encodeURIComponent(id)}.json`, {
+                            method: 'PATCH',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ replies })
+                        }).catch(() => {});
+                        input.value = '';
+                        loadFromRealtimeDB(true);
+                    });
+                });
+            }
+
+            // Filter, Search & View Mode Controls
+            document.querySelectorAll('.filter-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    currentFilter = btn.getAttribute('data-filter') || 'all';
+                    document.querySelectorAll('.filter-btn').forEach((b) => {
+                        b.className = 'filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap';
+                    });
+                    btn.className = 'filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-600 text-white transition-all cursor-pointer whitespace-nowrap';
+                    renderWorkItems();
+                });
+            });
+
+            const searchWorkInput = document.getElementById('search-work-input');
+            if (searchWorkInput) {
+                searchWorkInput.addEventListener('input', () => {
+                    searchQuery = searchWorkInput.value.trim();
+                    renderWorkItems();
+                });
+            }
+
+            const viewStreamBtn = document.getElementById('view-stream-btn');
+            const viewBoardBtn = document.getElementById('view-board-btn');
+            if (viewStreamBtn && viewBoardBtn) {
+                viewStreamBtn.addEventListener('click', () => {
+                    currentViewMode = 'stream';
+                    viewStreamBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition-all cursor-pointer';
+                    viewBoardBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer';
+                    renderWorkItems();
+                });
+                viewBoardBtn.addEventListener('click', () => {
+                    currentViewMode = 'board';
+                    viewBoardBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition-all cursor-pointer';
+                    viewStreamBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer';
+                    renderWorkItems();
+                });
+            }
+
+            const manualRefreshBtn = document.getElementById('manual-refresh-btn');
+            if (manualRefreshBtn) {
+                manualRefreshBtn.addEventListener('click', () => {
+                    loadFromRealtimeDB(true);
+                    showToast('Workspace synced.', 'info');
+                });
+            }
+
+            // Load from Firebase Realtime Database
+            async function loadFromRealtimeDB(forceRender = false) {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+                try {
+                    dbLoadError = '';
+                    let res = await fetch(RTDB_URL, {
+                        cache: 'no-store',
+                        signal: controller.signal
+                    });
+
+                    if (res.status === 404) {
+                        const foundRegion = await resolveWorkingRtdbBase();
+                        if (foundRegion) {
+                            res = await fetch(RTDB_URL, {
+                                cache: 'no-store',
+                                signal: controller.signal
+                            });
+                        }
+                    }
+
+                    if (res.status === 404) {
+                        allWorkItems = [];
+                        isInitialLoading = false;
+                        const sig = JSON.stringify(allWorkItems);
+                        if (forceRender || sig !== lastRenderedSignature) {
+                            lastRenderedSignature = sig;
+                            renderWorkItems();
+                        }
+                        return;
+                    }
+
+                    if (!res.ok) {
+                        throw new Error(`Database Error (${res.status}): Check Firebase Realtime Database Rules.`);
+                    }
+
+                    const data = await res.json();
+                    const parsedItems = [];
+
+                    if (data && typeof data === 'object') {
+                        Object.entries(data).forEach(([docId, val]) => {
+                            if (val && typeof val === 'object') {
+                                parsedItems.push({
+                                    docId,
+                                    ...val
+                                });
+                            }
+                        });
+                    }
+
+                    parsedItems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    allWorkItems = parsedItems;
+                    isInitialLoading = false;
+
+                    const sig = JSON.stringify(allWorkItems);
+                    if (forceRender || sig !== lastRenderedSignature) {
+                        lastRenderedSignature = sig;
+                        renderWorkItems();
+                    }
+                } catch (err) {
+                    isInitialLoading = false;
+                    if (err && err.name === 'AbortError') {
+                        dbLoadError = 'Connection timeout. Please check your internet connection.';
+                    } else {
+                        dbLoadError = (err && err.message) ? err.message : 'Error loading database.';
+                    }
+                    renderWorkItems();
+                } finally {
+                    clearTimeout(timeoutId);
+                }
+            }
+
+            // Boot Application
+            async function bootWorkspace() {
+                try {
+                    applyLanguage(currentLang);
+                    await resolveWorkingRtdbBase();
+                    await loadCustomBrandLogo();
+                    checkSavedProfile();
+                    await loadFromRealtimeDB(true);
+                } catch (e) {
+                    isInitialLoading = false;
+                    dbLoadError = 'Error initializing workspace.';
+                    renderWorkItems();
+                }
+
+                setInterval(() => {
+                    if (currentUser) {
+                        loadFromRealtimeDB(false);
+                    }
+                }, 15000);
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bootWorkspace);
+            } else {
+                bootWorkspace();
+            }
+        })();
+    </script>
+</body>
+</html>
