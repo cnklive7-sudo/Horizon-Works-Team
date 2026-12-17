@@ -2,11 +2,7 @@
 <html lang="si" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <!-- Prevent Pinch-to-Zoom & Double-Tap Zoom while adapting to all device viewports -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="no-referrer">
     <title>Horizon Works Team</title>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -18,21 +14,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
     <style>
-        /* Full-screen locking & Anti-Zoom CSS rules for Mobile & Desktop */
-        html, body {
-            width: 100%;
-            max-width: 100vw;
-            min-height: 100vh;
-            min-height: 100dvh;
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
-            touch-action: pan-x pan-y;
-            -ms-touch-action: pan-x pan-y;
-            -webkit-text-size-adjust: 100%;
-            overscroll-behavior-x: none;
-        }
-
         body {
             font-family: 'Inter', sans-serif;
             background-color: #f4f4f5;
@@ -42,31 +23,17 @@
             background-attachment: fixed;
             -webkit-user-select: none;
             user-select: none;
-            padding-top: env(safe-area-inset-top);
-            padding-bottom: env(safe-area-inset-bottom);
-            padding-left: env(safe-area-inset-left);
-            padding-right: env(safe-area-inset-right);
         }
-
         html.dark body {
             background-color: #09090b;
             background-image:
                 radial-gradient(at 0% 0%, rgba(220, 38, 38, 0.16) 0px, transparent 50%),
                 radial-gradient(at 100% 100%, rgba(239, 68, 68, 0.08) 0px, transparent 50%);
         }
-
-        /* Keep font-size >= 16px on mobile inputs so iOS Safari never auto-zooms on focus */
         input, textarea, select {
             -webkit-user-select: text;
             user-select: text;
-            font-size: 16px !important;
         }
-        @media (min-width: 640px) {
-            input, textarea, select {
-                font-size: 0.875rem !important;
-            }
-        }
-
         .font-ayubowan {
             font-family: 'Playfair Display', Georgia, serif;
             font-style: italic;
@@ -103,37 +70,37 @@
             animation: bellRing 1.6s ease-in-out infinite;
             transform-origin: top center;
         }
-        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #e4e4e7; }
         html.dark ::-webkit-scrollbar-track { background: #18181b; }
         ::-webkit-scrollbar-thumb { background: #a1a1aa; border-radius: 9999px; }
         html.dark ::-webkit-scrollbar-thumb { background: #3f3f46; }
     </style>
 </head>
-<body class="text-zinc-900 dark:text-zinc-100 min-h-[100dvh] w-full flex flex-col antialiased selection:bg-red-500/30 transition-colors duration-200">
+<body class="text-zinc-900 dark:text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-red-500/30 transition-colors duration-200">
 
     <!-- Splash Screen -->
-    <div id="ayubowan-splash" class="fixed inset-0 z-50 bg-zinc-950 flex items-center justify-center transition-opacity duration-700 w-full h-[100dvh]">
+    <div id="ayubowan-splash" class="fixed inset-0 z-50 bg-zinc-950 flex items-center justify-center transition-opacity duration-700">
         <div class="text-center px-6">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/20 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-widest mb-4">
                 Horizon Works Team
             </div>
-            <h1 class="font-ayubowan text-4xl sm:text-7xl md:text-8xl font-bold text-white tracking-wide">
+            <h1 class="font-ayubowan text-5xl sm:text-7xl md:text-8xl font-bold text-white tracking-wide">
                 <span id="ayubowan-typed-text"></span><span class="typing-caret"></span>
             </h1>
         </div>
     </div>
 
     <!-- Toast Notifications -->
-    <div id="toast-container" class="fixed top-20 right-3 sm:right-5 left-3 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <div id="toast-container" class="fixed top-20 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- Top Navigation Bar -->
-    <header id="main-navbar" class="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/90 dark:bg-zinc-950/90 border-b border-zinc-200/80 dark:border-zinc-800/80 shadow-sm transition-all duration-300">
-        <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-2 sm:gap-3">
+    <header id="main-navbar" class="sticky top-0 z-40 backdrop-blur-xl bg-white/90 dark:bg-zinc-950/90 border-b border-zinc-200/80 dark:border-zinc-800/80 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-3">
 
             <!-- Brand Logo & Name -->
-            <div class="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
-                <button type="button" id="brand-logo-trigger" title="Horizon Works Team" class="relative group w-9 h-9 sm:w-11 sm:h-11 rounded-xl overflow-hidden border-2 border-red-600/80 shadow-md shadow-red-600/20 bg-zinc-900 flex items-center justify-center shrink-0 cursor-pointer transition-transform hover:scale-105">
+            <div class="flex items-center gap-3 shrink-0">
+                <button type="button" id="brand-logo-trigger" title="Horizon Works Team" class="relative group w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden border-2 border-red-600/80 shadow-md shadow-red-600/20 bg-zinc-900 flex items-center justify-center shrink-0 cursor-pointer transition-transform hover:scale-105">
                     <img id="header-brand-dp" src="18206.jpg" alt="Horizon Works Team" onerror="this.style.display='none'; document.getElementById('header-dp-fallback').classList.remove('hidden');" class="w-full h-full object-cover">
                     <span id="header-dp-fallback" class="hidden font-black text-xs text-red-500 tracking-tighter">HWT</span>
                     <span id="brand-logo-camera-overlay" class="hidden absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity items-center justify-center text-white text-[10px]">
@@ -142,9 +109,9 @@
                 </button>
                 <input type="file" id="brand-logo-input" accept="image/png,image/jpeg,image/webp" class="hidden">
 
-                <div class="min-w-0">
+                <div>
                     <div class="flex items-center gap-1.5">
-                        <a href="#portal-top" class="text-sm sm:text-lg font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-1 truncate">
+                        <a href="#portal-top" class="text-base sm:text-lg font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-1">
                             Horizon Works <span class="text-red-600">Team</span>
                         </a>
                         <button type="button" id="header-logo-btn" class="hidden items-center gap-1 px-2 py-0.5 rounded-md bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-[10px] font-bold text-zinc-600 dark:text-zinc-300 cursor-pointer transition-colors">
@@ -180,14 +147,14 @@
             </nav>
 
             <!-- Right Controls: Notifications, Language, Theme, Profile, Mobile Menu -->
-            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <div class="flex items-center gap-2 sm:gap-2.5">
 
                 <!-- Notification Bell & Dropdown -->
                 <div id="notification-wrapper" class="relative hidden">
                     <button id="notification-bell-btn" type="button" title="Notifications" aria-label="Notifications"
                         class="relative flex items-center justify-center w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 transition-all cursor-pointer">
                         <i id="notification-bell-icon" class="fa-solid fa-bell text-red-600 dark:text-red-400 text-xs"></i>
-                        <span id="notification-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-black items-center justify-center shadow-md ring-2 ring-white dark:ring-zinc-950">
+                        <span id="notification-badge" class="hidden -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-black items-center justify-center shadow-md ring-2 ring-white dark:ring-zinc-950">
                             0
                         </span>
                     </button>
@@ -205,7 +172,7 @@
                                     </p>
                                 </div>
                             </div>
-                            <button type="button" id="close-notif-btn" class="w-8 h-8 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-500 flex items-center justify-center text-xs cursor-pointer">
+                            <button type="button" id="close-notif-btn" class="w-7 h-7 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-500 flex items-center justify-center text-xs cursor-pointer">
                                 <i class="fa-solid fa-xmark"></i>
                             </button>
                         </div>
@@ -221,12 +188,12 @@
                 </div>
 
                 <!-- Language Selector -->
-                <div class="relative flex items-center bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl px-2 sm:px-2.5 py-1.5">
-                    <i class="fa-solid fa-globe text-red-600 text-xs mr-1 sm:mr-1.5"></i>
-                    <select id="language-select" aria-label="Select Language" class="bg-transparent !text-[11px] sm:!text-xs font-extrabold uppercase text-zinc-800 dark:text-zinc-100 focus:outline-none cursor-pointer pr-0.5">
-                        <option value="si" class="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">SI</option>
-                        <option value="en" class="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">EN</option>
-                        <option value="ta" class="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">TA</option>
+                <div class="relative flex items-center bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl px-2.5 py-1.5">
+                    <i class="fa-solid fa-globe text-red-600 text-xs mr-1.5"></i>
+                    <select id="language-select" aria-label="Select Language" class="bg-transparent text-xs font-extrabold uppercase text-zinc-800 dark:text-zinc-100 focus:outline-none cursor-pointer pr-1">
+                        <option value="si" class="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">SINHALA</option>
+                        <option value="en" class="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">ENGLISH</option>
+                        <option value="ta" class="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">TAMIL</option>
                     </select>
                 </div>
 
@@ -236,7 +203,7 @@
                 </button>
 
                 <!-- Active User Pill -->
-                <div id="nav-profile-box" class="hidden items-center gap-1.5 sm:gap-2 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 pl-1.5 sm:pl-2 pr-2 sm:pr-2.5 py-1 rounded-xl">
+                <div id="nav-profile-box" class="hidden items-center gap-2 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 pl-2 pr-2.5 py-1 rounded-xl">
                     <div class="w-7 h-7 rounded-lg overflow-hidden bg-gradient-to-br from-red-600 to-zinc-800 flex items-center justify-center text-[11px] font-bold text-white shrink-0 border border-red-500/40">
                         <img id="nav-user-photo" src="" alt="Member" class="hidden w-full h-full object-cover">
                         <span id="nav-avatar">M</span>
@@ -251,7 +218,7 @@
                             <span id="nav-admin-code-pill" class="hidden px-1.5 py-0.2 rounded bg-zinc-900 dark:bg-zinc-800 text-amber-400 border border-amber-500/40 font-mono text-[9px] font-extrabold">CODE ---</span>
                         </div>
                     </div>
-                    <button id="logout-btn" title="Logout" class="text-zinc-400 hover:text-red-600 transition-colors p-1.5 cursor-pointer">
+                    <button id="logout-btn" title="Logout" class="ml-1 text-zinc-400 hover:text-red-600 transition-colors p-1 cursor-pointer">
                         <i class="fa-solid fa-right-from-bracket text-xs"></i>
                     </button>
                 </div>
@@ -264,44 +231,44 @@
         </div>
 
         <!-- Mobile Navigation Drawer -->
-        <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl px-4 py-3 space-y-1.5 mobile-nav-animate shadow-xl">
-            <a href="#portal-top" class="mobile-nav-link flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-xs font-extrabold bg-red-600/10 text-red-600 dark:text-red-400">
+        <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl px-4 py-3 space-y-1.5 mobile-nav-animate">
+            <a href="#portal-top" class="mobile-nav-link flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-red-600/10 text-red-600 dark:text-red-400">
                 <i class="fa-solid fa-grid-2 w-4 text-center"></i>
                 <span data-i18n="navPortal">Portal & Login</span>
             </a>
-            <a href="#about-platform" class="mobile-nav-link flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">
+            <a href="#about-platform" class="mobile-nav-link flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">
                 <i class="fa-solid fa-shield-halved text-red-500 w-4 text-center"></i>
                 <span data-i18n="navFeatures">Security & Features</span>
             </a>
-            <a href="#leadership-units" class="mobile-nav-link flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">
+            <a href="#leadership-units" class="mobile-nav-link flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">
                 <i class="fa-solid fa-users-gear text-red-500 w-4 text-center"></i>
                 <span data-i18n="navLeaders">Team Leaders (917 - 921)</span>
             </a>
-            <a href="#workflow-guide" class="mobile-nav-link flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">
+            <a href="#workflow-guide" class="mobile-nav-link flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">
                 <i class="fa-solid fa-compass text-red-500 w-4 text-center"></i>
                 <span data-i18n="navGuide">How It Works</span>
             </a>
-            <a href="#support-footer" class="mobile-nav-link flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">
+            <a href="#support-footer" class="mobile-nav-link flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">
                 <i class="fa-solid fa-headset text-red-500 w-4 text-center"></i>
                 <span data-i18n="navSupport">Command Support</span>
             </a>
         </div>
     </header>
 
-    <!-- Main Content Container (Full-width fluid container for all screens) -->
-    <main id="portal-top" class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-8 sm:space-y-12">
+    <!-- Main Content Container -->
+    <main id="portal-top" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-12">
 
         <!-- Login View -->
-        <div id="login-view" class="w-full max-w-4xl mx-auto">
+        <div id="login-view" class="max-w-4xl mx-auto">
             <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12">
                 <!-- Left Brand Panel -->
-                <div class="md:col-span-5 bg-zinc-950 relative p-5 sm:p-7 flex flex-col justify-between text-white overflow-hidden">
+                <div class="md:col-span-5 bg-zinc-950 relative p-7 flex flex-col justify-between text-white overflow-hidden">
                     <div class="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-red-600/15 blur-2xl pointer-events-none"></div>
                     <div class="relative z-10">
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/20 border border-red-500/40 text-red-400 text-[11px] font-bold uppercase tracking-wider">
                             <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span> United As One
                         </span>
-                        <h2 class="text-xl sm:text-2xl font-black mt-3 sm:mt-4 tracking-tight leading-snug">
+                        <h2 class="text-2xl font-black mt-4 tracking-tight leading-snug">
                             Horizon Works <span class="text-red-500">Team</span>
                         </h2>
                         <p data-i18n="loginHeroDesc" class="text-xs text-zinc-400 mt-2 leading-relaxed">
@@ -309,11 +276,11 @@
                         </p>
                     </div>
 
-                    <div class="relative z-10 my-4 sm:my-6 flex justify-center">
-                        <div class="w-28 h-28 sm:w-40 sm:h-40 rounded-2xl overflow-hidden border-2 border-red-600/70 shadow-2xl shadow-red-600/30 bg-zinc-900 flex items-center justify-center">
+                    <div class="relative z-10 my-6 flex justify-center">
+                        <div class="w-40 h-40 rounded-2xl overflow-hidden border-2 border-red-600/70 shadow-2xl shadow-red-600/30 bg-zinc-900 flex items-center justify-center">
                             <img id="login-brand-dp" src="18206.jpg" alt="Horizon Works Team DP" onerror="this.style.display='none'; document.getElementById('login-dp-fallback').classList.remove('hidden');" class="w-full h-full object-cover">
                             <div id="login-dp-fallback" class="hidden text-center p-3">
-                                <div class="text-xl sm:text-2xl font-black text-red-500">HWT</div>
+                                <div class="text-2xl font-black text-red-500">HWT</div>
                                 <div class="text-[10px] text-zinc-400 uppercase tracking-widest mt-1">Horizon Works</div>
                             </div>
                         </div>
@@ -326,18 +293,18 @@
                 </div>
 
                 <!-- Right Login Form -->
-                <div class="md:col-span-7 p-5 sm:p-8 flex flex-col justify-center">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+                    <div class="flex items-center justify-between gap-2 mb-5">
                         <div>
-                            <h3 data-i18n="loginHeading" class="text-lg sm:text-xl font-extrabold text-zinc-900 dark:text-white">Workspace පිවිසුම</h3>
+                            <h3 data-i18n="loginHeading" class="text-xl font-extrabold text-zinc-900 dark:text-white">Workspace පිවිසුම</h3>
                             <p data-i18n="loginSub" class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Member හෝ Admin ලෙස පිවිසෙන්න</p>
                         </div>
 
                         <div class="flex items-center bg-zinc-100 dark:bg-zinc-950 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                            <button type="button" id="role-member-btn" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition-all cursor-pointer">
+                            <button type="button" id="role-member-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition-all cursor-pointer">
                                 Member
                             </button>
-                            <button type="button" id="role-admin-btn" class="px-3.5 py-2 rounded-lg text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer">
+                            <button type="button" id="role-admin-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer">
                                 Admin
                             </button>
                         </div>
@@ -354,7 +321,7 @@
                                     <i id="login-photo-placeholder" class="fa-solid fa-user-plus text-zinc-400 text-lg"></i>
                                 </div>
                                 <div class="flex-1 min-w-0">
-                                    <label for="login-photo-input" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer transition-all shadow-sm">
+                                    <label for="login-photo-input" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer transition-all shadow-sm">
                                         <i class="fa-solid fa-upload"></i>
                                         <span id="login-photo-btn-label" data-i18n="btnChoosePhoto">ඡායාරූපය තෝරන්න</span>
                                     </label>
@@ -371,7 +338,7 @@
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-zinc-400"><i class="fa-solid fa-user text-xs"></i></span>
                                 <input type="text" id="login-name" maxlength="50" required data-i18n-placeholder="placeholderName" placeholder="උදා: Ifrath imtiaz"
-                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl pl-10 pr-4 py-3 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all">
+                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl pl-10 pr-4 py-3 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all">
                             </div>
                         </div>
 
@@ -380,12 +347,13 @@
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-red-500"><i class="fa-solid fa-hashtag text-xs"></i></span>
                                 <select id="login-admin-code"
-                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-red-300 dark:border-red-900/60 rounded-xl pl-10 pr-4 py-3 font-mono font-bold text-zinc-900 dark:text-white focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all cursor-pointer">
+                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-red-300 dark:border-red-900/60 rounded-xl pl-10 pr-4 py-3 text-sm font-mono font-bold text-zinc-900 dark:text-white focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all cursor-pointer">
                                     <option value="">-- Admin Code තෝරන්න --</option>
                                     <option value="917">917 - Shayamali</option>
                                     <option value="918">918 - Ishi</option>
                                     <option value="919">919 - Ifrath</option>
                                     <option value="921">921 - Sathika</option>
+                                    <option value="OWNER">Owner</option>
                                 </select>
                             </div>
                             <p data-i18n="adminCodeHint" class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1">දැනටමත් භාවිතා කර ඇති (Taken) Admin Code නැවත තෝරාගත නොහැක.</p>
@@ -396,7 +364,7 @@
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-red-500"><i class="fa-solid fa-user-shield text-xs"></i></span>
                                 <select id="login-member-admin-code" required
-                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl pl-10 pr-4 py-3 font-mono font-bold text-zinc-900 dark:text-white focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all cursor-pointer">
+                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl pl-10 pr-4 py-3 text-sm font-mono font-bold text-zinc-900 dark:text-white focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all cursor-pointer">
                                     <option value="">-- Your Leader ID තෝරන්න --</option>
                                     <option value="917">917-Shayamali</option>
                                     <option value="918">918-Ishi</option>
@@ -412,7 +380,7 @@
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-zinc-400"><i class="fa-solid fa-id-badge text-xs"></i></span>
                                 <input type="text" id="login-member-id" maxlength="30" required placeholder="උදා: IHD-101"
-                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl pl-10 pr-4 py-3 text-zinc-900 dark:text-white font-mono uppercase placeholder-zinc-400 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all">
+                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl pl-10 pr-4 py-3 text-sm text-zinc-900 dark:text-white font-mono uppercase placeholder-zinc-400 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all">
                             </div>
                         </div>
 
@@ -421,7 +389,7 @@
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-red-500"><i class="fa-solid fa-key text-xs"></i></span>
                                 <input type="password" id="login-admin-pin" maxlength="30" data-i18n-placeholder="placeholderAdminPin" placeholder="Admin PIN ඇතුළත් කරන්න"
-                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-red-300 dark:border-red-900/60 rounded-xl pl-10 pr-4 py-3 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all">
+                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-red-300 dark:border-red-900/60 rounded-xl pl-10 pr-4 py-3 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all">
                             </div>
                         </div>
 
@@ -432,7 +400,7 @@
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-red-500"><i class="fa-solid fa-lock text-xs"></i></span>
                                 <input type="password" id="login-member-pin" minlength="4" maxlength="16" required data-i18n-placeholder="placeholderMemberPin" placeholder="ඔබේ රහස් PIN අංකය (අවම ඉලක්කම් 4)"
-                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl pl-10 pr-4 py-3 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all">
+                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl pl-10 pr-4 py-3 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all">
                             </div>
                             <p data-i18n="memberPinHint" class="text-[10px] text-zinc-400 mt-1">පළමු වර පිවිසීමේදී ඔබ ලබා දෙන PIN අංකය ඔබේ Member ID එකට ආරක්ෂිතව සුරැකේ.</p>
                         </div>
@@ -447,7 +415,7 @@
         </div>
 
         <!-- Workspace View -->
-        <div id="workspace-view" class="hidden space-y-5 sm:space-y-6 w-full">
+        <div id="workspace-view" class="hidden space-y-6">
 
             <!-- Privacy & Admin Code Banner -->
             <div id="privacy-banner" class="bg-zinc-900 text-white border border-red-600/40 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm">
@@ -469,42 +437,42 @@
 
             <!-- Metrics & Toolbar -->
             <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div class="grid grid-cols-3 gap-2 sm:gap-5">
-                    <div class="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl px-2.5 sm:px-3.5 py-2.5 text-center sm:text-left">
-                        <div data-i18n="metricTotal" class="text-[10px] sm:text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 truncate">පණිවිඩ (Tasks)</div>
-                        <div id="metric-total" class="text-base sm:text-xl font-black text-zinc-900 dark:text-white mt-0.5">0</div>
+                <div class="grid grid-cols-3 gap-3 sm:gap-5">
+                    <div class="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl px-3.5 py-2.5">
+                        <div data-i18n="metricTotal" class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">පණිවිඩ (Tasks)</div>
+                        <div id="metric-total" class="text-lg sm:text-xl font-black text-zinc-900 dark:text-white mt-0.5">0</div>
                     </div>
-                    <div class="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl px-2.5 sm:px-3.5 py-2.5 text-center sm:text-left">
-                        <div data-i18n="metricCompleted" class="text-[10px] sm:text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 truncate">අවසන් (Done)</div>
-                        <div id="metric-completed" class="text-base sm:text-xl font-black text-emerald-600 dark:text-emerald-400 mt-0.5">0</div>
+                    <div class="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl px-3.5 py-2.5">
+                        <div data-i18n="metricCompleted" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">අවසන් (Done)</div>
+                        <div id="metric-completed" class="text-lg sm:text-xl font-black text-emerald-600 dark:text-emerald-400 mt-0.5">0</div>
                     </div>
-                    <div class="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl px-2.5 sm:px-3.5 py-2.5 text-center sm:text-left">
-                        <div data-i18n="metricUrgent" class="text-[10px] sm:text-[11px] font-semibold text-red-600 dark:text-red-400 truncate">හදිසි (Urgent)</div>
-                        <div id="metric-urgent" class="text-base sm:text-xl font-black text-red-600 dark:text-red-400 mt-0.5">0</div>
+                    <div class="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl px-3.5 py-2.5">
+                        <div data-i18n="metricUrgent" class="text-[11px] font-semibold text-red-600 dark:text-red-400">හදිසි (Urgent)</div>
+                        <div id="metric-urgent" class="text-lg sm:text-xl font-black text-red-600 dark:text-red-400 mt-0.5">0</div>
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-                    <div class="relative flex-1 min-w-[160px] sm:w-56">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="relative flex-1 sm:w-56">
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-zinc-400"><i class="fa-solid fa-magnifying-glass text-xs"></i></span>
                         <input type="text" id="search-work-input" data-i18n-placeholder="searchPlaceholder" placeholder="වැඩ සොයන්න..."
-                            class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl pl-8 pr-3 py-2 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 transition-all">
+                            class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl pl-8 pr-3 py-2 text-xs text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 transition-all">
                     </div>
 
                     <div class="flex items-center bg-zinc-100 dark:bg-zinc-950 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                        <button type="button" id="view-stream-btn" title="Stream View" class="px-3 py-2 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition-all cursor-pointer">
+                        <button type="button" id="view-stream-btn" title="Stream View" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition-all cursor-pointer">
                             <i class="fa-solid fa-grip"></i>
                         </button>
-                        <button type="button" id="view-board-btn" title="Kanban Board View" class="px-3 py-2 rounded-lg text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer">
+                        <button type="button" id="view-board-btn" title="Kanban Board View" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer">
                             <i class="fa-solid fa-table-columns"></i>
                         </button>
                     </div>
 
-                    <button type="button" id="manual-refresh-btn" title="Sync Workspace" class="w-10 h-10 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-950 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 flex items-center justify-center transition-all cursor-pointer">
+                    <button type="button" id="manual-refresh-btn" title="Sync Workspace" class="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-950 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 flex items-center justify-center transition-all cursor-pointer">
                         <i class="fa-solid fa-rotate-right text-xs"></i>
                     </button>
 
-                    <button type="button" id="open-composer-btn" class="hidden w-full sm:w-auto justify-center items-center gap-2 px-4 py-3 sm:py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-zinc-900 hover:from-red-500 hover:to-zinc-800 text-white text-xs font-bold shadow-lg shadow-red-600/20 transition-all cursor-pointer">
+                    <button type="button" id="open-composer-btn" class="hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-zinc-900 hover:from-red-500 hover:to-zinc-800 text-white text-xs font-bold shadow-lg shadow-red-600/20 transition-all cursor-pointer">
                         <i class="fa-solid fa-paper-plane"></i>
                         <span data-i18n="btnNewTask">කළ යුතු වැඩය යවන්න</span>
                     </button>
@@ -535,14 +503,14 @@
             </section>
 
             <!-- Filter Tabs -->
-            <div id="feed-filter-bar" class="flex items-center gap-2 overflow-x-auto pb-1.5">
-                <button data-filter="all" data-i18n="filterAll" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition-all cursor-pointer whitespace-nowrap">All Work</button>
-                <button data-filter="my" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap"><i class="fa-solid fa-user-check text-red-500 mr-1"></i><span data-i18n="filterMy">My Tasks</span></button>
-                <button data-filter="Overdue" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap"><i class="fa-solid fa-clock text-red-600 mr-1"></i><span data-i18n="filterOverdue">Overdue</span></button>
-                <button data-filter="High" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap"><i class="fa-solid fa-fire text-rose-500 mr-1"></i><span data-i18n="filterUrgent">Urgent / High</span></button>
-                <button data-filter="In Progress" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap"><i class="fa-solid fa-spinner text-amber-500 mr-1"></i><span data-i18n="filterProgress">In Progress</span></button>
-                <button data-filter="Review Needed" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap"><i class="fa-solid fa-magnifying-glass text-sky-500 mr-1"></i><span data-i18n="filterReview">Review Needed</span></button>
-                <button data-filter="Completed" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap"><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i><span data-i18n="filterDone">Completed</span></button>
+            <div id="feed-filter-bar" class="flex items-center gap-2 overflow-x-auto pb-1">
+                <button data-filter="all" data-i18n="filterAll" class="filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-600 text-white transition-all cursor-pointer whitespace-nowrap">All Work</button>
+                <button data-filter="my" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap"><i class="fa-solid fa-user-check text-red-500 mr-1"></i><span data-i18n="filterMy">My Tasks</span></button>
+                <button data-filter="Overdue" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap"><i class="fa-solid fa-clock text-red-600 mr-1"></i><span data-i18n="filterOverdue">Overdue</span></button>
+                <button data-filter="High" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap"><i class="fa-solid fa-fire text-rose-500 mr-1"></i><span data-i18n="filterUrgent">Urgent / High</span></button>
+                <button data-filter="In Progress" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap"><i class="fa-solid fa-spinner text-amber-500 mr-1"></i><span data-i18n="filterProgress">In Progress</span></button>
+                <button data-filter="Review Needed" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap"><i class="fa-solid fa-magnifying-glass text-sky-500 mr-1"></i><span data-i18n="filterReview">Review Needed</span></button>
+                <button data-filter="Completed" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap"><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i><span data-i18n="filterDone">Completed</span></button>
             </div>
 
             <!-- Tasks Feed Container -->
@@ -550,14 +518,14 @@
         </div>
 
         <!-- Features Section -->
-        <section id="about-platform" class="pt-2 sm:pt-4">
-            <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-5 sm:p-8 shadow-sm">
+        <section id="about-platform" class="pt-4">
+            <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-sm">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
                     <div>
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/10 text-red-600 dark:text-red-400 text-[11px] font-extrabold uppercase tracking-wider">
                             <i class="fa-solid fa-bolt"></i> Enterprise Command Architecture
                         </span>
-                        <h2 data-i18n="secFeaturesTitle" class="text-lg sm:text-2xl font-black text-zinc-900 dark:text-white mt-2">
+                        <h2 data-i18n="secFeaturesTitle" class="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white mt-2">
                             Horizon Works Team පද්ධතියේ විශේෂත්වය
                         </h2>
                     </div>
@@ -612,15 +580,15 @@
 
         <!-- Leadership Units Section -->
         <section id="leadership-units">
-            <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-5 sm:p-8 shadow-sm">
+            <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
                     <div>
                         <span class="text-xs font-extrabold text-red-600 dark:text-red-400 uppercase tracking-wider">Command Divisions & Leaderboard</span>
-                        <h2 data-i18n="secLeadersTitle" class="text-lg sm:text-2xl font-black text-zinc-900 dark:text-white mt-1">
+                        <h2 data-i18n="secLeadersTitle" class="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white mt-1">
                             Horizon Works Team Leaders (917, 918, 919, 921)
                         </h2>
                     </div>
-                    <a href="#portal-top" class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-red-600 dark:bg-zinc-800 dark:hover:bg-red-600 text-white text-xs font-bold transition-colors">
+                    <a href="#portal-top" class="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-red-600 dark:bg-zinc-800 dark:hover:bg-red-600 text-white text-xs font-bold transition-colors">
                         <i class="fa-solid fa-arrow-up mr-1.5"></i><span data-i18n="btnGoLogin">පිවිසුම් පෝරමයට යන්න</span>
                     </a>
                 </div>
@@ -635,15 +603,15 @@
 
         <!-- Workflow Guide Section -->
         <section id="workflow-guide">
-            <div class="bg-zinc-950 text-white border border-zinc-800 rounded-3xl p-5 sm:p-8 shadow-xl relative overflow-hidden">
+            <div class="bg-zinc-950 text-white border border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
                 <div class="absolute -bottom-20 -right-20 w-72 h-72 rounded-full bg-red-600/15 blur-3xl pointer-events-none"></div>
                 <div class="relative z-10">
                     <span class="text-xs font-extrabold text-red-400 uppercase tracking-wider">Quick Start Guide</span>
-                    <h2 data-i18n="secGuideTitle" class="text-lg sm:text-2xl font-black mt-1 mb-6">
+                    <h2 data-i18n="secGuideTitle" class="text-xl sm:text-2xl font-black mt-1 mb-6">
                         පියවර 3කින් ඔබේ වැඩ කටයුතු ආරම්භ කරන්න
                     </h2>
 
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                         <div class="p-5 rounded-2xl bg-gradient-to-br from-red-600/25 via-red-950/60 to-zinc-900 border border-red-500/50 shadow-lg shadow-red-600/10">
                             <div class="w-8 h-8 rounded-lg bg-red-600 text-white font-black text-sm flex items-center justify-center mb-3 shadow-md shadow-red-600/30">1</div>
                             <h3 data-i18n="step1Title" class="text-sm font-extrabold text-red-200">Identity & Photo Verification</h3>
@@ -675,10 +643,10 @@
     </main>
 
     <!-- Footer -->
-    <footer id="support-footer" class="mt-8 sm:mt-12 w-full bg-white dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800/80 py-6 sm:py-8">
-        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400 text-center sm:text-left">
+    <footer id="support-footer" class="mt-12 bg-white dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800/80 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
             <div class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded-lg bg-red-600 text-white font-black flex items-center justify-center text-[11px] shrink-0">HWT</span>
+                <span class="w-7 h-7 rounded-lg bg-red-600 text-white font-black flex items-center justify-center text-[11px]">HWT</span>
                 <div>
                     <span class="font-extrabold text-zinc-900 dark:text-white">Horizon Works Team</span>
                     <span class="mx-1.5">•</span>
@@ -700,19 +668,19 @@
     </footer>
 
     <!-- Task Composer Modal -->
-    <div id="composer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-zinc-950/70 backdrop-blur-sm overflow-y-auto">
-        <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl w-full max-w-xl p-5 sm:p-7 shadow-2xl my-auto relative max-h-[92dvh] overflow-y-auto">
-            <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-zinc-200 dark:border-zinc-800">
+    <div id="composer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-zinc-950/70 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl w-full max-w-xl p-6 sm:p-7 shadow-2xl my-auto relative">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-zinc-200 dark:border-zinc-800">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-red-600/15 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-red-600/15 text-red-600 dark:text-red-400 flex items-center justify-center">
                         <i class="fa-solid fa-envelope-open-text"></i>
                     </div>
                     <div>
-                        <h3 id="composer-modal-title" data-i18n="modalHeading" class="text-sm sm:text-base font-extrabold text-zinc-900 dark:text-white">සාමාජිකයාට කළ යුතු වැඩය යවන්න</h3>
+                        <h3 id="composer-modal-title" data-i18n="modalHeading" class="text-base font-extrabold text-zinc-900 dark:text-white">සාමාජිකයාට කළ යුතු වැඩය යවන්න</h3>
                         <p data-i18n="modalSub" class="text-[11px] text-zinc-500 dark:text-zinc-400">අදාළ පුද්ගලයාට පමණක් පෙනෙන පෞද්ගලික පණිවිඩය</p>
                     </div>
                 </div>
-                <button type="button" id="close-composer-btn" class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-white flex items-center justify-center cursor-pointer transition-colors shrink-0">
+                <button type="button" id="close-composer-btn" class="w-8 h-8 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-white flex items-center justify-center cursor-pointer transition-colors">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -723,36 +691,10 @@
                 <div>
                     <label for="work-title" data-i18n="labelTaskTitle" class="block text-xs font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider mb-1">කළ යුතු වැඩෙහි මාතෘකාව (Task Title) *</label>
                     <input type="text" id="work-title" maxlength="90" required data-i18n-placeholder="placeholderTaskTitle" placeholder="උදා: Client Proposal සකස් කිරීම"
-                        class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl px-4 py-2.5 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 transition-all">
+                        class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 transition-all">
                 </div>
 
-                <!-- Priority, Status & Department Selector Row -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    <div>
-                        <label for="work-priority" class="block text-[11px] font-bold text-zinc-600 dark:text-zinc-400 uppercase mb-1">Priority</label>
-                        <select id="work-priority" class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl px-3 py-2 font-bold text-zinc-900 dark:text-white focus:outline-none focus:border-red-600">
-                            <option value="Normal">Normal</option>
-                            <option value="High">High / Urgent</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="work-status" class="block text-[11px] font-bold text-zinc-600 dark:text-zinc-400 uppercase mb-1">Status</label>
-                        <select id="work-status" class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl px-3 py-2 font-bold text-zinc-900 dark:text-white focus:outline-none focus:border-red-600">
-                            <option value="In Progress">In Progress</option>
-                            <option value="Review Needed">Review Needed</option>
-                            <option value="Completed">Completed</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="work-department" class="block text-[11px] font-bold text-zinc-600 dark:text-zinc-400 uppercase mb-1">Department</label>
-                        <select id="work-department" class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl px-3 py-2 font-bold text-zinc-900 dark:text-white focus:outline-none focus:border-red-600">
-                            <option value="Development">Development</option>
-                            <option value="Design & Media">Design & Media</option>
-                            <option value="Marketing">Marketing</option>
-                            <option value="Operations">Operations</option>
-                        </select>
-                    </div>
-                </div>
+             
 
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                     <div class="sm:col-span-7 p-3 rounded-2xl bg-red-600/5 border border-red-600/25">
@@ -760,7 +702,7 @@
                             <i class="fa-solid fa-lock mr-1"></i> <span data-i18n="labelRecipientId">Member ID (Recipient) *</span>
                         </label>
                         <input type="text" id="work-assignee" maxlength="30" required placeholder="උදා: IHD-101"
-                            class="w-full bg-white dark:bg-zinc-950 border border-red-300 dark:border-red-900/60 rounded-xl px-3 py-2 font-mono uppercase text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600">
+                            class="w-full bg-white dark:bg-zinc-950 border border-red-300 dark:border-red-900/60 rounded-xl px-3 py-2 text-xs font-mono uppercase text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600">
                     </div>
 
                     <div class="sm:col-span-5 p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
@@ -768,7 +710,7 @@
                             <i class="fa-solid fa-calendar-day text-red-500 mr-1"></i> <span data-i18n="labelDueDate">Deadline / Due Date</span>
                         </label>
                         <input type="datetime-local" id="work-due-date"
-                            class="w-full bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-xl px-2.5 py-2 text-zinc-900 dark:text-white focus:outline-none focus:border-red-600">
+                            class="w-full bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-xl px-2.5 py-2 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-red-600">
                     </div>
                 </div>
 
@@ -778,7 +720,7 @@
                         <span id="char-count" class="text-[11px] text-zinc-400">0 / 500</span>
                     </div>
                     <textarea id="work-message" rows="3" maxlength="500" required data-i18n-placeholder="placeholderTaskMessage" placeholder="අදාළ සාමාජිකයා විසින් කළ යුතු වැඩය පැහැදිලිව මෙහි සඳහන් කරන්න..."
-                        class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl px-4 py-2 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 resize-none"></textarea>
+                        class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl px-4 py-2 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 resize-none"></textarea>
                 </div>
 
                 <div class="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-2">
@@ -790,8 +732,8 @@
                     </div>
                     <div class="flex items-center gap-2">
                         <input type="text" id="checklist-step-input" maxlength="100" data-i18n-placeholder="placeholderChecklist" placeholder="පියවරක් (Step) ඇතුළත් කර + Add ඔබන්න..."
-                            class="flex-1 bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-xl px-3 py-2 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600">
-                        <button type="button" id="add-checklist-step-btn" class="px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-white text-xs font-bold cursor-pointer shrink-0">
+                            class="flex-1 bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-xl px-3 py-1.5 text-xs text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600">
+                        <button type="button" id="add-checklist-step-btn" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-white text-xs font-bold cursor-pointer shrink-0">
                             + Add
                         </button>
                     </div>
@@ -817,10 +759,10 @@
                 <p data-i18n="deleteSub" class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">මකා දැමූ පසු මෙම දත්ත නැවත ලබාගත නොහැක.</p>
             </div>
             <div class="grid grid-cols-2 gap-2.5 pt-1">
-                <button type="button" id="cancel-delete-btn" data-i18n="btnCancel" class="py-3 px-4 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-xs font-bold text-zinc-700 dark:text-zinc-200 cursor-pointer">
+                <button type="button" id="cancel-delete-btn" data-i18n="btnCancel" class="py-2.5 px-4 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-xs font-bold text-zinc-700 dark:text-zinc-200 cursor-pointer">
                     අවලංගු කරන්න
                 </button>
-                <button type="button" id="confirm-delete-btn" data-i18n="btnConfirmDelete" class="py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white cursor-pointer">
+                <button type="button" id="confirm-delete-btn" data-i18n="btnConfirmDelete" class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white cursor-pointer">
                     ඔව්, මකන්න
                 </button>
             </div>
@@ -830,48 +772,6 @@
     <script>
         (function() {
             'use strict';
-
-            // =========================================================================
-            // ANTI-ZOOM & MOBILE FULL-SCREEN ENFORCEMENT
-            // =========================================================================
-            document.addEventListener('gesturestart', function(e) {
-                e.preventDefault();
-            }, { passive: false });
-
-            document.addEventListener('gesturechange', function(e) {
-                e.preventDefault();
-            }, { passive: false });
-
-            document.addEventListener('gestureend', function(e) {
-                e.preventDefault();
-            }, { passive: false });
-
-            document.addEventListener('touchmove', function(e) {
-                if (e.touches && e.touches.length > 1) {
-                    e.preventDefault();
-                }
-            }, { passive: false });
-
-            let lastTouchEndTime = 0;
-            document.addEventListener('touchend', function(e) {
-                const now = Date.now();
-                if (now - lastTouchEndTime <= 300) {
-                    e.preventDefault();
-                }
-                lastTouchEndTime = now;
-            }, { passive: false });
-
-            document.addEventListener('wheel', function(e) {
-                if (e.ctrlKey || e.metaKey) {
-                    e.preventDefault();
-                }
-            }, { passive: false });
-
-            document.addEventListener('keydown', function(e) {
-                if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '-' || e.key === '=' || e.key === '0')) {
-                    e.preventDefault();
-                }
-            });
 
             // Localization dictionary for Sinhala, English, and Tamil
             const TRANSLATIONS = {
@@ -1283,7 +1183,12 @@
                 { code: '919', name: 'Ifrath', division: 'Division 03', role: 'Team Operations Leader' },
                 { code: '921', name: 'Sathika', division: 'Division 04', role: 'Team Operations Leader' }
             ];
+            const ADMIN_ONLY_CODES = [
+                ...LEADER_PROFILES,
+                { code: 'OWNER', name: 'Owner', division: 'Executive Command', role: 'Owner', isOwnerOnly: true }
+            ];
             const AVAILABLE_ADMIN_CODES = LEADER_PROFILES.map((l) => l.code);
+            const AVAILABLE_ADMIN_LOGIN_CODES = ADMIN_ONLY_CODES.map((l) => l.code);
             let leaderPhotosMap = {};
             let pendingLeaderUploadCode = '';
             let claimedAdminCodes = {};
@@ -1356,6 +1261,7 @@
                 } catch (e) {}
             }
 
+            // Synchronizes notifications directly with the database so deleted logs disappear cleanly
             async function loadNotificationsFromDB() {
                 let remoteItems = [];
                 let remoteSucceeded = false;
@@ -1745,42 +1651,42 @@
                 });
             }
 
-            // Brand Logo Upload (Admin Only)
+            // Brand Logo Upload (Owner Only - Can Always Change)
             const brandLogoTrigger = document.getElementById('brand-logo-trigger');
             const brandLogoCameraOverlay = document.getElementById('brand-logo-camera-overlay');
             const headerLogoBtn = document.getElementById('header-logo-btn');
             const brandLogoInput = document.getElementById('brand-logo-input');
 
+            function isOwnerUser() {
+                return Boolean(
+                    currentUser &&
+                    currentUser.role === 'admin' &&
+                    String(currentUser.adminCode || '').toUpperCase() === 'OWNER'
+                );
+            }
+
             function updateLogoEditPermissions() {
-                const isAdmin = Boolean(currentUser && currentUser.role === 'admin');
-                const canUploadLogo = isAdmin && !brandLogoLocked;
+                const isOwner = isOwnerUser();
                 if (brandLogoTrigger) {
-                    brandLogoTrigger.disabled = !canUploadLogo;
-                    if (!isAdmin) {
-                        brandLogoTrigger.title = 'Horizon Works Team (Admin Only)';
-                    } else if (brandLogoLocked) {
-                        brandLogoTrigger.title = 'Team Logo Locked (Cannot be changed or deleted)';
-                    } else {
-                        brandLogoTrigger.title = 'Upload Team Logo (Admin - One-time Lock)';
-                    }
-                    brandLogoTrigger.classList.toggle('cursor-pointer', canUploadLogo);
-                    brandLogoTrigger.classList.toggle('cursor-default', !canUploadLogo);
+                    brandLogoTrigger.disabled = !isOwner;
+                    brandLogoTrigger.title = isOwner
+                        ? 'Change Team Logo (Owner Only)'
+                        : 'Horizon Works Team';
+                    brandLogoTrigger.classList.toggle('cursor-pointer', isOwner);
+                    brandLogoTrigger.classList.toggle('cursor-default', !isOwner);
                 }
                 if (brandLogoCameraOverlay) {
-                    brandLogoCameraOverlay.classList.toggle('hidden', !canUploadLogo);
-                    brandLogoCameraOverlay.classList.toggle('flex', canUploadLogo);
+                    brandLogoCameraOverlay.classList.toggle('hidden', !isOwner);
+                    brandLogoCameraOverlay.classList.toggle('flex', isOwner);
                 }
                 if (headerLogoBtn) {
-                    headerLogoBtn.classList.toggle('hidden', !isAdmin);
-                    headerLogoBtn.classList.toggle('sm:inline-flex', isAdmin);
-                    if (isAdmin) {
-                        headerLogoBtn.disabled = brandLogoLocked;
-                        headerLogoBtn.innerHTML = brandLogoLocked
-                            ? '<i class="fa-solid fa-lock text-emerald-500"></i> Locked'
-                            : '<i class="fa-solid fa-image text-red-500"></i> Upload Logo';
-                        headerLogoBtn.classList.toggle('opacity-70', brandLogoLocked);
-                        headerLogoBtn.classList.toggle('cursor-not-allowed', brandLogoLocked);
-                        headerLogoBtn.classList.toggle('cursor-pointer', !brandLogoLocked);
+                    headerLogoBtn.classList.toggle('hidden', !isOwner);
+                    headerLogoBtn.classList.toggle('sm:inline-flex', isOwner);
+                    if (isOwner) {
+                        headerLogoBtn.disabled = false;
+                        headerLogoBtn.innerHTML = '<i class="fa-solid fa-image text-red-500"></i> Change Logo';
+                        headerLogoBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+                        headerLogoBtn.classList.add('cursor-pointer');
                     }
                 }
             }
@@ -1788,12 +1694,8 @@
             [brandLogoTrigger, headerLogoBtn].forEach((btn) => {
                 if (btn && brandLogoInput) {
                     btn.addEventListener('click', () => {
-                        if (!currentUser || currentUser.role !== 'admin') {
-                            showToast('Logo upload/change කළ හැක්කේ Admin ට පමණි.', 'error');
-                            return;
-                        }
-                        if (brandLogoLocked) {
-                            showToast('Logo එක දැනටමත් Upload කර Lock කර ඇත. නැවත වෙනස් කිරීමට හෝ Delete කිරීමට නොහැක.', 'error');
+                        if (!isOwnerUser()) {
+                            showToast('Logo එක වෙනස් කළ හැක්කේ Owner ට පමණි.', 'error');
                             return;
                         }
                         brandLogoInput.click();
@@ -1802,55 +1704,23 @@
             });
             if (brandLogoInput) {
                 brandLogoInput.addEventListener('change', async (e) => {
-                    if (!currentUser || currentUser.role !== 'admin') {
+                    if (!isOwnerUser()) {
                         e.target.value = '';
-                        showToast('Logo upload/change කළ හැක්කේ Admin ට පමණි.', 'error');
-                        return;
-                    }
-                    if (brandLogoLocked) {
-                        e.target.value = '';
-                        showToast('Logo එක දැනටමත් Lock කර ඇත. වෙනස් කළ නොහැක.', 'error');
+                        showToast('Logo එක වෙනස් කළ හැක්කේ Owner ට පමණි.', 'error');
                         return;
                     }
                     const file = e.target.files && e.target.files[0];
                     if (!file) return;
                     try {
-                        const checkRes = await fetch(BRAND_LOGO_URL, {
-                            cache: 'no-store',
-                            headers: { 'X-Firebase-ETag': 'true' }
-                        });
-                        if (checkRes.status === 401 || checkRes.status === 403) {
-                            showToast('Firebase Database Rules (.read / .write) අවසර නැත.', 'error');
-                            return;
-                        }
-                        let etag = '';
-                        if (checkRes.ok) {
-                            etag = checkRes.headers.get('ETag') || '';
-                            const existingLogo = await checkRes.json();
-                            if (typeof existingLogo === 'string' && existingLogo.startsWith('data:image/')) {
-                                brandLogoLocked = true;
-                                localStorage.setItem('horizon_custom_brand_logo', existingLogo);
-                                await loadCustomBrandLogo();
-                                showToast('Logo එක දැනටමත් Save වී ඇත. නැවත වෙනස් කළ නොහැක!', 'error');
-                                return;
-                            }
-                        }
-
                         const dataUrl = await compressImageFile(file, 260);
-                        const putHeaders = { 'Content-Type': 'application/json' };
-                        if (etag) {
-                            putHeaders['If-Match'] = etag;
-                        }
-
                         const saveRes = await fetch(BRAND_LOGO_URL, {
                             method: 'PUT',
-                            headers: putHeaders,
+                            headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify(dataUrl)
                         });
 
-                        if (saveRes.status === 412) {
-                            await loadCustomBrandLogo();
-                            showToast('Logo එක දැනටමත් වෙනත් Admin කෙනෙකු විසින් Save කර Lock කර ඇත!', 'error');
+                        if (saveRes.status === 401 || saveRes.status === 403) {
+                            showToast('Firebase Database Rules (.read / .write) අවසර නැත.', 'error');
                             return;
                         }
 
@@ -1858,10 +1728,9 @@
                             throw new Error('Failed to upload logo');
                         }
 
-                        brandLogoLocked = true;
                         localStorage.setItem('horizon_custom_brand_logo', dataUrl);
                         await loadCustomBrandLogo();
-                        showToast('Team Logo uploaded & permanently locked!', 'success');
+                        showToast('Team Logo updated successfully!', 'success');
                     } catch (err) {
                         showToast('Failed to upload logo.', 'error');
                     } finally {
@@ -1902,6 +1771,7 @@
             function renderAdminCodeOptions() {
                 if (!loginAdminCodeSelect) return;
                 const previousVal = loginAdminCodeSelect.value;
+                // Rely on authoritative claimedAdminCodes fetched from DB so deleted codes become available again
                 const mergedClaims = { ...claimedAdminCodes };
 
                 const placeholderText = currentLang === 'en'
@@ -1910,14 +1780,16 @@
                         ? '-- Admin Code தேர்ந்தெடுக்கவும் --'
                         : '-- Admin Code තෝරන්න --';
 
-                loginAdminCodeSelect.innerHTML = `<option value="">${placeholderText}</option>` + LEADER_PROFILES.map((leader) => {
+                loginAdminCodeSelect.innerHTML = `<option value="">${placeholderText}</option>` + ADMIN_ONLY_CODES.map((leader) => {
                     const code = leader.code;
                     const claimInfo = mergedClaims[code];
                     const isTaken = Boolean(claimInfo && claimInfo.taken);
                     const takenLabel = isTaken
                         ? ` (${claimInfo.name ? escapeHtml(claimInfo.name) + ' - ' : ''}Taken / Locked)`
                         : '';
-                    const leaderLabel = leader.name ? `${code} - ${escapeHtml(leader.name)}` : `${code}`;
+                    const leaderLabel = leader.isOwnerOnly
+                        ? 'Owner'
+                        : (leader.name ? `${code} - ${escapeHtml(leader.name)}` : `${code}`);
                     return `<option value="${code}" ${isTaken ? 'disabled' : ''}>${leaderLabel}${takenLabel}</option>`;
                 }).join('');
 
@@ -1928,6 +1800,7 @@
                 }
             }
 
+            // Fetches admin codes from Realtime Database and syncs deletions back into local state and UI
             async function loadClaimedAdminCodes() {
                 renderAdminCodeOptions();
                 try {
@@ -1944,6 +1817,7 @@
                             claimedAdminCodes = activeClaims;
                             saveLocalClaimedCodes(activeClaims);
                         } else {
+                            // Admin codes were deleted in the database; reset claimed state and local cache
                             claimedAdminCodes = {};
                             saveLocalClaimedCodes({});
                         }
@@ -2021,8 +1895,8 @@
             function setLoginRole(role) {
                 currentLoginRole = role;
                 if (role === 'admin') {
-                    if (roleAdminBtn) roleAdminBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-red-600 text-white shadow-sm transition-all cursor-pointer';
-                    if (roleMemberBtn) roleMemberBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer';
+                    if (roleAdminBtn) roleAdminBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white shadow-sm transition-all cursor-pointer';
+                    if (roleMemberBtn) roleMemberBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer';
                     if (adminCodeGroup) adminCodeGroup.classList.remove('hidden');
                     if (loginAdminCodeSelect) loginAdminCodeSelect.required = true;
                     if (memberAdminSelectGroup) memberAdminSelectGroup.classList.add('hidden');
@@ -2035,8 +1909,8 @@
                     if (loginMemberIdInput) loginMemberIdInput.placeholder = ADMIN_ID;
                     loadClaimedAdminCodes();
                 } else {
-                    if (roleMemberBtn) roleMemberBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition-all cursor-pointer';
-                    if (roleAdminBtn) roleAdminBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer';
+                    if (roleMemberBtn) roleMemberBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition-all cursor-pointer';
+                    if (roleAdminBtn) roleAdminBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer';
                     if (adminCodeGroup) adminCodeGroup.classList.add('hidden');
                     if (loginAdminCodeSelect) loginAdminCodeSelect.required = false;
                     if (memberAdminSelectGroup) memberAdminSelectGroup.classList.remove('hidden');
@@ -2163,7 +2037,7 @@
 
                 if (!myCode) {
                     if (titleEl) titleEl.textContent = 'Admin Code තෝරා නොමැත';
-                    if (subEl) subEl.textContent = 'ඔබ යටතේ සිටින සාමාජිකයින් බැලීමට Admin Code එකක් (917, 918, 919, 921) සමඟ පිවිසෙන්න.';
+                    if (subEl) subEl.textContent = 'ඔබ යටතේ සිටින සාමාජිකයින් බැලීමට Admin Code එකක් (917, 918, 919, 921, Owner) සමඟ පිවිසෙන්න.';
                     if (countBadge) countBadge.textContent = '0 Members';
                     grid.innerHTML = `
                         <div class="col-span-full rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-dashed border-zinc-200 dark:border-zinc-800 p-4 text-center text-xs text-zinc-500 dark:text-zinc-400">
@@ -2215,7 +2089,7 @@
                             </div>
                             <div class="min-w-0">
                                 <div class="text-xs font-extrabold text-zinc-900 dark:text-white truncate">${escapeHtml(m.name)}</div>
-                                <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                                <div class="flex items-center gap-1.5 mt-0.5">
                                     <span class="text-[10px] font-mono font-bold text-red-600 dark:text-red-400">${escapeHtml(m.memberId)}</span>
                                     <span class="px-1.5 py-0.2 rounded bg-zinc-200 dark:bg-zinc-800 text-[9px] font-mono font-bold text-zinc-700 dark:text-zinc-300">Admin #${escapeHtml(m.assignedAdminCode)}</span>
                                     <span class="text-[9px] font-bold ${m.online ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-400'}">${m.online ? '• Online' : '• Offline'}</span>
@@ -2223,7 +2097,7 @@
                             </div>
                         </div>
                         <button type="button" data-quick-assign-member="${escapeHtml(m.memberId)}" title="Send Task to ${escapeHtml(m.memberId)}"
-                            class="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold shrink-0 cursor-pointer transition-colors">
+                            class="px-2.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold shrink-0 cursor-pointer transition-colors">
                             <i class="fa-solid fa-paper-plane mr-1"></i>Task
                         </button>
                     </div>
@@ -2289,12 +2163,12 @@
                             </div>
 
                             ${ceoPhotoUrl
-                                ? `<div class="mt-3.5 w-full py-2.5 px-3 rounded-xl bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 text-[11px] font-bold flex items-center justify-center gap-1.5 select-none">
+                                ? `<div class="mt-3.5 w-full py-2 px-3 rounded-xl bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 text-[11px] font-bold flex items-center justify-center gap-1.5 select-none">
                                         <i class="fa-solid fa-circle-check"></i>
                                         <span>Locked</span>
                                    </div>`
                                 : `<button type="button" data-upload-leader-code="${escapeHtml(CEO_PROFILE.code)}"
-                                        class="mt-3.5 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-red-600 to-zinc-900 hover:from-red-500 hover:to-zinc-800 text-white cursor-pointer shadow-sm text-[11px] font-bold transition-all flex items-center justify-center gap-1.5">
+                                        class="mt-3.5 w-full py-2 px-3 rounded-xl bg-gradient-to-r from-red-600 to-zinc-900 hover:from-red-500 hover:to-zinc-800 text-white cursor-pointer shadow-sm text-[11px] font-bold transition-all flex items-center justify-center gap-1.5">
                                         <i class="fa-solid fa-camera"></i>
                                         <span>Upload Photo</span>
                                    </button>`
@@ -2355,12 +2229,12 @@
                             </div>
 
                             ${photoUrl
-                                ? `<div class="mt-3 w-full py-2.5 px-3 rounded-xl bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 text-[11px] font-bold flex items-center justify-center gap-1.5 select-none">
+                                ? `<div class="mt-3 w-full py-2 px-3 rounded-xl bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 text-[11px] font-bold flex items-center justify-center gap-1.5 select-none">
                                         <i class="fa-solid fa-circle-check"></i>
                                         <span>Locked</span>
                                    </div>`
                                 : `<button type="button" data-upload-leader-code="${escapeHtml(leader.code)}"
-                                        class="mt-3 w-full py-2.5 px-3 rounded-xl bg-zinc-900 hover:bg-red-600 dark:bg-zinc-800 dark:hover:bg-red-600 text-white cursor-pointer text-[11px] font-bold transition-colors flex items-center justify-center gap-1.5">
+                                        class="mt-3 w-full py-2 px-3 rounded-xl bg-zinc-900 hover:bg-red-600 dark:bg-zinc-800 dark:hover:bg-red-600 text-white cursor-pointer text-[11px] font-bold transition-colors flex items-center justify-center gap-1.5">
                                         <i class="fa-solid fa-camera"></i>
                                         <span>Upload Photo</span>
                                    </button>`
@@ -2658,7 +2532,7 @@
                     }
                     if (composerBtn) {
                         composerBtn.classList.remove('hidden');
-                        composerBtn.classList.add('flex', 'sm:inline-flex');
+                        composerBtn.classList.add('inline-flex');
                     }
                     if (workspaceCodeBadge) {
                         if (userObj.adminCode) {
@@ -2679,7 +2553,7 @@
                     if (workspaceCodeBadge) workspaceCodeBadge.classList.add('hidden');
                     if (composerBtn) {
                         composerBtn.classList.add('hidden');
-                        composerBtn.classList.remove('flex', 'sm:inline-flex');
+                        composerBtn.classList.remove('inline-flex');
                     }
                     const adminDash = document.getElementById('admin-members-dashboard');
                     if (adminDash) adminDash.classList.add('hidden');
@@ -2728,8 +2602,8 @@
                     if (currentLoginRole === 'admin') {
                         const selectedAdminCode = (document.getElementById('login-admin-code').value || '').trim();
                         const adminPin = (document.getElementById('login-admin-pin').value || '').trim();
-                        if (!selectedAdminCode || !AVAILABLE_ADMIN_CODES.includes(selectedAdminCode)) {
-                            showToast('කරුණාකර වලංගු Admin Code එකක් (917, 918, 919, 921) තෝරන්න!', 'error');
+                        if (!selectedAdminCode || !AVAILABLE_ADMIN_LOGIN_CODES.includes(selectedAdminCode)) {
+                            showToast('කරුණාකර වලංගු Admin Code එකක් (917, 918, 919, 921, Owner) තෝරන්න!', 'error');
                             return;
                         }
                         if (memberId !== ADMIN_ID || adminPin !== ADMIN_PIN) {
@@ -2802,7 +2676,7 @@
                 list.innerHTML = builderChecklist.map((step, idx) => `
                     <div class="flex items-center justify-between gap-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs">
                         <span class="truncate text-zinc-800 dark:text-zinc-200">${idx + 1}. ${escapeHtml(step.text)}</span>
-                        <button type="button" data-remove-step="${idx}" class="text-rose-500 hover:text-rose-600 font-bold px-1.5 py-0.5 cursor-pointer">
+                        <button type="button" data-remove-step="${idx}" class="text-rose-500 hover:text-rose-600 font-bold px-1 cursor-pointer">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
                     </div>
@@ -2847,12 +2721,9 @@
                 document.getElementById('composer-modal-title').textContent = t('modalHeading');
                 document.getElementById('submit-btn-text').textContent = t('btnSendTask');
                 workForm.reset();
-                const priorityEl = document.getElementById('work-priority');
-                const statusEl = document.getElementById('work-status');
-                const deptEl = document.getElementById('work-department');
-                if (priorityEl) priorityEl.value = 'Normal';
-                if (statusEl) statusEl.value = 'In Progress';
-                if (deptEl) deptEl.value = 'Development';
+                document.getElementById('work-priority').value = 'Normal';
+                document.getElementById('work-status').value = 'In Progress';
+                document.getElementById('work-department').value = 'Development';
                 builderChecklist = [];
                 renderBuilderChecklist();
                 if (charCountEl) charCountEl.textContent = '0 / 500';
@@ -2865,12 +2736,9 @@
                 document.getElementById('composer-modal-title').textContent = t('modalEditHeading');
                 document.getElementById('submit-btn-text').textContent = t('btnSaveChanges');
                 document.getElementById('work-title').value = item.title || '';
-                const priorityEl = document.getElementById('work-priority');
-                const statusEl = document.getElementById('work-status');
-                const deptEl = document.getElementById('work-department');
-                if (priorityEl) priorityEl.value = item.priority || 'Normal';
-                if (statusEl) statusEl.value = item.status || 'In Progress';
-                if (deptEl) deptEl.value = item.department || 'Development';
+                document.getElementById('work-priority').value = item.priority || 'Normal';
+                document.getElementById('work-status').value = item.status || 'In Progress';
+                document.getElementById('work-department').value = item.department || 'Development';
                 document.getElementById('work-assignee').value = item.targetMemberId || '';
                 document.getElementById('work-due-date').value = item.dueDate || '';
                 document.getElementById('work-message').value = item.message || '';
@@ -2899,9 +2767,9 @@
 
                     const payload = {
                         title: document.getElementById('work-title').value.trim(),
-                        priority: (document.getElementById('work-priority') && document.getElementById('work-priority').value) || 'Normal',
-                        status: (document.getElementById('work-status') && document.getElementById('work-status').value) || 'In Progress',
-                        department: (document.getElementById('work-department') && document.getElementById('work-department').value) || 'Development',
+                        priority: document.getElementById('work-priority').value || 'Normal',
+                        status: document.getElementById('work-status').value || 'In Progress',
+                        department: document.getElementById('work-department').value || 'Development',
                         targetMemberId: document.getElementById('work-assignee').value.trim().toUpperCase(),
                         dueDate: document.getElementById('work-due-date').value || '',
                         message: document.getElementById('work-message').value.trim(),
@@ -3009,7 +2877,7 @@
                 };
 
                 return `
-                    <article data-task-card-id="${escapeHtml(item.docId)}" class="bg-white dark:bg-zinc-900 border ${overdue ? 'border-rose-500 ring-1 ring-rose-500/30' : 'border-zinc-200 dark:border-zinc-800'} rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-4">
+                    <article data-task-card-id="${escapeHtml(item.docId)}" class="bg-white dark:bg-zinc-900 border ${overdue ? 'border-rose-500 ring-1 ring-rose-500/30' : 'border-zinc-200 dark:border-zinc-800'} rounded-3xl p-5 shadow-sm flex flex-col justify-between gap-4">
                         <div class="space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div class="flex flex-wrap items-center gap-1.5">
@@ -3032,10 +2900,10 @@
                                 </div>
                                 ${isAdmin ? `
                                     <div class="flex items-center gap-1.5">
-                                        <button type="button" data-edit-id="${escapeHtml(item.docId)}" title="Edit Task" class="w-8 h-8 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-300 flex items-center justify-center text-xs cursor-pointer">
+                                        <button type="button" data-edit-id="${escapeHtml(item.docId)}" title="Edit Task" class="w-7 h-7 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-300 flex items-center justify-center text-xs cursor-pointer">
                                             <i class="fa-solid fa-pen"></i>
                                         </button>
-                                        <button type="button" data-delete-id="${escapeHtml(item.docId)}" title="Delete Task" class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center text-xs cursor-pointer">
+                                        <button type="button" data-delete-id="${escapeHtml(item.docId)}" title="Delete Task" class="w-7 h-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center text-xs cursor-pointer">
                                             <i class="fa-solid fa-trash"></i>
                                         </button>
                                     </div>
@@ -3044,8 +2912,8 @@
 
                             <div>
                                 <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">${escapeHtml(item.department || 'Operations')}</div>
-                                <h3 class="text-base font-extrabold text-zinc-900 dark:text-white mt-0.5 break-words">${escapeHtml(item.title)}</h3>
-                                <p class="text-xs text-zinc-600 dark:text-zinc-300 mt-1.5 leading-relaxed whitespace-pre-line break-words">${escapeHtml(item.message)}</p>
+                                <h3 class="text-base font-extrabold text-zinc-900 dark:text-white mt-0.5">${escapeHtml(item.title)}</h3>
+                                <p class="text-xs text-zinc-600 dark:text-zinc-300 mt-1.5 leading-relaxed whitespace-pre-line">${escapeHtml(item.message)}</p>
                             </div>
 
                             ${item.dueDate ? `
@@ -3063,9 +2931,9 @@
                                     </div>
                                     <div class="space-y-1.5">
                                         ${checklist.map((st, idx) => `
-                                            <label class="flex items-center gap-2 text-xs cursor-pointer select-none py-0.5">
-                                                <input type="checkbox" data-toggle-step="${escapeHtml(item.docId)}:${idx}" ${st.done ? 'checked' : ''} class="w-4 h-4 rounded text-red-600 focus:ring-red-500 cursor-pointer shrink-0">
-                                                <span class="${st.done ? 'line-through text-zinc-400' : 'text-zinc-800 dark:text-zinc-200'} break-words">${escapeHtml(st.text)}</span>
+                                            <label class="flex items-center gap-2 text-xs cursor-pointer select-none">
+                                                <input type="checkbox" data-toggle-step="${escapeHtml(item.docId)}:${idx}" ${st.done ? 'checked' : ''} class="rounded text-red-600 focus:ring-red-500 cursor-pointer">
+                                                <span class="${st.done ? 'line-through text-zinc-400' : 'text-zinc-800 dark:text-zinc-200'}">${escapeHtml(st.text)}</span>
                                             </label>
                                         `).join('')}
                                     </div>
@@ -3080,11 +2948,11 @@
                                 </span>
                                 <div class="flex items-center gap-1.5">
                                     ${!isAdmin && !item.seenAt ? `
-                                        <button type="button" data-mark-seen="${escapeHtml(item.docId)}" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">
+                                        <button type="button" data-mark-seen="${escapeHtml(item.docId)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">
                                             Mark Seen
                                         </button>
                                     ` : ''}
-                                    <select data-status-select="${escapeHtml(item.docId)}" class="bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-2 py-1 !text-[11px] font-bold text-zinc-800 dark:text-zinc-200 cursor-pointer">
+                                    <select data-status-select="${escapeHtml(item.docId)}" class="bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-2 py-1 text-[11px] font-bold text-zinc-800 dark:text-zinc-200 cursor-pointer">
                                         <option value="In Progress" ${item.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
                                         <option value="Review Needed" ${item.status === 'Review Needed' ? 'selected' : ''}>Review Needed</option>
                                         <option value="Completed" ${item.status === 'Completed' ? 'selected' : ''}>Completed</option>
@@ -3097,7 +2965,7 @@
                                     ${replies.map((r) => `
                                         <div class="flex items-start gap-2 text-xs">
                                             ${r.authorPhoto ? `<img src="${escapeHtml(r.authorPhoto)}" alt="" class="w-5 h-5 rounded-full object-cover shrink-0 mt-0.5">` : ''}
-                                            <div class="min-w-0 break-words">
+                                            <div class="min-w-0">
                                                 <span class="font-bold text-zinc-900 dark:text-white">${escapeHtml(r.authorName)}:</span>
                                                 <span class="text-zinc-600 dark:text-zinc-300">${escapeHtml(r.text)}</span>
                                             </div>
@@ -3107,8 +2975,8 @@
                             ` : ''}
 
                             <form data-reply-form="${escapeHtml(item.docId)}" class="flex items-center gap-2">
-                                <input type="text" placeholder="${escapeHtml(t('replyPlaceholder'))}" class="flex-1 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-3 py-2 text-zinc-900 dark:text-white focus:outline-none focus:border-red-600">
-                                <button type="submit" class="px-3.5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-white text-xs font-bold cursor-pointer shrink-0">
+                                <input type="text" placeholder="${escapeHtml(t('replyPlaceholder'))}" class="flex-1 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-3 py-1.5 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-red-600">
+                                <button type="submit" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-white text-xs font-bold cursor-pointer">
                                     <i class="fa-solid fa-reply"></i>
                                 </button>
                             </form>
@@ -3162,7 +3030,7 @@
 
                 if (filtered.length === 0) {
                     container.innerHTML = `
-                        <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-10 sm:p-12 text-center space-y-2">
+                        <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-12 text-center space-y-2">
                             <i class="fa-solid fa-inbox text-2xl text-zinc-400"></i>
                             <p class="text-sm font-bold text-zinc-700 dark:text-zinc-300">${escapeHtml(t('emptyTitle'))}</p>
                             <p class="text-xs text-zinc-500">${escapeHtml(t('emptySub'))} (${escapeHtml(currentUser.id)})</p>
@@ -3174,11 +3042,11 @@
                 if (currentViewMode === 'board') {
                     const cols = ['In Progress', 'Review Needed', 'Completed'];
                     container.innerHTML = `
-                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
                             ${cols.map((col) => {
                                 const colItems = filtered.filter((i) => (i.status || 'In Progress') === col);
                                 return `
-                                    <div class="bg-zinc-100/80 dark:bg-zinc-950/70 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-3.5 sm:p-4 space-y-3">
+                                    <div class="bg-zinc-100/80 dark:bg-zinc-950/70 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 space-y-3">
                                         <div class="flex items-center justify-between px-1">
                                             <span class="text-xs font-extrabold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">${col}</span>
                                             <span class="px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-[11px] font-bold">${colItems.length}</span>
@@ -3193,7 +3061,7 @@
                     `;
                 } else {
                     container.innerHTML = `
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                             ${filtered.map(buildTaskCardHtml).join('')}
                         </div>
                     `;
@@ -3313,9 +3181,9 @@
                 btn.addEventListener('click', () => {
                     currentFilter = btn.getAttribute('data-filter') || 'all';
                     document.querySelectorAll('.filter-btn').forEach((b) => {
-                        b.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap';
+                        b.className = 'filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-red-500 transition-all cursor-pointer whitespace-nowrap';
                     });
-                    btn.className = 'filter-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition-all cursor-pointer whitespace-nowrap';
+                    btn.className = 'filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-600 text-white transition-all cursor-pointer whitespace-nowrap';
                     renderWorkItems();
                 });
             });
@@ -3333,14 +3201,14 @@
             if (viewStreamBtn && viewBoardBtn) {
                 viewStreamBtn.addEventListener('click', () => {
                     currentViewMode = 'stream';
-                    viewStreamBtn.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition-all cursor-pointer';
-                    viewBoardBtn.className = 'px-3 py-2 rounded-lg text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer';
+                    viewStreamBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition-all cursor-pointer';
+                    viewBoardBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer';
                     renderWorkItems();
                 });
                 viewBoardBtn.addEventListener('click', () => {
                     currentViewMode = 'board';
-                    viewBoardBtn.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition-all cursor-pointer';
-                    viewStreamBtn.className = 'px-3 py-2 rounded-lg text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer';
+                    viewBoardBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition-all cursor-pointer';
+                    viewStreamBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-all cursor-pointer';
                     renderWorkItems();
                 });
             }
@@ -3437,9 +3305,9 @@
                     applyLanguage(currentLang);
                     renderLeadersBoard();
                     await resolveWorkingRtdbBase();
+                    await loadCustomBrandLogo();
                     await loadClaimedAdminCodes();
                     await loadLeaderPhotos();
-                    await loadCustomBrandLogo();
                     checkSavedProfile();
                     await loadFromRealtimeDB(true);
                     if (currentUser) {
@@ -3452,6 +3320,7 @@
                 }
 
                 setInterval(() => {
+                    loadCustomBrandLogo();
                     loadClaimedAdminCodes();
                     if (currentUser) {
                         loadFromRealtimeDB(false);
