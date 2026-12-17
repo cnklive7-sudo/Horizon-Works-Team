@@ -2,7 +2,7 @@
 <html lang="si" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="referrer" content="no-referrer">
     <title>Horizon Works Team</title>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -14,6 +14,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
     <style>
+        html, body {
+            touch-action: pan-x pan-y;
+            overscroll-behavior: none;
+        }
         body {
             font-family: 'Inter', sans-serif;
             background-color: #f4f4f5;
@@ -1651,38 +1655,34 @@
                 });
             }
 
-            // Brand Logo Upload (Owner Only - Can Always Change)
+            // Brand Logo Upload (Owner Only)
             const brandLogoTrigger = document.getElementById('brand-logo-trigger');
             const brandLogoCameraOverlay = document.getElementById('brand-logo-camera-overlay');
             const headerLogoBtn = document.getElementById('header-logo-btn');
             const brandLogoInput = document.getElementById('brand-logo-input');
 
             function isOwnerUser() {
-                return Boolean(
-                    currentUser &&
-                    currentUser.role === 'admin' &&
-                    String(currentUser.adminCode || '').toUpperCase() === 'OWNER'
-                );
+                return Boolean(currentUser && currentUser.role === 'admin' && String(currentUser.adminCode || '').toUpperCase() === 'OWNER');
             }
 
             function updateLogoEditPermissions() {
-                const isOwner = isOwnerUser();
+                const canUploadLogo = isOwnerUser();
                 if (brandLogoTrigger) {
-                    brandLogoTrigger.disabled = !isOwner;
-                    brandLogoTrigger.title = isOwner
-                        ? 'Change Team Logo (Owner Only)'
-                        : 'Horizon Works Team';
-                    brandLogoTrigger.classList.toggle('cursor-pointer', isOwner);
-                    brandLogoTrigger.classList.toggle('cursor-default', !isOwner);
+                    brandLogoTrigger.disabled = !canUploadLogo;
+                    brandLogoTrigger.title = canUploadLogo
+                        ? 'Change Team Logo (Owner)'
+                        : 'Horizon Works Team Logo (Owner Only)';
+                    brandLogoTrigger.classList.toggle('cursor-pointer', canUploadLogo);
+                    brandLogoTrigger.classList.toggle('cursor-default', !canUploadLogo);
                 }
                 if (brandLogoCameraOverlay) {
-                    brandLogoCameraOverlay.classList.toggle('hidden', !isOwner);
-                    brandLogoCameraOverlay.classList.toggle('flex', isOwner);
+                    brandLogoCameraOverlay.classList.toggle('hidden', !canUploadLogo);
+                    brandLogoCameraOverlay.classList.toggle('flex', canUploadLogo);
                 }
                 if (headerLogoBtn) {
-                    headerLogoBtn.classList.toggle('hidden', !isOwner);
-                    headerLogoBtn.classList.toggle('sm:inline-flex', isOwner);
-                    if (isOwner) {
+                    headerLogoBtn.classList.toggle('hidden', !canUploadLogo);
+                    headerLogoBtn.classList.toggle('sm:inline-flex', canUploadLogo);
+                    if (canUploadLogo) {
                         headerLogoBtn.disabled = false;
                         headerLogoBtn.innerHTML = '<i class="fa-solid fa-image text-red-500"></i> Change Logo';
                         headerLogoBtn.classList.remove('opacity-70', 'cursor-not-allowed');
@@ -1700,6 +1700,66 @@
                         }
                         brandLogoInput.click();
                     });
+                }
+            });
+
+            // Custom Brand Logo Loader (Publicly visible to all users)
+            async function loadCustomBrandLogo() {
+                const applyLogoSrc = (src) => {
+                    if (!src) return;
+                    const headerImg = document.getElementById('header-brand-dp');
+                    const loginImg = document.getElementById('login-brand-dp');
+                    const headerFallback = document.getElementById('header-dp-fallback');
+                    const loginFallback = document.getElementById('login-dp-fallback');
+                    if (headerImg) {
+                        headerImg.src = src;
+                        headerImg.style.display = 'block';
+                    }
+                    if (loginImg) {
+                        loginImg.src = src;
+                        loginImg.style.display = 'block';
+                    }
+                    if (headerFallback) headerFallback.classList.add('hidden');
+                    if (loginFallback) loginFallback.classList.add('hidden');
+                };
+
+                // 1. Show cached logo immediately while fetching latest
+                try {
+                    const cachedLogo = localStorage.getItem('horizon_custom_brand_logo');
+                    if (cachedLogo && cachedLogo.startsWith('data:image/')) {
+                        brandLogoLocked = true;
+                        applyLogoSrc(cachedLogo);
+                    }
+                } catch (e) {}
+
+                // 2. Always fetch the uploaded logo from Firebase so every visitor sees it
+                try {
+                    const res = await fetch(BRAND_LOGO_URL, { cache: 'no-store' });
+                    if (res.ok) {
+                        const remoteLogo = await res.json();
+                        if (typeof remoteLogo === 'string' && remoteLogo.startsWith('data:image/')) {
+                            brandLogoLocked = true;
+                            applyLogoSrc(remoteLogo);
+                            try { localStorage.setItem('horizon_custom_brand_logo', remoteLogo); } catch (e) {}
+                        } else if (remoteLogo && typeof remoteLogo === 'object' && remoteLogo.url) {
+                            brandLogoLocked = true;
+                            applyLogoSrc(remoteLogo.url);
+                            try { localStorage.setItem('horizon_custom_brand_logo', remoteLogo.url); } catch (e) {}
+                        }
+                    }
+                } catch (e) {}
+
+                updateLogoEditPermissions();
+            }
+
+            // Disable pinch-to-zoom and Ctrl+wheel / keyboard zoom
+            document.addEventListener('gesturestart', (e) => e.preventDefault());
+            document.addEventListener('wheel', (e) => {
+                if (e.ctrlKey || e.metaKey) e.preventDefault();
+            }, { passive: false });
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '-' || e.key === '=' || e.key === '0')) {
+                    e.preventDefault();
                 }
             });
             if (brandLogoInput) {
