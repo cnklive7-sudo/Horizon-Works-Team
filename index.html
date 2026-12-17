@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="referrer" content="no-referrer">
-    <title>Horizon Works Team</title>
+    <meta name="theme-color" content="#dc2626">
+    <title>Horizon Works Team — Command Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -83,6 +84,12 @@
 </head>
 <body class="text-zinc-900 dark:text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-red-500/30 transition-colors duration-200">
 
+    <!-- Offline Mode Banner -->
+    <div id="offline-banner" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-rose-600 text-white text-xs font-extrabold shadow-2xl items-center gap-2">
+        <i class="fa-solid fa-wifi"></i>
+        <span>Offline Mode: අන්තර්ජාල සම්බන්ධතාවය විසන්ධි වී ඇත.</span>
+    </div>
+
     <!-- Splash Screen -->
     <div id="ayubowan-splash" class="fixed inset-0 z-50 bg-zinc-950 flex items-center justify-center transition-opacity duration-700">
         <div class="text-center px-6">
@@ -150,7 +157,7 @@
                 </a>
             </nav>
 
-            <!-- Right Controls: Notifications, Language, Theme, Profile, Mobile Menu -->
+            <!-- Right Controls -->
             <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
 
                 <!-- Notification Bell & Dropdown -->
@@ -172,7 +179,7 @@
                                 <div>
                                     <h4 data-i18n="notifTitle" class="text-xs font-extrabold text-zinc-900 dark:text-white">Notifications</h4>
                                     <p data-i18n="notifAutoClearHint" class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
-                                        බැලූ විගස ස්වයංක්‍රීයව ඉවත් වේ (Auto-cleared on view)
+                                        බලා අවසන් වූ පසු ස්වයංක්‍රීයව ඉවත් වේ
                                     </p>
                                 </div>
                             </div>
@@ -191,7 +198,7 @@
                     <span>Live Sync</span>
                 </div>
 
-                <!-- Language Selector (Desktop/Tablet) -->
+                <!-- Language Selector -->
                 <div class="hidden sm:flex relative items-center bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl px-2.5 py-1.5">
                     <i class="fa-solid fa-globe text-red-600 text-xs mr-1.5"></i>
                     <select id="language-select" aria-label="Select Language" class="bg-transparent text-xs font-extrabold uppercase text-zinc-800 dark:text-zinc-100 focus:outline-none cursor-pointer pr-1">
@@ -201,12 +208,23 @@
                     </select>
                 </div>
 
+                <!-- Font Size Accessibility Controls (A+ / A-) -->
+                <div class="hidden md:flex items-center bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-0.5">
+                    <button id="font-dec-btn" type="button" title="Decrease Font Size" class="w-7 h-8 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-800 text-[11px] font-black text-zinc-700 dark:text-zinc-200 cursor-pointer">A-</button>
+                    <button id="font-inc-btn" type="button" title="Increase Font Size" class="w-7 h-8 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-800 text-[12px] font-black text-red-600 dark:text-red-400 cursor-pointer">A+</button>
+                </div>
+
+                <!-- Sound Notification Toggle -->
+                <button id="sound-toggle-btn" type="button" title="Toggle Notification Sound" class="flex items-center justify-center w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 transition-all cursor-pointer">
+                    <i id="sound-toggle-icon" class="fa-solid fa-volume-high text-emerald-600 dark:text-emerald-400 text-xs"></i>
+                </button>
+
                 <!-- Dark/Light Theme Toggle -->
                 <button id="theme-toggle-btn" type="button" title="Toggle Theme" class="flex items-center justify-center w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 transition-all cursor-pointer">
                     <i id="theme-toggle-icon" class="fa-solid fa-moon text-red-600 text-xs"></i>
                 </button>
 
-                <!-- Active User Pill (Desktop/Tablet) -->
+                <!-- Active User Pill -->
                 <div id="nav-profile-box" class="hidden sm:flex items-center gap-2 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 pl-2 pr-2.5 py-1 rounded-xl">
                     <div class="w-7 h-7 rounded-lg overflow-hidden bg-gradient-to-br from-red-600 to-zinc-800 flex items-center justify-center text-[11px] font-bold text-white shrink-0 border border-red-500/40">
                         <img id="nav-user-photo" src="" alt="Member" class="hidden w-full h-full object-cover">
@@ -435,7 +453,7 @@
         <!-- Workspace View -->
         <div id="workspace-view" class="hidden space-y-6">
 
-            <!-- Privacy & Admin Code Banner -->
+            <!-- Privacy, Daily Check-in & Admin Code Banner -->
             <div id="privacy-banner" class="bg-zinc-900 text-white border border-red-600/40 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm">
                 <div class="flex items-center gap-2">
                     <span class="w-6 h-6 rounded-lg bg-red-600/20 text-red-400 flex items-center justify-center shrink-0">
@@ -445,11 +463,84 @@
                         ආරක්ෂිත පෞද්ගලික පණිවිඩ ක්‍රමය: ඔබට පෙනෙන්නේ Admin විසින් ඔබේ Member ID එකට පමණක් යොමු කළ වැඩ පණිවිඩ පමණි.
                     </span>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="daily-checkin-btn" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold flex items-center gap-1.5 cursor-pointer transition-all shadow-sm">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span id="daily-checkin-label">I'm Online / Check-in</span>
+                    </button>
                     <span id="workspace-admin-code-badge" class="hidden px-2.5 py-0.5 rounded-lg bg-red-600 text-white font-mono text-[11px] font-black tracking-wider shadow-sm">
                         ADMIN CODE: ---
                     </span>
                     <span class="text-[11px] font-mono text-red-400 font-bold">End-to-End Role Privacy</span>
+                </div>
+            </div>
+
+            <!-- Team Announcements Board & Star of the Week -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div class="lg:col-span-8 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 sm:p-5 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-xl bg-red-600/15 text-red-600 dark:text-red-400 flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-bullhorn"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-xs sm:text-sm font-extrabold text-zinc-900 dark:text-white">Team Announcements (නිවේදන පුවරුව)</h3>
+                                <p class="text-[10px] text-zinc-500 dark:text-zinc-400">Admin විසින් පළ කරන වැදගත් කණ්ඩායම් නිවේදන</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="announcements-list" class="space-y-2 max-h-32 overflow-y-auto">
+                        <div class="p-3 rounded-2xl bg-red-600/5 border border-red-600/20 text-xs text-zinc-700 dark:text-zinc-200 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info text-red-500"></i>
+                            <span><strong>Horizon Works Team:</strong> කරුණාකර සියලුම සාමාජිකයින් තම වැඩ අවසන් වූ පසු Proof Photo එකක් Upload කර Status එක "Completed" ලෙස යාවත්කාලීන කරන්න.</span>
+                        </div>
+                    </div>
+                    <form id="announcement-form" class="hidden flex gap-2 pt-1">
+                        <input type="text" id="announcement-input" maxlength="160" placeholder="නව නිවේදනයක් ලියන්න (Admin Only)..." class="flex-1 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-3 py-1.5 text-xs outline-none focus:border-red-600">
+                        <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer">Post</button>
+                    </form>
+                </div>
+
+                <!-- Star of the Week Badge (Real Name Only, Never Member ID) -->
+                <div class="lg:col-span-4 bg-gradient-to-br from-amber-500/20 via-yellow-500/10 to-zinc-900/5 dark:from-amber-500/20 dark:via-zinc-900 dark:to-zinc-950 border border-amber-500/40 rounded-3xl p-4 sm:p-5 flex items-center gap-3.5 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-zinc-950 flex items-center justify-center text-xl shrink-0 shadow-lg">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">Star of the Week</span>
+                        <h4 id="star-member-name" class="text-sm font-black text-zinc-900 dark:text-white truncate mt-0.5">Horizon Champion</h4>
+                        <p id="star-member-stats" class="text-[11px] font-semibold text-zinc-600 dark:text-zinc-300">වැඩිම වැඩ අවසන් කළ සාමාජිකයා</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Motivational Quote & Personal Scratchpad Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div class="lg:col-span-7 bg-gradient-to-r from-amber-500/10 via-red-500/10 to-zinc-900/5 dark:from-amber-500/15 dark:via-red-600/15 dark:to-zinc-900 border border-amber-500/30 rounded-3xl p-4 sm:p-5 flex items-start gap-3.5 shadow-sm">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-500 text-zinc-950 flex items-center justify-center text-base shrink-0 shadow-md">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">Daily Motivation</span>
+                            <span id="streak-badge" class="px-2 py-0.5 rounded-full bg-red-600/15 text-red-600 dark:text-red-400 text-[10px] font-extrabold">🔥 Active Member</span>
+                        </div>
+                        <p id="daily-quote-text" class="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white mt-1 leading-relaxed">
+                            "සාර්ථකත්වය යනු කුඩා උත්සාහයන් දිනපතා නොකඩවා කිරීමේ ප්‍රතිඵලයකි."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Personal Scratchpad Notepad -->
+                <div class="lg:col-span-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 shadow-sm flex flex-col gap-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-zinc-900 dark:text-white flex items-center gap-1.5">
+                            <i class="fa-solid fa-note-sticky text-red-500"></i> My Quick Notes
+                        </span>
+                        <span id="note-save-status" class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">Auto-saved</span>
+                    </div>
+                    <textarea id="personal-scratchpad" rows="2" placeholder="ඔබේ පෞද්ගලික මතක් කිරීම් මෙහි ලියන්න..."
+                        class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 resize-none"></textarea>
                 </div>
             </div>
 
@@ -485,6 +576,11 @@
                             <i class="fa-solid fa-table-columns"></i>
                         </button>
                     </div>
+
+                    <button type="button" id="export-csv-btn" title="Export Tasks CSV" class="px-3 py-2 rounded-xl bg-emerald-600/10 hover:bg-emerald-600/20 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer">
+                        <i class="fa-solid fa-file-csv"></i>
+                        <span class="hidden sm:inline">CSV</span>
+                    </button>
 
                     <button type="button" id="manual-refresh-btn" title="Sync Workspace" class="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-950 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 flex items-center justify-center transition-all cursor-pointer">
                         <i class="fa-solid fa-rotate-right text-xs"></i>
@@ -650,7 +746,7 @@
                             <div class="w-8 h-8 rounded-lg bg-yellow-400 text-zinc-950 font-black text-sm flex items-center justify-center mb-3 shadow-md shadow-yellow-400/30">3</div>
                             <h3 data-i18n="step3Title" class="text-sm font-extrabold text-yellow-200">Update Progress & Reply</h3>
                             <p data-i18n="step3Desc" class="text-xs text-yellow-100/80 mt-1.5 leading-relaxed">
-                                වැඩ අවසන් වූ පසු Status එක (Completed / Review Needed) යාවත්කාලීන කර Leader වෙත Reply පණිවිඩ යවන්න.
+                                වැඩ අවසන් වූ පසු Proof Photo Upload කර Status එක (Completed / Review Needed) යාවත්කාලීන කර Leader වෙත Reply පණිවිඩ යවන්න.
                             </p>
                         </div>
                     </div>
@@ -712,7 +808,33 @@
                         class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-red-600 transition-all">
                 </div>
 
-             
+                <!-- Priority, Status, Department selectors -->
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div>
+                        <label for="work-priority" class="block text-[10px] font-bold text-zinc-500 uppercase tracking-wider mb-1">Priority</label>
+                        <select id="work-priority" class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl px-2.5 py-2 text-xs font-bold text-zinc-900 dark:text-white outline-none focus:border-red-600">
+                            <option value="Normal">Normal</option>
+                            <option value="High">High / Urgent</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="work-status" class="block text-[10px] font-bold text-zinc-500 uppercase tracking-wider mb-1">Status</label>
+                        <select id="work-status" class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl px-2.5 py-2 text-xs font-bold text-zinc-900 dark:text-white outline-none focus:border-red-600">
+                            <option value="In Progress">In Progress</option>
+                            <option value="Review Needed">Review Needed</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="work-department" class="block text-[10px] font-bold text-zinc-500 uppercase tracking-wider mb-1">Division</label>
+                        <select id="work-department" class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl px-2.5 py-2 text-xs font-bold text-zinc-900 dark:text-white outline-none focus:border-red-600">
+                            <option value="Development">Development</option>
+                            <option value="Design">Design</option>
+                            <option value="Operations">Operations</option>
+                            <option value="Marketing">Marketing</option>
+                        </select>
+                    </div>
+                </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                     <div class="sm:col-span-7 p-3 rounded-2xl bg-red-600/5 border border-red-600/25">
@@ -801,7 +923,7 @@
                     navGuide: 'Workflow',
                     navSupport: 'Support',
                     notifTitle: 'Notifications',
-                    notifAutoClearHint: 'බැලූ විගස ස්වයංක්‍රීයව ඉවත් වේ (Auto-cleared on view)',
+                    notifAutoClearHint: 'බලා අවසන් වූ පසු ස්වයංක්‍රීයව ඉවත් වේ',
                     notifEmpty: 'නව Notifications කිසිවක් නොමැත. (සියල්ල බලා අවසන්)',
                     notifNewTask: 'නව වැඩ පණිවිඩයක් ලැබී ඇත',
                     notifMemberReply: 'සාමාජිකයාගෙන් Reply පණිවිඩයක්',
@@ -824,7 +946,7 @@
                     step2Title: 'Receive Private Tasks',
                     step2Desc: 'ඔබේ Leader විසින් ඔබට පමණක් යොමු කරන වැඩ පණිවිඩ, Deadlines සහ Checklist පියවර සජීවීව ලබාගන්න.',
                     step3Title: 'Update Progress & Reply',
-                    step3Desc: 'වැඩ අවසන් වූ පසු Status එක (Completed / Review Needed) යාවත්කාලීන කර Leader වෙත Reply පණිවිඩ යවන්න.',
+                    step3Desc: 'වැඩ අවසන් වූ පසු Proof Photo Upload කර Status එක (Completed / Review Needed) යාවත්කාලීන කර Leader වෙත Reply පණිවිඩ යවන්න.',
                     loginHeroDesc: 'ඔබට අදාළ වැඩ පණිවිඩ (Private Tasks) පමණක් ආරක්ෂිතව ලබා ගැනීමට ඔබේ ඡායාරූපය, නම, ID සහ Personal PIN අංකය ඇතුළත් කර පිවිසෙන්න.',
                     loginHeading: 'Workspace පිවිසුම',
                     loginSub: 'Member හෝ Admin ලෙස පිවිසෙන්න',
@@ -891,7 +1013,7 @@
                     navGuide: 'Workflow',
                     navSupport: 'Support',
                     notifTitle: 'Notifications',
-                    notifAutoClearHint: 'Auto-cleared as soon as you view them',
+                    notifAutoClearHint: 'Auto-cleared after closing',
                     notifEmpty: 'No new notifications. All caught up!',
                     notifNewTask: 'New task assigned to you',
                     notifMemberReply: 'Member sent a reply',
@@ -914,7 +1036,7 @@
                     step2Title: 'Receive Private Tasks',
                     step2Desc: 'View tasks, deadlines, and step-by-step checklists sent directly to your ID by your Leader.',
                     step3Title: 'Update Progress & Reply',
-                    step3Desc: 'Mark checklists complete, update task status, and send instant replies back to your Leader.',
+                    step3Desc: 'Upload proof photos, update task status, and send instant replies back to your Leader.',
                     loginHeroDesc: 'Enter your photo, name, ID, and Personal PIN to securely access private tasks assigned exclusively to you.',
                     loginHeading: 'Workspace Login',
                     loginSub: 'Sign in as Member or Admin',
@@ -981,7 +1103,7 @@
                     navGuide: 'Workflow',
                     navSupport: 'Support',
                     notifTitle: 'Notifications',
-                    notifAutoClearHint: 'பார்த்தவுடன் தானாகவே நீக்கப்படும் (Auto-cleared on view)',
+                    notifAutoClearHint: 'மூடியவுடன் தானாகவே நீக்கப்படும்',
                     notifEmpty: 'புதிய Notifications எதுவும் இல்லை.',
                     notifNewTask: 'உங்களுக்கு புதிய பணி அனுப்பப்பட்டுள்ளது',
                     notifMemberReply: 'உறுப்பினரிடமிருந்து Reply வந்துள்ளது',
@@ -1004,7 +1126,7 @@
                     step2Title: 'Receive Private Tasks',
                     step2Desc: 'உங்கள் Leader அனுப்பும் தனிப்பட்ட பணிகள், Deadlines மற்றும் Checklist படிகளைப் பெறுங்கள்.',
                     step3Title: 'Update Progress & Reply',
-                    step3Desc: 'பணிகள் முடிந்ததும் Status-ஐ மாற்றி உங்கள் Leader-க்கு உடனடியாக Reply அனுப்புங்கள்.',
+                    step3Desc: 'Proof Photo பதிவேற்றி Status-ஐ மாற்றி உங்கள் Leader-க்கு உடனடியாக Reply அனுப்புங்கள்.',
                     loginHeroDesc: 'உங்களுக்கு ஒதுக்கப்பட்ட தனிப்பட்ட பணிகளைப் பாதுகாப்பாகப் பெற உங்கள் புகைப்படம், பெயர், ID மற்றும் தனிப்பட்ட PIN எண்ணை உள்ளிடவும்.',
                     loginHeading: 'Workspace உள்நுழைவு',
                     loginSub: 'உறுப்பினர் அல்லது நிர்வாகியாக உள்நுழையவும்',
@@ -1130,6 +1252,48 @@
                 setActiveTopNav(currentSec);
             });
 
+            // Offline/Online Detection
+            function updateOnlineStatus() {
+                const banner = document.getElementById('offline-banner');
+                if (!banner) return;
+                if (navigator.onLine) {
+                    banner.classList.add('hidden');
+                    banner.classList.remove('flex');
+                } else {
+                    banner.classList.remove('hidden');
+                    banner.classList.add('flex');
+                }
+            }
+            window.addEventListener('online', () => {
+                updateOnlineStatus();
+                showToast('නැවත Online විය! දත්ත Sync වේ.', 'success');
+                loadFromRealtimeDB(true);
+            });
+            window.addEventListener('offline', updateOnlineStatus);
+            updateOnlineStatus();
+
+            // Sound Notification Helper
+            let soundEnabled = localStorage.getItem('horizon_sound_enabled') !== 'false';
+            function playNotificationChime() {
+                if (!soundEnabled) return;
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    const ctx = new AudioCtx();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(880, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(1174.66, ctx.currentTime + 0.14);
+                    gain.gain.setValueAtTime(0.06, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.26);
+                } catch (e) {}
+            }
+
             // =========================================================================
             // FIREBASE REALTIME DATABASE CONFIGURATION (uwe-company-default-rtdb)
             // =========================================================================
@@ -1218,15 +1382,118 @@
             let loginPhotoDataUrl = '';
             let allWorkItems = [];
             let allNotifications = [];
+            let previousNotifCount = 0;
+            let viewedNotificationsQueue = [];
             let isNotificationDropdownOpen = false;
             let currentFilter = 'all';
-            let currentViewMode = 'stream';
             let searchQuery = '';
+            let currentViewMode = 'stream';
             let isInitialLoading = true;
             let dbLoadError = '';
             let lastRenderedSignature = '';
             let builderChecklist = [];
             let pendingDeleteDocId = '';
+
+            // Star of the Week Helper (Strictly displays real member name only, never Member ID)
+            function updateStarOfTheWeek() {
+                const nameEl = document.getElementById('star-member-name');
+                const statsEl = document.getElementById('star-member-stats');
+                if (!nameEl || !statsEl) return;
+                const counts = {};
+                (allWorkItems || []).forEach((t) => {
+                    if (t.status === 'Completed' && t.targetMemberId) {
+                        const id = String(t.targetMemberId).trim().toUpperCase();
+                        counts[id] = (counts[id] || 0) + 1;
+                    }
+                });
+                let topId = '';
+                let max = 0;
+                Object.entries(counts).forEach(([id, c]) => {
+                    if (c > max) { max = c; topId = id; }
+                });
+                if (topId) {
+                    const isRealName = (val) => {
+                        const clean = String(val || '').trim();
+                        if (!clean) return false;
+                        if (clean.toUpperCase() === topId) return false;
+                        if (/^[A-Z]{2,6}-\d+$/i.test(clean)) return false;
+                        return true;
+                    };
+
+                    const memberObj = activeMembersMap && activeMembersMap[topId];
+                    let displayName = '';
+                    if (memberObj && isRealName(memberObj.name)) {
+                        displayName = String(memberObj.name).trim();
+                    } else if (currentUser && String(currentUser.id || '').trim().toUpperCase() === topId && isRealName(currentUser.name)) {
+                        displayName = String(currentUser.name).trim();
+                    } else {
+                        const taskWithName = (allWorkItems || []).find((t) => {
+                            if (String(t.targetMemberId || '').trim().toUpperCase() !== topId) return false;
+                            return isRealName(t.proofUploadedBy) || isRealName(t.targetMemberName);
+                        });
+                        if (taskWithName) {
+                            displayName = isRealName(taskWithName.proofUploadedBy)
+                                ? String(taskWithName.proofUploadedBy).trim()
+                                : String(taskWithName.targetMemberName).trim();
+                        }
+                    }
+
+                    nameEl.textContent = displayName || 'Horizon Champion';
+                    statsEl.textContent = `${max} වැඩ අවසන් කර ඇත 🏆`;
+                } else {
+                    nameEl.textContent = 'Horizon Champion';
+                    statsEl.textContent = 'වැඩිම වැඩ අවසන් කළ සාමාජිකයා';
+                }
+            }
+
+            // Announcements Board (LocalStorage + Realtime UI)
+            function loadAnnouncements() {
+                const list = document.getElementById('announcements-list');
+                if (!list) return;
+                let items = [];
+                try { items = JSON.parse(localStorage.getItem('horizon_announcements') || '[]'); } catch (e) {}
+                if (!items.length) {
+                    items = [{ text: 'කරුණාකර සියලුම සාමාජිකයින් තම වැඩ අවසන් වූ පසු Proof Photo එකක් Upload කර Status එක "Completed" ලෙස යාවත්කාලීන කරන්න.', author: 'Horizon Works Team', date: new Date().toLocaleDateString() }];
+                }
+                list.innerHTML = items.map((a) => `
+                    <div class="p-2.5 rounded-2xl bg-red-600/5 border border-red-600/20 text-xs text-zinc-700 dark:text-zinc-200 flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-info text-red-500 mt-0.5"></i>
+                            <span><strong>${escapeHtml(a.author || 'Admin')}:</strong> ${escapeHtml(a.text)}</span>
+                        </div>
+                        <span class="text-[10px] font-mono text-zinc-400 shrink-0">${escapeHtml(a.date || '')}</span>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('announcement-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!currentUser || currentUser.role !== 'admin') return;
+                const inp = document.getElementById('announcement-input');
+                const text = (inp && inp.value || '').trim();
+                if (!text) return;
+                let items = [];
+                try { items = JSON.parse(localStorage.getItem('horizon_announcements') || '[]'); } catch (e) {}
+                items.unshift({ text, author: currentUser.name, date: new Date().toLocaleDateString() });
+                try { localStorage.setItem('horizon_announcements', JSON.stringify(items.slice(0, 10))); } catch (e) {}
+                inp.value = '';
+                loadAnnouncements();
+                showToast('නිවේදනය පළ කරන ලදී!', 'success');
+            });
+
+            // Daily Check-in / Attendance Button
+            document.getElementById('daily-checkin-btn')?.addEventListener('click', () => {
+                if (!currentUser) return;
+                const btn = document.getElementById('daily-checkin-btn');
+                const label = document.getElementById('daily-checkin-label');
+                const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const todayKey = `horizon_checkin_${currentUser.id}_${new Date().toISOString().split('T')[0]}`;
+                try { localStorage.setItem(todayKey, timeStr); } catch (e) {}
+                if (label) label.textContent = `Checked-in (${timeStr})`;
+                if (btn) btn.className = 'px-3 py-1 rounded-lg bg-zinc-700 text-emerald-300 text-[11px] font-extrabold flex items-center gap-1.5 cursor-default';
+                if (currentUser.role === 'member') syncActiveMemberPresence(currentUser, true);
+                showToast('ඔබගේ අද දින පැමිණීම (Check-in) සටහන් විය!', 'success');
+            });
 
             // Notification Cache & Database Helpers
             function getLocalNotificationsCache() {
@@ -1279,7 +1546,6 @@
                 } catch (e) {}
             }
 
-            // Synchronizes notifications directly with the database so deleted logs disappear cleanly
             async function loadNotificationsFromDB() {
                 let remoteItems = [];
                 let remoteSucceeded = false;
@@ -1310,6 +1576,12 @@
                     allNotifications = getLocalNotificationsCache().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                 }
 
+                const currentCount = getMyNotifications().length;
+                if (currentCount > previousNotifCount && currentUser) {
+                    playNotificationChime();
+                }
+                previousNotifCount = currentCount;
+
                 renderNotificationsUI();
             }
 
@@ -1337,6 +1609,7 @@
                 allNotifications = allNotifications.filter((n) => !viewedIds.has(n.notifId));
                 const remainingLocal = getLocalNotificationsCache().filter((n) => !viewedIds.has(n.notifId));
                 saveLocalNotificationsCache(remainingLocal);
+                previousNotifCount = getMyNotifications().length;
                 renderNotificationsUI();
 
                 for (const item of viewedItems) {
@@ -1416,56 +1689,90 @@
                     `;
                 }).join('');
 
-                listEl.querySelectorAll('[data-notif-task-id]').forEach((row) => {
-                    row.addEventListener('click', () => {
-                        const targetTaskId = row.getAttribute('data-notif-task-id');
-                        const dropdown = document.getElementById('notification-dropdown');
-                        if (dropdown) dropdown.classList.add('hidden');
+                listEl.querySelectorAll('[data-notif-task-id]').forEach((el) => {
+                    el.addEventListener('click', async () => {
+                        const taskId = el.getAttribute('data-notif-task-id') || '';
+                        const toClear = [...viewedNotificationsQueue, ...getMyNotifications()];
+                        const uniqueMap = new Map();
+                        toClear.forEach((item) => {
+                            if (item && item.notifId) uniqueMap.set(item.notifId, item);
+                        });
+                        viewedNotificationsQueue = Array.from(uniqueMap.values());
+                        if (notifDropdown) notifDropdown.classList.add('hidden');
                         isNotificationDropdownOpen = false;
-                        if (targetTaskId) {
-                            const cardEl = document.querySelector(`[data-task-card-id="${CSS.escape(targetTaskId)}"]`);
-                            if (cardEl) cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        await flushViewedNotifications();
+                        if (taskId) {
+                            const card = document.querySelector(`[data-task-card-id="${CSS.escape(taskId)}"]`);
+                            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         }
                     });
                 });
             }
 
-            // Notification Dropdown Toggle & Auto-Clear
+            // Notification Dropdown Toggle & Auto-Clear ONLY When Closed
             const notifBellBtn = document.getElementById('notification-bell-btn');
             const notifDropdown = document.getElementById('notification-dropdown');
             const closeNotifBtn = document.getElementById('close-notif-btn');
+
+            async function flushViewedNotifications() {
+                if (viewedNotificationsQueue.length > 0) {
+                    const batch = [...viewedNotificationsQueue];
+                    viewedNotificationsQueue = [];
+                    await autoClearViewedNotifications(batch);
+                }
+            }
 
             if (notifBellBtn && notifDropdown) {
                 notifBellBtn.addEventListener('click', async (e) => {
                     e.stopPropagation();
                     const willOpen = notifDropdown.classList.contains('hidden');
                     if (willOpen) {
-                        const viewedBatch = [...getMyNotifications()];
-                        renderNotificationsUI();
+                        // Snapshot currently unread notifications when opening, but DO NOT clear until closed
+                        viewedNotificationsQueue = [...getMyNotifications()];
                         notifDropdown.classList.remove('hidden');
                         isNotificationDropdownOpen = true;
-                        if (viewedBatch.length > 0) {
-                            await autoClearViewedNotifications(viewedBatch);
-                        }
+                        renderNotificationsUI();
                     } else {
+                        // Closing notification bell clears notifications that were shown while open
+                        const toClear = [...viewedNotificationsQueue, ...getMyNotifications()];
+                        const uniqueMap = new Map();
+                        toClear.forEach((item) => {
+                            if (item && item.notifId) uniqueMap.set(item.notifId, item);
+                        });
+                        viewedNotificationsQueue = Array.from(uniqueMap.values());
                         notifDropdown.classList.add('hidden');
                         isNotificationDropdownOpen = false;
+                        await flushViewedNotifications();
                     }
                 });
 
                 if (closeNotifBtn) {
-                    closeNotifBtn.addEventListener('click', (e) => {
+                    closeNotifBtn.addEventListener('click', async (e) => {
                         e.stopPropagation();
+                        const toClear = [...viewedNotificationsQueue, ...getMyNotifications()];
+                        const uniqueMap = new Map();
+                        toClear.forEach((item) => {
+                            if (item && item.notifId) uniqueMap.set(item.notifId, item);
+                        });
+                        viewedNotificationsQueue = Array.from(uniqueMap.values());
                         notifDropdown.classList.add('hidden');
                         isNotificationDropdownOpen = false;
+                        await flushViewedNotifications();
                     });
                 }
 
-                document.addEventListener('click', (e) => {
+                document.addEventListener('click', async (e) => {
                     const wrapper = document.getElementById('notification-wrapper');
                     if (isNotificationDropdownOpen && wrapper && !wrapper.contains(e.target)) {
+                        const toClear = [...viewedNotificationsQueue, ...getMyNotifications()];
+                        const uniqueMap = new Map();
+                        toClear.forEach((item) => {
+                            if (item && item.notifId) uniqueMap.set(item.notifId, item);
+                        });
+                        viewedNotificationsQueue = Array.from(uniqueMap.values());
                         notifDropdown.classList.add('hidden');
                         isNotificationDropdownOpen = false;
+                        await flushViewedNotifications();
                     }
                 });
             }
@@ -1541,56 +1848,6 @@
                 });
             }
 
-            let brandLogoLocked = false;
-
-            // Custom Brand Logo Loader
-            async function loadCustomBrandLogo() {
-                const applyLogoSrc = (src) => {
-                    if (!src) return;
-                    const headerImg = document.getElementById('header-brand-dp');
-                    const loginImg = document.getElementById('login-brand-dp');
-                    const headerFallback = document.getElementById('header-dp-fallback');
-                    const loginFallback = document.getElementById('login-dp-fallback');
-                    if (headerImg) {
-                        headerImg.src = src;
-                        headerImg.style.display = 'block';
-                    }
-                    if (loginImg) {
-                        loginImg.src = src;
-                        loginImg.style.display = 'block';
-                    }
-                    if (headerFallback) headerFallback.classList.add('hidden');
-                    if (loginFallback) loginFallback.classList.add('hidden');
-                };
-
-                try {
-                    const cachedLogo = localStorage.getItem('horizon_custom_brand_logo');
-                    if (cachedLogo && cachedLogo.startsWith('data:image/')) {
-                        brandLogoLocked = true;
-                        applyLogoSrc(cachedLogo);
-                    }
-                } catch (e) {}
-
-                try {
-                    const res = await fetch(BRAND_LOGO_URL, { cache: 'no-store' });
-                    if (res.ok) {
-                        const remoteLogo = await res.json();
-                        if (typeof remoteLogo === 'string' && remoteLogo.startsWith('data:image/')) {
-                            brandLogoLocked = true;
-                            applyLogoSrc(remoteLogo);
-                            try { localStorage.setItem('horizon_custom_brand_logo', remoteLogo); } catch (e) {}
-                        } else if (!remoteLogo) {
-                            const cachedLogo = localStorage.getItem('horizon_custom_brand_logo');
-                            if (!cachedLogo || !cachedLogo.startsWith('data:image/')) {
-                                brandLogoLocked = false;
-                            }
-                        }
-                    }
-                } catch (e) {}
-
-                updateLogoEditPermissions();
-            }
-
             // Splash Typewriter Animation
             (function runSplash() {
                 const splash = document.getElementById('ayubowan-splash');
@@ -1629,6 +1886,91 @@
                     setTimeout(() => toast.remove(), 300);
                 }, 3200);
             }
+
+            // Accessibility Font Size Controls (A+ / A-)
+            let currentFontScale = Number(localStorage.getItem('horizon_font_scale') || 100);
+            function applyFontScale(scale) {
+                currentFontScale = Math.min(125, Math.max(85, scale));
+                document.documentElement.style.fontSize = `${currentFontScale}%`;
+                try { localStorage.setItem('horizon_font_scale', String(currentFontScale)); } catch (e) {}
+            }
+            applyFontScale(currentFontScale);
+            document.getElementById('font-inc-btn')?.addEventListener('click', () => {
+                applyFontScale(currentFontScale + 5);
+                showToast(`Text Size: ${currentFontScale}%`, 'info');
+            });
+            document.getElementById('font-dec-btn')?.addEventListener('click', () => {
+                applyFontScale(currentFontScale - 5);
+                showToast(`Text Size: ${currentFontScale}%`, 'info');
+            });
+
+            // Sound Notification Toggle Button
+            const soundIcon = document.getElementById('sound-toggle-icon');
+            function updateSoundIcon() {
+                if (!soundIcon) return;
+                soundIcon.className = soundEnabled
+                    ? 'fa-solid fa-volume-high text-emerald-600 dark:text-emerald-400 text-xs'
+                    : 'fa-solid fa-volume-xmark text-zinc-400 text-xs';
+            }
+            updateSoundIcon();
+            document.getElementById('sound-toggle-btn')?.addEventListener('click', () => {
+                soundEnabled = !soundEnabled;
+                try { localStorage.setItem('horizon_sound_enabled', String(soundEnabled)); } catch (e) {}
+                updateSoundIcon();
+                showToast(soundEnabled ? 'Sound Notifications ON' : 'Sound Notifications Muted', 'info');
+            });
+
+            // Daily Motivational Quotes
+            const DAILY_QUOTES = [
+                '"සාර්ථකත්වය යනු කුඩා උත්සාහයන් දිනපතා නොකඩවා කිරීමේ ප්‍රතිඵලයකි."',
+                '"එක්ව වැඩ කරන කණ්ඩායමකට ඕනෑම අභියෝගයක් ජයගත හැක."',
+                '"අද ඔබ කරන කුඩා කැපවීම හෙට ඔබේ විශාල ජයග්‍රහණයයි."',
+                '"Great things in business are never done by one person; they’re done by a team of people."'
+            ];
+            const quoteEl = document.getElementById('daily-quote-text');
+            if (quoteEl) quoteEl.textContent = DAILY_QUOTES[new Date().getDate() % DAILY_QUOTES.length];
+
+            // Personal Scratchpad Auto-save
+            const scratchpad = document.getElementById('personal-scratchpad');
+            const noteStatus = document.getElementById('note-save-status');
+            if (scratchpad) {
+                try { scratchpad.value = localStorage.getItem('horizon_personal_note') || ''; } catch (e) {}
+                let noteTimer = null;
+                scratchpad.addEventListener('input', () => {
+                    if (noteStatus) noteStatus.textContent = 'Saving...';
+                    clearTimeout(noteTimer);
+                    noteTimer = setTimeout(() => {
+                        try { localStorage.setItem('horizon_personal_note', scratchpad.value); } catch (e) {}
+                        if (noteStatus) noteStatus.textContent = 'Auto-saved';
+                    }, 400);
+                });
+            }
+
+            // Export CSV Handler
+            document.getElementById('export-csv-btn')?.addEventListener('click', () => {
+                if (!allWorkItems.length) return showToast('No tasks to export.', 'info');
+                const headers = ['Title', 'Recipient ID', 'Leader', 'Division', 'Priority', 'Status', 'Deadline'];
+                const rows = allWorkItems.map((i) => [
+                    `"${String(i.title || '').replace(/"/g, '""')}"`,
+                    `"${String(i.targetMemberId || '').replace(/"/g, '""')}"`,
+                    `"${String(i.senderAdminCode || i.senderName || '').replace(/"/g, '""')}"`,
+                    `"${String(i.department || '').replace(/"/g, '""')}"`,
+                    `"${String(i.priority || 'Normal').replace(/"/g, '""')}"`,
+                    `"${String(i.status || 'In Progress').replace(/"/g, '""')}"`,
+                    `"${String(i.dueDate || '').replace(/"/g, '""')}"`
+                ].join(','));
+                const csv = [headers.join(','), ...rows].join('\n');
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `horizon_works_tasks_${new Date().toISOString().split('T')[0]}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('CSV exported successfully!', 'success');
+            });
 
             // Theme Toggle
             const themeToggleBtn = document.getElementById('theme-toggle-btn');
@@ -1730,7 +2072,6 @@
                 }
             });
 
-            // Custom Brand Logo Loader (Publicly visible to all users)
             async function loadCustomBrandLogo() {
                 const applyLogoSrc = (src) => {
                     if (!src) return;
@@ -1750,26 +2091,21 @@
                     if (loginFallback) loginFallback.classList.add('hidden');
                 };
 
-                // 1. Show cached logo immediately while fetching latest
                 try {
                     const cachedLogo = localStorage.getItem('horizon_custom_brand_logo');
                     if (cachedLogo && cachedLogo.startsWith('data:image/')) {
-                        brandLogoLocked = true;
                         applyLogoSrc(cachedLogo);
                     }
                 } catch (e) {}
 
-                // 2. Always fetch the uploaded logo from Firebase so every visitor sees it
                 try {
                     const res = await fetch(BRAND_LOGO_URL, { cache: 'no-store' });
                     if (res.ok) {
                         const remoteLogo = await res.json();
                         if (typeof remoteLogo === 'string' && remoteLogo.startsWith('data:image/')) {
-                            brandLogoLocked = true;
                             applyLogoSrc(remoteLogo);
                             try { localStorage.setItem('horizon_custom_brand_logo', remoteLogo); } catch (e) {}
                         } else if (remoteLogo && typeof remoteLogo === 'object' && remoteLogo.url) {
-                            brandLogoLocked = true;
                             applyLogoSrc(remoteLogo.url);
                             try { localStorage.setItem('horizon_custom_brand_logo', remoteLogo.url); } catch (e) {}
                         }
@@ -1779,16 +2115,6 @@
                 updateLogoEditPermissions();
             }
 
-            // Disable pinch-to-zoom and Ctrl+wheel / keyboard zoom
-            document.addEventListener('gesturestart', (e) => e.preventDefault());
-            document.addEventListener('wheel', (e) => {
-                if (e.ctrlKey || e.metaKey) e.preventDefault();
-            }, { passive: false });
-            document.addEventListener('keydown', (e) => {
-                if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '-' || e.key === '=' || e.key === '0')) {
-                    e.preventDefault();
-                }
-            });
             if (brandLogoInput) {
                 brandLogoInput.addEventListener('change', async (e) => {
                     if (!isOwnerUser()) {
@@ -1858,7 +2184,6 @@
             function renderAdminCodeOptions() {
                 if (!loginAdminCodeSelect) return;
                 const previousVal = loginAdminCodeSelect.value;
-                // Rely on authoritative claimedAdminCodes fetched from DB so deleted codes become available again
                 const mergedClaims = { ...claimedAdminCodes };
 
                 const placeholderText = currentLang === 'en'
@@ -1887,7 +2212,6 @@
                 }
             }
 
-            // Fetches admin codes from Realtime Database and syncs deletions back into local state and UI
             async function loadClaimedAdminCodes() {
                 renderAdminCodeOptions();
                 try {
@@ -1904,7 +2228,6 @@
                             claimedAdminCodes = activeClaims;
                             saveLocalClaimedCodes(activeClaims);
                         } else {
-                            // Admin codes were deleted in the database; reset claimed state and local cache
                             claimedAdminCodes = {};
                             saveLocalClaimedCodes({});
                         }
@@ -1993,7 +2316,7 @@
                     if (loginMemberPinInput) loginMemberPinInput.required = false;
                     if (loginAdminPinInput) loginAdminPinInput.required = true;
                     if (loginIdLabel) loginIdLabel.textContent = t('labelAdminId');
-                    if (loginMemberIdInput) loginMemberIdInput.placeholder = '';
+                    if (loginMemberIdInput) loginMemberIdInput.placeholder = ADMIN_ID;
                     loadClaimedAdminCodes();
                 } else {
                     if (roleMemberBtn) roleMemberBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition-all cursor-pointer';
@@ -2049,9 +2372,7 @@
                 } catch (e) {}
             }
 
-            async function loadActiveMembersForAdmin() {
-                if (!currentUser || currentUser.role !== 'admin') return;
-
+            async function loadActiveMembersDirectory() {
                 try {
                     const [activeRes, pinsRes] = await Promise.all([
                         fetch(`${ACTIVE_MEMBERS_BASE}.json`, { cache: 'no-store' }),
@@ -2066,9 +2387,10 @@
                         if (pinsData && typeof pinsData === 'object') {
                             Object.entries(pinsData).forEach(([id, p]) => {
                                 if (p && typeof p === 'object') {
-                                    combinedMap[id] = {
+                                    const upperId = String(id).toUpperCase();
+                                    combinedMap[upperId] = {
                                         memberId: p.memberId || id,
-                                        name: p.name || id,
+                                        name: p.name || '',
                                         photo: p.photo || '',
                                         assignedAdminCode: String(p.assignedAdminCode || '').trim(),
                                         online: false,
@@ -2081,12 +2403,13 @@
                         if (activeData && typeof activeData === 'object') {
                             Object.entries(activeData).forEach(([id, a]) => {
                                 if (a && typeof a === 'object') {
-                                    combinedMap[id] = {
-                                        ...(combinedMap[id] || {}),
+                                    const upperId = String(id).toUpperCase();
+                                    combinedMap[upperId] = {
+                                        ...(combinedMap[upperId] || {}),
                                         memberId: a.memberId || id,
-                                        name: a.name || (combinedMap[id] && combinedMap[id].name) || id,
-                                        photo: a.photo || (combinedMap[id] && combinedMap[id].photo) || '',
-                                        assignedAdminCode: String(a.assignedAdminCode || (combinedMap[id] && combinedMap[id].assignedAdminCode) || '').trim(),
+                                        name: a.name || (combinedMap[upperId] && combinedMap[upperId].name) || '',
+                                        photo: a.photo || (combinedMap[upperId] && combinedMap[upperId].photo) || '',
+                                        assignedAdminCode: String(a.assignedAdminCode || (combinedMap[upperId] && combinedMap[upperId].assignedAdminCode) || '').trim(),
                                         online: Boolean(a.online),
                                         lastActiveAt: a.lastActiveAt || 0
                                     };
@@ -2103,7 +2426,10 @@
                         if (cached && typeof cached === 'object') activeMembersMap = cached;
                     } catch (err) {}
                 }
-                renderAdminMembersDashboard();
+                updateStarOfTheWeek();
+                if (currentUser && currentUser.role === 'admin') {
+                    renderAdminMembersDashboard();
+                }
             }
 
             function renderAdminMembersDashboard() {
@@ -2175,7 +2501,7 @@
                                 <span title="${m.online ? 'Online' : 'Offline'}" class="absolute bottom-0.5 right-0.5 w-2.5 h-2.5 rounded-full ${m.online ? 'bg-emerald-500' : 'bg-zinc-400'} ring-2 ring-white dark:ring-zinc-950"></span>
                             </div>
                             <div class="min-w-0">
-                                <div class="text-xs font-extrabold text-zinc-900 dark:text-white truncate">${escapeHtml(m.name)}</div>
+                                <div class="text-xs font-extrabold text-zinc-900 dark:text-white truncate">${escapeHtml(m.name || m.memberId)}</div>
                                 <div class="flex items-center gap-1.5 mt-0.5">
                                     <span class="text-[10px] font-mono font-bold text-red-600 dark:text-red-400">${escapeHtml(m.memberId)}</span>
                                     <span class="px-1.5 py-0.2 rounded bg-zinc-200 dark:bg-zinc-800 text-[9px] font-mono font-bold text-zinc-700 dark:text-zinc-300">Admin #${escapeHtml(m.assignedAdminCode)}</span>
@@ -2609,8 +2935,21 @@
 
                 const adminBadge = document.getElementById('nav-admin-badge');
                 const composerBtn = document.getElementById('open-composer-btn');
+                const annForm = document.getElementById('announcement-form');
                 const privacyText = document.getElementById('privacy-banner-text');
                 const workspaceCodeBadge = document.getElementById('workspace-admin-code-badge');
+
+                // Restore today's check-in state if already checked in
+                try {
+                    const todayKey = `horizon_checkin_${userObj.id}_${new Date().toISOString().split('T')[0]}`;
+                    const savedCheckin = localStorage.getItem(todayKey);
+                    const checkinBtn = document.getElementById('daily-checkin-btn');
+                    const checkinLabel = document.getElementById('daily-checkin-label');
+                    if (savedCheckin && checkinBtn && checkinLabel) {
+                        checkinLabel.textContent = `Checked-in (${savedCheckin})`;
+                        checkinBtn.className = 'px-3 py-1 rounded-lg bg-zinc-700 text-emerald-300 text-[11px] font-extrabold flex items-center gap-1.5 cursor-default';
+                    }
+                } catch (e) {}
 
                 if (userObj.role === 'admin') {
                     if (adminBadge) {
@@ -2621,6 +2960,7 @@
                         composerBtn.classList.remove('hidden');
                         composerBtn.classList.add('inline-flex');
                     }
+                    if (annForm) annForm.classList.remove('hidden');
                     if (workspaceCodeBadge) {
                         if (userObj.adminCode) {
                             workspaceCodeBadge.textContent = `ADMIN CODE: ${userObj.adminCode}`;
@@ -2634,7 +2974,6 @@
                             ? `${t('privacyAdmin')} (Active Admin Code: ${userObj.adminCode})`
                             : t('privacyAdmin');
                     }
-                    loadActiveMembersForAdmin();
                 } else {
                     if (adminBadge) adminBadge.classList.add('hidden');
                     if (workspaceCodeBadge) workspaceCodeBadge.classList.add('hidden');
@@ -2642,6 +2981,7 @@
                         composerBtn.classList.add('hidden');
                         composerBtn.classList.remove('inline-flex');
                     }
+                    if (annForm) annForm.classList.add('hidden');
                     const adminDash = document.getElementById('admin-members-dashboard');
                     if (adminDash) adminDash.classList.add('hidden');
                     if (privacyText) {
@@ -2651,9 +2991,12 @@
                     syncActiveMemberPresence(userObj, true);
                 }
 
+                loadActiveMembersDirectory();
+                loadAnnouncements();
                 updateLogoEditPermissions();
                 renderNotificationsUI();
                 loadNotificationsFromDB();
+                updateStarOfTheWeek();
                 renderWorkItems();
             }
 
@@ -2730,6 +3073,7 @@
                         await syncActiveMemberPresence(currentUser, false);
                     }
                     currentUser = null;
+                    previousNotifCount = 0;
                     try { localStorage.removeItem('horizon_active_user'); } catch (e) {}
                     document.getElementById('workspace-view').classList.add('hidden');
                     document.getElementById('nav-profile-box').classList.add('hidden');
@@ -2852,12 +3196,16 @@
                     const editDocId = document.getElementById('edit-doc-id').value.trim();
                     const existingItem = editDocId ? allWorkItems.find((x) => x.docId === editDocId) : null;
 
+                    const targetRecipientId = document.getElementById('work-assignee').value.trim().toUpperCase();
+                    const knownMemberObj = activeMembersMap && activeMembersMap[targetRecipientId];
+
                     const payload = {
                         title: document.getElementById('work-title').value.trim(),
                         priority: document.getElementById('work-priority').value || 'Normal',
                         status: document.getElementById('work-status').value || 'In Progress',
                         department: document.getElementById('work-department').value || 'Development',
-                        targetMemberId: document.getElementById('work-assignee').value.trim().toUpperCase(),
+                        targetMemberId: targetRecipientId,
+                        targetMemberName: (knownMemberObj && knownMemberObj.name) || (existingItem && existingItem.targetMemberName) || '',
                         dueDate: document.getElementById('work-due-date').value || '',
                         message: document.getElementById('work-message').value.trim(),
                         checklist: builderChecklist,
@@ -2962,6 +3310,9 @@
                     'Review Needed': 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30',
                     'Completed': 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
                 };
+                const senderName = item.senderName || 'Admin';
+                const senderPhoto = item.senderPhoto || '';
+                const senderCode = item.senderAdminCode ? `Leader #${item.senderAdminCode}` : 'Admin';
 
                 return `
                     <article data-task-card-id="${escapeHtml(item.docId)}" class="bg-white dark:bg-zinc-900 border ${overdue ? 'border-rose-500 ring-1 ring-rose-500/30' : 'border-zinc-200 dark:border-zinc-800'} rounded-3xl p-5 shadow-sm flex flex-col justify-between gap-4">
@@ -2971,14 +3322,6 @@
                                     <span class="px-2.5 py-0.5 rounded-lg bg-zinc-900 dark:bg-zinc-800 text-white font-mono text-[11px] font-bold">
                                         <i class="fa-solid fa-user-lock text-red-400 mr-1"></i>${escapeHtml(item.targetMemberId)}
                                     </span>
-                                    ${(item.senderName || item.senderAdminCode || item.senderPhoto) ? `
-                                        <span class="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-0.5 rounded-lg bg-red-600/15 text-red-600 dark:text-red-400 border border-red-500/30 text-[11px] font-extrabold">
-                                            ${item.senderPhoto
-                                                ? `<img src="${escapeHtml(item.senderPhoto)}" alt="${escapeHtml(item.senderName || 'Admin')}" class="w-4 h-4 rounded-full object-cover border border-red-500/50 shrink-0">`
-                                                : `<i class="fa-solid fa-shield-halved"></i>`}
-                                            <span>${escapeHtml(item.senderName || 'Admin')}${item.senderAdminCode ? ` (#${escapeHtml(item.senderAdminCode)})` : ''}</span>
-                                        </span>
-                                    ` : ''}
                                     <span class="px-2.5 py-0.5 rounded-lg border text-[11px] font-bold ${statusColors[item.status] || statusColors['In Progress']}">
                                         ${escapeHtml(item.status || 'In Progress')}
                                     </span>
@@ -2995,6 +3338,17 @@
                                         </button>
                                     </div>
                                 ` : ''}
+                            </div>
+
+                            <!-- Admin Sender Info -->
+                            <div class="flex items-center gap-2.5 p-2 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800/80">
+                                <div class="w-8 h-8 rounded-xl overflow-hidden bg-red-600/15 border border-red-500/30 flex items-center justify-center shrink-0 text-xs font-black text-red-600 dark:text-red-400">
+                                    ${senderPhoto ? `<img src="${escapeHtml(senderPhoto)}" alt="${escapeHtml(senderName)}" class="w-full h-full object-cover">` : `<span>${escapeHtml(senderName[0].toUpperCase())}</span>`}
+                                </div>
+                                <div class="min-w-0 leading-tight">
+                                    <div class="text-[11px] font-extrabold text-zinc-900 dark:text-white truncate">${escapeHtml(senderName)}</div>
+                                    <div class="text-[10px] font-bold text-red-600 dark:text-red-400">${escapeHtml(senderCode)}</div>
+                                </div>
                             </div>
 
                             <div>
@@ -3026,24 +3380,57 @@
                                     </div>
                                 </div>
                             ` : ''}
+
+                            <!-- Proof of Work Photo Upload -->
+                            <div class="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-dashed ${item.proofPhoto ? 'border-emerald-500/60' : 'border-amber-500/60'} space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-extrabold ${item.proofPhoto ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'} flex items-center gap-1.5">
+                                        <i class="fa-solid ${item.proofPhoto ? 'fa-circle-check' : 'fa-camera'}"></i>
+                                        ${item.proofPhoto ? 'Proof Photo Uploaded ✓' : 'Proof Photo (අනිවාර්යයි *)'}
+                                    </span>
+                                    <label class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-red-600 text-white text-[10px] font-bold cursor-pointer transition-colors shrink-0">
+                                        <i class="fa-solid fa-upload mr-1"></i>${item.proofPhoto ? 'Change' : 'Upload Photo'}
+                                        <input type="file" accept="image/png,image/jpeg,image/webp" data-proof-upload="${escapeHtml(item.docId)}" class="hidden">
+                                    </label>
+                                </div>
+                                ${item.proofPhoto ? `<div class="rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 max-h-48 bg-black/5"><img src="${escapeHtml(item.proofPhoto)}" alt="Proof of work" class="w-full h-full max-h-48 object-contain cursor-pointer" onclick="window.open(this.src, '_blank')"></div>` : `<p class="text-[10px] text-zinc-500 dark:text-zinc-400">වැඩේ අවසන් (Completed) කිරීමට පෙර Photo එකක් Upload කිරීම අනිවාර්ය වේ.</p>`}
+                            </div>
                         </div>
 
                         <div class="pt-3 border-t border-zinc-200 dark:border-zinc-800 space-y-2.5">
                             <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
-                                <span>
-                                    ${item.seenAt ? `<i class="fa-solid fa-check-double text-emerald-500 mr-1"></i>Seen: ${new Date(item.seenAt).toLocaleString()}` : '<i class="fa-regular fa-eye-slash mr-1"></i>Unseen'}
-                                </span>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" data-quick-react="${escapeHtml(item.docId)}:👍" class="px-2 py-0.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 cursor-pointer transition-all" title="Seen / Noted">👍</button>
+                                    <button type="button" data-quick-react="${escapeHtml(item.docId)}:✅" class="px-2 py-0.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 cursor-pointer transition-all" title="On It">✅</button>
+                                    <button type="button" data-quick-react="${escapeHtml(item.docId)}:🔥" class="px-2 py-0.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 cursor-pointer transition-all" title="Priority">🔥</button>
+                                    <button type="button" data-wa-share="${escapeHtml(item.docId)}" class="px-2 py-0.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-400 font-bold cursor-pointer transition-all" title="Share to WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+                                    <span class="ml-1">
+                                        ${item.seenAt ? `<i class="fa-solid fa-check-double text-emerald-500 mr-1"></i>Seen` : ''}
+                                    </span>
+                                </div>
                                 <div class="flex items-center gap-1.5">
                                     ${!isAdmin && !item.seenAt ? `
                                         <button type="button" data-mark-seen="${escapeHtml(item.docId)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">
                                             Mark Seen
                                         </button>
                                     ` : ''}
-                                    <select data-status-select="${escapeHtml(item.docId)}" class="bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-2 py-1 text-[11px] font-bold text-zinc-800 dark:text-zinc-200 cursor-pointer">
-                                        <option value="In Progress" ${item.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
-                                        <option value="Review Needed" ${item.status === 'Review Needed' ? 'selected' : ''}>Review Needed</option>
-                                        <option value="Completed" ${item.status === 'Completed' ? 'selected' : ''}>Completed</option>
-                                    </select>
+                                    ${isAdmin ? `
+                                        <button type="button" data-admin-approve="${escapeHtml(item.docId)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-extrabold cursor-pointer transition-all shadow-sm" title="Mark as Completed">
+                                            <i class="fa-solid fa-check mr-1"></i>Complete
+                                        </button>
+                                        <button type="button" data-admin-reject="${escapeHtml(item.docId)}" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-extrabold cursor-pointer transition-all shadow-sm" title="Mark as Not Complete">
+                                            <i class="fa-solid fa-xmark mr-1"></i>Not Complete
+                                        </button>
+                                        <select data-status-select="${escapeHtml(item.docId)}" class="bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-2 py-1 text-[11px] font-bold text-zinc-800 dark:text-zinc-200 cursor-pointer">
+                                            <option value="In Progress" ${item.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                                            <option value="Review Needed" ${item.status === 'Review Needed' ? 'selected' : ''}>Review Needed</option>
+                                            <option value="Completed" ${item.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                                        </select>
+                                    ` : `
+                                        <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 text-[10px] font-bold">
+                                            <i class="fa-solid fa-lock text-red-500 mr-1"></i>Admin Only Status
+                                        </span>
+                                    `}
                                 </div>
                             </div>
 
@@ -3077,27 +3464,7 @@
                 if (!container || !currentUser) return;
 
                 const visibleItems = allWorkItems.filter((item) => {
-                    if (currentUser.role === 'admin') {
-                        const myCode = String(currentUser.adminCode || '').trim().toUpperCase();
-                        // OWNER හට සියලුම Tasks පෙන්වයි
-                        if (myCode === 'OWNER') return true;
-                        if (!myCode) return false;
-
-                        // මෙම Admin විසින් යොමු කළ Task එකක්ද?
-                        const senderCode = String(item.senderAdminCode || '').trim().toUpperCase();
-                        if (senderCode === myCode) return true;
-
-                        // මෙම Admin ගේ Code එකෙන් Log/Register වී සිටින Member කෙනෙකුට අදාළ Task එකක්ද?
-                        const targetId = String(item.targetMemberId || '').trim().toUpperCase();
-                        const matchedMember = Object.values(activeMembersMap || {}).find(
-                            (m) => m && String(m.memberId || '').trim().toUpperCase() === targetId
-                        );
-                        if (matchedMember && String(matchedMember.assignedAdminCode || '').trim().toUpperCase() === myCode) {
-                            return true;
-                        }
-
-                        return false;
-                    }
+                    if (currentUser.role === 'admin') return true;
                     return String(item.targetMemberId || '').toUpperCase() === String(currentUser.id || '').toUpperCase();
                 });
 
@@ -3186,6 +3553,132 @@
                     btn.addEventListener('click', () => askDeleteTask(btn.getAttribute('data-delete-id')));
                 });
 
+                container.querySelectorAll('[data-proof-upload]').forEach((input) => {
+                    input.addEventListener('change', async (e) => {
+                        const id = input.getAttribute('data-proof-upload');
+                        const file = e.target.files && e.target.files[0];
+                        if (!file || !id) return;
+                        const targetItem = allWorkItems.find((x) => x.docId === id);
+                        const assignedAdminCode = (currentUser && currentUser.role === 'member' && currentUser.assignedAdminCode)
+                            ? String(currentUser.assignedAdminCode).trim()
+                            : String((targetItem && targetItem.senderAdminCode) || '').trim();
+                        try {
+                            showToast('Uploading proof photo...', 'info');
+                            const dataUrl = await compressImageFile(file, 420);
+                            await fetch(`${RTDB_ITEM_BASE}/${encodeURIComponent(id)}.json`, {
+                                method: 'PATCH',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    proofPhoto: dataUrl,
+                                    proofUploadedAt: Date.now(),
+                                    proofUploadedBy: currentUser ? currentUser.name : '',
+                                    status: 'Review Needed'
+                                })
+                            });
+                            if (targetItem) {
+                                await pushNotificationRecord({
+                                    type: 'member_reply',
+                                    recipientRole: 'admin',
+                                    recipientAdminCode: assignedAdminCode,
+                                    taskDocId: id,
+                                    taskTitle: targetItem.title || 'Task',
+                                    senderName: currentUser ? `${currentUser.name} (${currentUser.id})` : 'Member',
+                                    preview: 'Proof Photo එකක් Upload කර ඇත! පරීක්ෂා කර Complete / Not Complete ලෙස ලබා දෙන්න.'
+                                });
+                            }
+                            showToast(`Proof photo uploaded! Admin #${assignedAdminCode || ''} වෙත පරීක්ෂාවට යවන ලදී.`, 'success');
+                            await loadFromRealtimeDB(true);
+                        } catch (err) {
+                            showToast('Failed to upload proof photo.', 'error');
+                        } finally {
+                            e.target.value = '';
+                        }
+                    });
+                });
+
+                container.querySelectorAll('[data-admin-approve]').forEach((btn) => {
+                    btn.addEventListener('click', async () => {
+                        if (!currentUser || currentUser.role !== 'admin') return;
+                        const id = btn.getAttribute('data-admin-approve');
+                        const targetItem = allWorkItems.find((x) => x.docId === id);
+                        if (!targetItem || !targetItem.proofPhoto) {
+                            showToast('Proof Photo Upload කර නොමැති බැවින් Complete කළ නොහැක! (Proof Photo Mandatory)', 'error');
+                            return;
+                        }
+                        await fetch(`${RTDB_ITEM_BASE}/${encodeURIComponent(id)}.json`, {
+                            method: 'PATCH',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ status: 'Completed', reviewedBy: currentUser.name, reviewedAt: Date.now() })
+                        }).catch(() => {});
+                        if (targetItem) {
+                            await pushNotificationRecord({
+                                type: 'leader_reply',
+                                recipientRole: 'member',
+                                recipientMemberId: String(targetItem.targetMemberId || '').toUpperCase(),
+                                taskDocId: id,
+                                taskTitle: targetItem.title || 'Task',
+                                senderName: currentUser.name,
+                                preview: 'ඔබගේ Proof Photo එක පරීක්ෂා කර "Completed ✓" ලෙස අනුමත කරන ලදී!'
+                            });
+                        }
+                        showToast('Task Marked as Completed!', 'success');
+                        await loadFromRealtimeDB(true);
+                    });
+                });
+
+                container.querySelectorAll('[data-admin-reject]').forEach((btn) => {
+                    btn.addEventListener('click', async () => {
+                        if (!currentUser || currentUser.role !== 'admin') return;
+                        const id = btn.getAttribute('data-admin-reject');
+                        const targetItem = allWorkItems.find((x) => x.docId === id);
+                        await fetch(`${RTDB_ITEM_BASE}/${encodeURIComponent(id)}.json`, {
+                            method: 'PATCH',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ status: 'In Progress', reviewedBy: currentUser.name, reviewedAt: Date.now() })
+                        }).catch(() => {});
+                        if (targetItem) {
+                            await pushNotificationRecord({
+                                type: 'leader_reply',
+                                recipientRole: 'member',
+                                recipientMemberId: String(targetItem.targetMemberId || '').toUpperCase(),
+                                taskDocId: id,
+                                taskTitle: targetItem.title || 'Task',
+                                senderName: currentUser.name,
+                                preview: 'ඔබගේ වැඩය තවමත් "Not Complete" ලෙස සලකුණු කර ඇත.'
+                            });
+                        }
+                        showToast('Task Marked as Not Complete (In Progress).', 'info');
+                        await loadFromRealtimeDB(true);
+                    });
+                });
+
+                container.querySelectorAll('[data-quick-react]').forEach((btn) => {
+                    btn.addEventListener('click', async () => {
+                        const [id, emoji] = btn.getAttribute('data-quick-react').split(':');
+                        if (!currentUser) return;
+                        const item = allWorkItems.find((x) => x.docId === id);
+                        const replies = Array.isArray(item && item.replies) ? [...item.replies] : [];
+                        replies.push({ authorName: currentUser.name, authorId: currentUser.id, text: `Reacted: ${emoji}`, createdAt: Date.now() });
+                        await fetch(`${RTDB_ITEM_BASE}/${encodeURIComponent(id)}.json`, {
+                            method: 'PATCH',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ replies })
+                        }).catch(() => {});
+                        showToast(`Sent ${emoji}`, 'success');
+                        loadFromRealtimeDB(true);
+                    });
+                });
+
+                container.querySelectorAll('[data-wa-share]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.getAttribute('data-wa-share');
+                        const item = allWorkItems.find((x) => x.docId === id);
+                        if (!item) return;
+                        const text = encodeURIComponent(`*Horizon Works Task*\nTitle: ${item.title}\nAssigned To: ${item.targetMemberId}\nStatus: ${item.status || 'In Progress'}\nDetails: ${item.message}`);
+                        window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
+                    });
+                });
+
                 container.querySelectorAll('[data-mark-seen]').forEach((btn) => {
                     btn.addEventListener('click', async () => {
                         const id = btn.getAttribute('data-mark-seen');
@@ -3200,7 +3693,17 @@
 
                 container.querySelectorAll('[data-status-select]').forEach((sel) => {
                     sel.addEventListener('change', async () => {
+                        if (!currentUser || currentUser.role !== 'admin') {
+                            showToast('Status වෙනස් කළ හැක්කේ Admin ට පමණි!', 'error');
+                            return;
+                        }
                         const id = sel.getAttribute('data-status-select');
+                        const targetItem = allWorkItems.find((x) => x.docId === id);
+                        if (sel.value === 'Completed' && (!targetItem || !targetItem.proofPhoto)) {
+                            sel.value = targetItem && targetItem.status ? targetItem.status : 'In Progress';
+                            showToast('Proof Photo Upload කර නොමැති බැවින් Status එක "Completed" කළ නොහැක!', 'error');
+                            return;
+                        }
                         await fetch(`${RTDB_ITEM_BASE}/${encodeURIComponent(id)}.json`, {
                             method: 'PATCH',
                             headers: { 'Content-Type': 'application/json' },
@@ -3326,9 +3829,7 @@
                     loadFromRealtimeDB(true);
                     loadNotificationsFromDB();
                     loadClaimedAdminCodes();
-                    if (currentUser && currentUser.role === 'admin') {
-                        loadActiveMembersForAdmin();
-                    }
+                    loadActiveMembersDirectory();
                     showToast('Workspace synced.', 'info');
                 });
             }
@@ -3358,6 +3859,7 @@
                     if (res.status === 404) {
                         allWorkItems = [];
                         isInitialLoading = false;
+                        updateStarOfTheWeek();
                         const sig = JSON.stringify(allWorkItems);
                         if (forceRender || sig !== lastRenderedSignature) {
                             lastRenderedSignature = sig;
@@ -3387,6 +3889,7 @@
                     parsedItems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                     allWorkItems = parsedItems;
                     isInitialLoading = false;
+                    updateStarOfTheWeek();
 
                     const sig = JSON.stringify(allWorkItems);
                     if (forceRender || sig !== lastRenderedSignature) {
@@ -3395,6 +3898,7 @@
                     }
                 } catch (err) {
                     isInitialLoading = false;
+                    updateStarOfTheWeek();
                     if (err && err.name === 'AbortError') {
                         dbLoadError = 'Connection timeout. Please check your internet connection.';
                     } else {
@@ -3411,10 +3915,12 @@
                 try {
                     applyLanguage(currentLang);
                     renderLeadersBoard();
+                    loadAnnouncements();
                     await resolveWorkingRtdbBase();
                     await loadCustomBrandLogo();
                     await loadClaimedAdminCodes();
                     await loadLeaderPhotos();
+                    await loadActiveMembersDirectory();
                     checkSavedProfile();
                     await loadFromRealtimeDB(true);
                     if (currentUser) {
@@ -3429,12 +3935,11 @@
                 setInterval(() => {
                     loadCustomBrandLogo();
                     loadClaimedAdminCodes();
+                    loadActiveMembersDirectory();
                     if (currentUser) {
                         loadFromRealtimeDB(false);
                         loadNotificationsFromDB();
-                        if (currentUser.role === 'admin') {
-                            loadActiveMembersForAdmin();
-                        } else if (currentUser.role === 'member') {
+                        if (currentUser.role === 'member') {
                             syncActiveMemberPresence(currentUser, true);
                         }
                     }
