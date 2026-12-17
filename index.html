@@ -100,29 +100,29 @@
 
     <!-- Top Navigation Bar -->
     <header id="main-navbar" class="sticky top-0 z-40 backdrop-blur-xl bg-white/90 dark:bg-zinc-950/90 border-b border-zinc-200/80 dark:border-zinc-800/80 shadow-sm transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-3">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-[70px] flex items-center justify-between gap-2 sm:gap-3">
 
             <!-- Brand Logo & Name -->
-            <div class="flex items-center gap-3 shrink-0">
-                <button type="button" id="brand-logo-trigger" title="Horizon Works Team" class="relative group w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden border-2 border-red-600/80 shadow-md shadow-red-600/20 bg-zinc-900 flex items-center justify-center shrink-0 cursor-pointer transition-transform hover:scale-105">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <button type="button" id="brand-logo-trigger" title="Horizon Works Team" class="relative group w-9 h-9 sm:w-11 sm:h-11 rounded-xl overflow-hidden border-2 border-red-600/80 shadow-md shadow-red-600/20 bg-zinc-900 flex items-center justify-center shrink-0 cursor-pointer transition-transform hover:scale-105">
                     <img id="header-brand-dp" src="18206.jpg" alt="Horizon Works Team" onerror="this.style.display='none'; document.getElementById('header-dp-fallback').classList.remove('hidden');" class="w-full h-full object-cover">
-                    <span id="header-dp-fallback" class="hidden font-black text-xs text-red-500 tracking-tighter">HWT</span>
+                    <span id="header-dp-fallback" class="hidden font-black text-[10px] sm:text-xs text-red-500 tracking-tighter">HWT</span>
                     <span id="brand-logo-camera-overlay" class="hidden absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity items-center justify-center text-white text-[10px]">
                         <i class="fa-solid fa-camera"></i>
                     </span>
                 </button>
                 <input type="file" id="brand-logo-input" accept="image/png,image/jpeg,image/webp" class="hidden">
 
-                <div>
+                <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
-                        <a href="#portal-top" class="text-base sm:text-lg font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-1">
+                        <a href="#portal-top" class="text-sm sm:text-lg font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-1 truncate">
                             Horizon Works <span class="text-red-600">Team</span>
                         </a>
-                        <button type="button" id="header-logo-btn" class="hidden items-center gap-1 px-2 py-0.5 rounded-md bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-[10px] font-bold text-zinc-600 dark:text-zinc-300 cursor-pointer transition-colors">
+                        <button type="button" id="header-logo-btn" class="hidden items-center gap-1 px-2 py-0.5 rounded-md bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-[10px] font-bold text-zinc-600 dark:text-zinc-300 cursor-pointer transition-colors shrink-0">
                             <i class="fa-solid fa-image text-red-500"></i> Logo
                         </button>
                     </div>
-                    <p data-i18n="brandSub" class="text-[11px] text-zinc-500 dark:text-zinc-400 hidden sm:block">Private Member Task & Command Portal</p>
+                    <p data-i18n="brandSub" class="text-[11px] text-zinc-500 dark:text-zinc-400 hidden sm:block truncate">Private Member Task & Command Portal</p>
                 </div>
             </div>
 
@@ -151,19 +151,19 @@
             </nav>
 
             <!-- Right Controls: Notifications, Language, Theme, Profile, Mobile Menu -->
-            <div class="flex items-center gap-2 sm:gap-2.5">
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
 
                 <!-- Notification Bell & Dropdown -->
                 <div id="notification-wrapper" class="relative hidden">
                     <button id="notification-bell-btn" type="button" title="Notifications" aria-label="Notifications"
                         class="relative flex items-center justify-center w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 transition-all cursor-pointer">
                         <i id="notification-bell-icon" class="fa-solid fa-bell text-red-600 dark:text-red-400 text-xs"></i>
-                        <span id="notification-badge" class="hidden -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-black items-center justify-center shadow-md ring-2 ring-white dark:ring-zinc-950">
+                        <span id="notification-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-black items-center justify-center shadow-md ring-2 ring-white dark:ring-zinc-950">
                             0
                         </span>
                     </button>
 
-                    <div id="notification-dropdown" class="hidden fixed sm:absolute right-3 sm:right-0 left-3 sm:left-auto top-16 sm:top-12 sm:w-96 z-50 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl overflow-hidden">
+                    <div id="notification-dropdown" class="hidden fixed sm:absolute right-3 sm:right-0 left-3 sm:left-auto top-[60px] sm:top-12 sm:w-96 z-50 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl overflow-hidden">
                         <div class="px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
                                 <span class="w-7 h-7 rounded-lg bg-red-600/15 text-red-600 dark:text-red-400 flex items-center justify-center text-xs">
@@ -191,8 +191,8 @@
                     <span>Live Sync</span>
                 </div>
 
-                <!-- Language Selector -->
-                <div class="relative flex items-center bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl px-2.5 py-1.5">
+                <!-- Language Selector (Desktop/Tablet) -->
+                <div class="hidden sm:flex relative items-center bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl px-2.5 py-1.5">
                     <i class="fa-solid fa-globe text-red-600 text-xs mr-1.5"></i>
                     <select id="language-select" aria-label="Select Language" class="bg-transparent text-xs font-extrabold uppercase text-zinc-800 dark:text-zinc-100 focus:outline-none cursor-pointer pr-1">
                         <option value="si" class="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">SINHALA</option>
@@ -206,8 +206,8 @@
                     <i id="theme-toggle-icon" class="fa-solid fa-moon text-red-600 text-xs"></i>
                 </button>
 
-                <!-- Active User Pill -->
-                <div id="nav-profile-box" class="hidden items-center gap-2 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 pl-2 pr-2.5 py-1 rounded-xl">
+                <!-- Active User Pill (Desktop/Tablet) -->
+                <div id="nav-profile-box" class="hidden sm:flex items-center gap-2 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 pl-2 pr-2.5 py-1 rounded-xl">
                     <div class="w-7 h-7 rounded-lg overflow-hidden bg-gradient-to-br from-red-600 to-zinc-800 flex items-center justify-center text-[11px] font-bold text-white shrink-0 border border-red-500/40">
                         <img id="nav-user-photo" src="" alt="Member" class="hidden w-full h-full object-cover">
                         <span id="nav-avatar">M</span>
@@ -235,7 +235,7 @@
         </div>
 
         <!-- Mobile Navigation Drawer -->
-        <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl px-4 py-3 space-y-1.5 mobile-nav-animate">
+        <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl px-4 py-3.5 space-y-2 mobile-nav-animate shadow-xl">
             <a href="#portal-top" class="mobile-nav-link flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-red-600/10 text-red-600 dark:text-red-400">
                 <i class="fa-solid fa-grid-2 w-4 text-center"></i>
                 <span data-i18n="navPortal">Portal & Login</span>
@@ -256,6 +256,20 @@
                 <i class="fa-solid fa-headset text-red-500 w-4 text-center"></i>
                 <span data-i18n="navSupport">Command Support</span>
             </a>
+
+            <!-- Mobile Language Switcher -->
+            <div class="pt-2 border-t border-zinc-200 dark:border-zinc-800 sm:hidden">
+                <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                    <span class="text-xs font-bold text-zinc-600 dark:text-zinc-300 flex items-center gap-2">
+                        <i class="fa-solid fa-globe text-red-600"></i> Language
+                    </span>
+                    <select id="mobile-language-select" aria-label="Select Language Mobile" class="bg-transparent text-xs font-extrabold uppercase text-zinc-900 dark:text-white focus:outline-none cursor-pointer">
+                        <option value="si" class="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">SINHALA</option>
+                        <option value="en" class="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">ENGLISH</option>
+                        <option value="ta" class="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white">TAMIL</option>
+                    </select>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -1467,6 +1481,10 @@
                 if (langSelect && langSelect.value !== lang) {
                     langSelect.value = lang;
                 }
+                const mobileLangSelect = document.getElementById('mobile-language-select');
+                if (mobileLangSelect && mobileLangSelect.value !== lang) {
+                    mobileLangSelect.value = lang;
+                }
 
                 document.querySelectorAll('[data-i18n]').forEach((el) => {
                     const key = el.getAttribute('data-i18n');
@@ -1508,6 +1526,15 @@
             const languageSelectEl = document.getElementById('language-select');
             if (languageSelectEl) {
                 languageSelectEl.addEventListener('change', (e) => {
+                    applyLanguage(e.target.value);
+                    const langNames = { si: 'සිංහල', en: 'English', ta: 'தமிழ்' };
+                    showToast(`Language: ${langNames[e.target.value] || e.target.value}`, 'info');
+                });
+            }
+
+            const mobileLanguageSelectEl = document.getElementById('mobile-language-select');
+            if (mobileLanguageSelectEl) {
+                mobileLanguageSelectEl.addEventListener('change', (e) => {
                     applyLanguage(e.target.value);
                     const langNames = { si: 'සිංහල', en: 'English', ta: 'தமிழ்' };
                     showToast(`Language: ${langNames[e.target.value] || e.target.value}`, 'info');
