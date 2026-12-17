@@ -3077,7 +3077,27 @@
                 if (!container || !currentUser) return;
 
                 const visibleItems = allWorkItems.filter((item) => {
-                    if (currentUser.role === 'admin') return true;
+                    if (currentUser.role === 'admin') {
+                        const myCode = String(currentUser.adminCode || '').trim().toUpperCase();
+                        // OWNER හට සියලුම Tasks පෙන්වයි
+                        if (myCode === 'OWNER') return true;
+                        if (!myCode) return false;
+
+                        // මෙම Admin විසින් යොමු කළ Task එකක්ද?
+                        const senderCode = String(item.senderAdminCode || '').trim().toUpperCase();
+                        if (senderCode === myCode) return true;
+
+                        // මෙම Admin ගේ Code එකෙන් Log/Register වී සිටින Member කෙනෙකුට අදාළ Task එකක්ද?
+                        const targetId = String(item.targetMemberId || '').trim().toUpperCase();
+                        const matchedMember = Object.values(activeMembersMap || {}).find(
+                            (m) => m && String(m.memberId || '').trim().toUpperCase() === targetId
+                        );
+                        if (matchedMember && String(matchedMember.assignedAdminCode || '').trim().toUpperCase() === myCode) {
+                            return true;
+                        }
+
+                        return false;
+                    }
                     return String(item.targetMemberId || '').toUpperCase() === String(currentUser.id || '').toUpperCase();
                 });
 
